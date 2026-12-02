@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRE-DP 8-4 - Specialisation</title>
+<style>
+:root{--blue:#1E88E5;--darkblue:#2E4A6B;--ink:#333;--green:#2E7D32;--red:#C62828;
+      --amber:#F0B429;--teal:#00838F;--gold:#a57d12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:#F2F6FB;
+     color:var(--ink);overflow:hidden;}
+.view{width:100vw;height:100vh;position:relative;overflow:hidden;background:#fff;}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;padding:clamp(18px,2.6vh,40px) clamp(56px,6.5vw,104px) 76px;
+  opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;}
+.slide.active{opacity:1;pointer-events:auto;}
+.content{width:100%;max-width:clamp(620px,88vw,1180px);display:flex;flex-direction:column;flex:1;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;
+     background:linear-gradient(90deg,var(--blue),#64B5F6);display:flex;align-items:center;
+     justify-content:space-between;padding:0 22px;z-index:100;}
+.nav .page{color:#fff;font-size:22px;font-weight:600;}
+.nav .copy{color:rgba(255,255,255,.72);font-size:22px;letter-spacing:.5px;}
+.nav button{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;
+  font-size:clamp(22px,2.2vw,28px);font-weight:700;padding:2px 16px;border-radius:8px;
+  cursor:pointer;transition:.12s;min-width:56px;}
+.nav button:hover{background:rgba(255,255,255,.4);}
+.nav button:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.2s;cursor:pointer;}
+.dots span.on{background:#fff;transform:scale(1.35);}
+
+.cover{justify-content:center;align-items:center;text-align:center;padding-top:0;}
+.cover .course-tag{font-size:clamp(21px,2.4vw,30px);color:#888;margin-bottom:14px;}
+.cover h1{font-size:clamp(42px,6vw,72px);color:#222;font-weight:400;margin-bottom:12px;}
+.cover .sep{width:clamp(60px,8vw,100px);height:2px;background:#ccc;margin:0 auto 22px;}
+.cover .author{font-size:clamp(20px,2.1vw,26px);color:var(--darkblue);letter-spacing:2px;font-weight:700;}
+.cover .botbar{position:absolute;bottom:58px;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--blue),#1A73E8);}
+
+h1{font-size:clamp(27px,3.3vw,42px);color:var(--darkblue);margin-bottom:2px;font-weight:700;width:100%;}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--darkblue);font-weight:700;}
+.sub{font-size:clamp(21px,2.1vw,27px);color:#5b6b7b;margin-bottom:6px;width:100%;line-height:1.4;}
+.tag{font-size:clamp(19px,1.6vw,22px);color:var(--blue);font-weight:700;letter-spacing:.5px;width:100%;}
+hr{height:2px;background:#e0e8f0;border:none;margin:6px 0 10px;width:100%;}
+.txt{font-size:clamp(21px,2.1vw,28px);line-height:1.5;width:100%;}
+.txt p{margin-bottom:clamp(6px,.7vh,12px);}
+.b{font-weight:700;}
+.blue{color:var(--blue);}.db{color:var(--darkblue);}.dr{color:var(--red);}
+.green{color:var(--green);}.teal{color:var(--teal);}.gray{color:#5b6b7b;}
+.gold{color:var(--gold);}
+
+.row{display:flex;gap:clamp(10px,1.4vw,20px);width:100%;align-items:stretch;}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.grow2{flex:2;}.grow1{flex:1;}
+
+.note{border-radius:0 10px 10px 0;padding:8px 14px;
+  font-size:clamp(20px,1.9vw,25px);line-height:1.45;background:#EAF4FF;border-left:6px solid var(--blue);}
+.note.g{background:#E8F5E9;border-left-color:var(--green);}
+.note.r{background:#FDECEA;border-left-color:var(--red);}
+.note.a{background:#FFF7E0;border-left-color:var(--amber);}
+.note p{margin:0;}
+
+.card{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:10px 15px;}
+.card.g{border-color:var(--green);}.card.r{border-color:var(--red);}
+.card.t{border-color:var(--teal);}.card.a{border-color:var(--amber);}
+.card h3{font-size:clamp(21px,2.2vw,28px);margin-bottom:4px;}
+.card p{font-size:clamp(20px,1.9vw,25px);line-height:1.38;color:#445;margin-top:3px;}
+
+.panel{background:#F8FBFF;border:2px solid #e6eef7;border-radius:10px;padding:8px 12px;}
+.ends{display:flex;justify-content:space-between;font-size:22px;color:#5b6b7b;margin-top:-2px;}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;cursor:pointer;}
+.slider-lbl{font-size:clamp(19px,1.7vw,22px);font-weight:700;color:var(--darkblue);margin-bottom:2px;}
+.readout{font-size:clamp(20px,1.9vw,25px);font-weight:700;color:#1a3a5c;min-height:30px;}
+
+.big-btn{padding:8px 20px;border:none;background:var(--blue);color:#fff;border-radius:12px;
+  font-size:clamp(20px,2vw,26px);font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,58,92,.3);transition:.15s;}
+.big-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.big-btn.ghost{background:#fff;color:#1a3a5c;border:2.5px solid rgba(42,90,140,.35);box-shadow:none;}
+.big-btn.ghost:hover{background:#eaf2fb;}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+/* ── 翻卡 ── */
+.flip{perspective:1200px;height:clamp(140px,22vh,240px);cursor:pointer;
+  flex:1;min-width:0;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip.on .flip-in{transform:rotateY(180deg);}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;text-align:center;}
+.flip .front{background:#fff;border:3px solid var(--blue);color:var(--darkblue);font-weight:700;
+  font-size:clamp(20px,2vw,26px);}
+.flip .back{background:var(--darkblue);color:#fff;transform:rotateY(180deg);
+  font-size:clamp(19px,1.75vw,23px);line-height:1.35;}
+.flip .back em{color:#9fd0ff;font-style:normal;font-weight:700;}
+
+/* ── 拖拽分类 ── */
+.dc-pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;width:100%;
+  background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;padding:10px;}
+.chip{background:#fff;border:2.5px solid var(--blue);border-radius:10px;
+  padding:6px 14px;font-size:clamp(19px,1.75vw,23px);font-weight:700;color:var(--darkblue);
+  cursor:grab;user-select:none;transition:.15s;}
+.chip:hover{background:#EAF4FF;}
+.chip.ok{border-color:var(--green);background:#E8F5E9;color:var(--green);}
+.chip.no{border-color:var(--red);background:#FDECEA;color:var(--red);}
+.chip.picked{outline:4px solid var(--amber);outline-offset:2px;}
+.zone{flex:1;min-width:0;min-height:clamp(150px,22vh,240px);border:3px dashed #cfdff0;border-radius:14px;
+  padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  background:#FBFDFF;transition:.15s;}
+.zone.hot{border-color:var(--blue);background:#EAF4FF;}
+.zone .chip{max-width:100%;white-space:normal;font-size:clamp(16px,1.35vw,19px);}
+.zone .zt{width:100%;font-size:clamp(19px,1.7vw,22px);font-weight:800;color:#5b6b7b;
+  text-align:center;margin-bottom:2px;}
+
+
+/* ── 四象限分类（可带图片） ── */
+.game{display:flex;gap:14px;width:100%;flex:1;min-height:0;}
+.growcol{flex:1;min-height:0;display:flex;flex-direction:column;}
+.game .pool{width:33%;min-width:0;background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;}
+.game .pool .ph{font-size:22px;font-weight:800;color:#94a3b3;text-align:center;margin-bottom:2px;}
+.quad-wrap{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;}
+.quad{border:3px dashed #cfdff0;border-radius:12px;padding:6px 8px;background:#FBFDFF;
+  display:flex;flex-direction:column;gap:5px;overflow:auto;transition:.15s;}
+.quad.hot{border-color:var(--blue);background:#EAF4FF;}
+.quad .qt{font-size:22px;font-weight:800;color:#5b6b7b;text-align:center;letter-spacing:.4px;}
+.quad .qd{font-size:22px;color:#94a3b3;text-align:center;margin-top:-3px;}
+.quad .body{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+.chip.imgchip{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;}
+.chip.imgchip img{width:54px;height:40px;object-fit:cover;border-radius:5px;display:block;}
+.chip.imgchip span{font-size:22px;}
+.chip.small{font-size:22px;padding:5px 10px;}
+/* ── 测验 ── */
+.qstem{font-size:clamp(22px,2.2vw,29px);font-weight:700;color:var(--darkblue);
+  line-height:1.35;margin-bottom:12px;width:100%;}
+.qopts{display:flex;flex-direction:column;gap:9px;width:100%;}
+.qopt{text-align:left;padding:9px 16px;border-radius:12px;border:3px solid #d5e3f2;
+  background:#fff;font-size:clamp(20px,2vw,26px);color:var(--darkblue);font-weight:600;
+  cursor:pointer;transition:.12s;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:#EAF4FF;}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qopt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.qfb{font-size:clamp(19px,1.8vw,24px);line-height:1.4;margin-top:10px;color:#445;width:100%;}
+.qmeta{font-size:22px;color:#94a3b3;margin-top:8px;letter-spacing:.5px;}
+.result{text-align:center;padding:16px;}
+.result .big{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--blue);margin:8px 0;}
+
+.grow{flex:1;}
+.center{text-align:center;width:100%;}
+.mt{margin-top:12px;}
+
+/* ── 数据表 ── */
+.data-table{border-collapse:collapse;width:100%;font-size:clamp(20px,1.9vw,25px);}
+.data-table th,.data-table td{border:2px solid #d5e3f2;padding:6px 12px;text-align:center;}
+.data-table th{background:#E3F0FC;color:#1a3a5c;font-weight:800;}
+.data-table td:first-child{font-weight:700;color:var(--darkblue);}
+.data-table tr.hit td{background:#E8F5E9;color:#1b5e20;font-weight:800;}
+.svgbox{background:#fff;border:2px solid #e6eef7;border-radius:12px;padding:6px;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;}
+.row.fill{flex:1;min-height:0;align-items:stretch;}
+.row.fill .svgbox svg{max-height:58vh;}
+.row.fill .grow1{display:flex;flex-direction:column;}
+.row.fill .grow1 .panel{flex:0 0 auto;}
+.row.fill .grow1 .note{flex:0 0 auto;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+
+/* ── 统一收尾：填空小结 ── */
+.bl{display:inline-block;min-width:150px;border-bottom:3px solid var(--blue);
+  color:transparent;font-weight:800;text-align:center;padding:0 6px;transition:.2s;}
+.bl.on{color:var(--blue);border-bottom-color:var(--blue);}
+
+.step{display:none}
+.stepbtn{font-size:22px;padding:5px 14px}
+.tbl th.gain,.tbl td.gain{color:#2E7D32}
+.tbl th.pay,.tbl td.pay{color:#C62828}
+
+/* ── 取自 8-3 的组件 ── */
+.photo{width:100%;height:230px;object-fit:cover;border-radius:12px;display:block}
+.slider{width:100%;height:10px;accent-color:#1E88E5;cursor:pointer}
+.hl{background:#FFF7E2;border:2px solid #EAD39B;border-left:8px solid #C99A16;border-radius:12px; padding:12px 16px;font-size:24px;font-weight:700;color:#5b4708}
+.mega{font-size:34px;font-weight:900;color:#1E88E5;line-height:1.2}
+.kick{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1E88E5;color:#fff; font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-right:9px;flex:none}
+.card b{color:#0d4670}
+.bullets{margin:0;padding-left:26px;font-size:23px}
+.bullets li{margin:8px 0}
+.tbl.tint th.g{color:#2E7D32;background:#E8F6EC}
+.tbl.tint th.c{color:#C62828;background:#FDECEA}
+.tbl.tint td.gain{background:#F4FAF5;color:#216B39}
+.tbl.tint td.cost{background:#FFF5F4;color:#9B2C2C}
+
+:root{--gap:16px;--ink:#33424f;--line:#e2ecf6}
+.content{display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:grid;gap:var(--gap)}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.fill{flex:1;min-height:0}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:24px;
+font-size:25px;line-height:1.55;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.card h3{margin:0 0 10px;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:#1E88E5}
+.card.blue{border-color:#1E88E5;background:#F6FBFF}
+.card.green{border-color:#2E7D32;background:#F5FBF6}
+.card.amber{border-color:#8a6b12;background:#FFFCF5}
+.card.red{border-color:#C62828;background:#FFFAF9}
+.note{margin-top:auto;background:#EAF4FF;border-left:7px solid #1E88E5;border-radius:0 10px 10px 0;
+padding:14px 18px;font-size:22px;color:#12507e}
+.tbl{width:100%;border-collapse:collapse;font-size:23px;line-height:1.55}
+.tbl th{font-size:20px;text-align:left;color:#7b8b9b;font-weight:700;
+border-bottom:2px solid var(--line);padding:11px 10px}
+.tbl td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.num{display:inline-flex;width:42px;height:42px;border-radius:50%;background:#EAF4FF;color:#1E88E5;
+font-weight:900;align-items:center;justify-content:center;margin-right:12px;flex:none;font-size:21px}
+.def{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:0 12px 12px 0;padding:16px 20px;
+font-size:27px;line-height:1.45;color:#12507e}
+.hero{flex:1;min-height:0;display:grid;grid-template-columns:58px 1fr 58px;gap:14px;align-items:center}
+.hbtn{width:52px;height:52px;border-radius:50%;border:2px solid #cfdbe8;background:#fff;
+color:#15334f;font-size:26px;cursor:pointer;transition:.15s}
+.hbtn:hover{border-color:#1E88E5;color:#1E88E5;transform:scale(1.06)}
+.hcard{position:relative;height:100%;border-radius:24px;overflow:hidden;display:grid;
+grid-template-columns:46% 54%;box-shadow:0 20px 44px rgba(20,48,77,.16)}
+.himgwrap{position:relative;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(160deg,var(--deep) 0%,var(--accent) 100%)}
+.himgwrap img{width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(0,0,0,.28))}
+.ribbon{position:absolute;top:18px;right:22px;background:#F4F8FC;border:1px solid #dbe7f3;
+border-radius:999px;padding:6px 14px;font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--deep)}
+.hinfo{position:relative;padding:26px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hname{font-size:36px;font-weight:900;color:#15334f;line-height:1.1}
+.hpay{font-size:48px;font-weight:900;line-height:1;color:var(--deep)}
+.hpay small{font-size:21px;font-weight:700;color:#8a99a8}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.hchip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:11px;
+background:#F4F8FC;border:1px solid #e2ecf6;font-size:20px;color:#3d4d5c}
+.hdots{display:flex;gap:10px;justify-content:center}
+.hdots i{width:46px;height:7px;border-radius:4px;background:#cfdbe8;cursor:pointer;transition:.2s}
+.hdots i.on{background:linear-gradient(90deg,#1E88E5,#4FC3F7)}
+.bl{display:inline-block;min-width:110px;border-bottom:2px solid #1E88E5;text-align:center;
+color:#1E88E5;font-weight:700;cursor:pointer}
+.ans{display:inline-block;min-width:160px;padding:5px 12px;border-radius:8px;background:#EAF4FF;
+color:#1E88E5;font-weight:800;text-align:center;cursor:pointer;font-size:20px}
+.quote{font-size:25px;line-height:1.5;font-style:italic;color:#2b3a48}
+.portrait{width:136px;height:136px;border-radius:50%;object-fit:cover;border:5px solid #fff;
+box-shadow:0 10px 22px rgba(20,48,77,.22);display:block}
+.shot{width:100%;object-fit:contain;border-radius:12px;background:#fff}
+</style>
+</head>
+<body>
+<div class="view">
+<div class="slide cover active"><div class="course-tag">IGCSE Economics · Section 3: Microeconomic decision-makers</div><h1>Specialisation</h1><div style="font-size:26px;color:#7b8b9b;margin-top:2px">Division of labour, its gains and costs, and labour mobility</div><div class="sep"></div><div class="author">DR. JIA · © 2026</div><div class="botbar"></div></div>
+<div class="slide"><div class="content">
+<h1>Why are there different jobs?</h1>
+<div class="sub">Because the work is split: each person takes one task, and that task becomes a job.</div>
+<div class="def" style="margin-top:10px;padding:10px 18px">
+<div style="font-size:18px;font-weight:800;letter-spacing:.09em;color:#1E88E5">DIVISION OF LABOUR</div>
+<div style="font-size:25px;line-height:1.35;margin-top:2px">Breaking production into <b>separate tasks</b>, with different workers <b>specialising in each task</b>.</div></div>
+<div class="def" style="margin-top:10px;padding:10px 18px">
+<div style="font-size:18px;font-weight:800;letter-spacing:.09em;color:#1E88E5">SPECIALISATION</div>
+<div style="font-size:25px;line-height:1.35;margin-top:2px">Concentration on a <b>particular product or task</b> that the worker, firm or country is <b>best at</b>.</div></div>
+<div class="row" style="grid-template-columns:1.14fr .86fr;flex:1;min-height:0;max-height:40vh;gap:18px;margin-top:14px">
+  <div class="card blue" style="justify-content:space-evenly;gap:10px;padding:16px 22px">
+    <h3>WHY OUTPUT RISES</h3>
+    <div style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font-weight:900;color:#1E88E5">1</span><span>repetition makes the worker faster</span></div>
+    <div style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font-weight:900;color:#1E88E5">2</span><span>no time lost switching task or tool</span></div>
+    <div style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font-weight:900;color:#1E88E5">3</span><span>training one task is quicker and cheaper</span></div>
+    <div style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font-weight:900;color:#1E88E5">4</span><span>machines can be built for a single step</span></div>
+  </div>
+  <div class="card" style="padding:10px;justify-content:center;min-height:0;overflow:hidden">
+    <img class="shot" src="images/specialisation_puzzle.jpg" alt="" style="flex:1;min-height:0;height:auto;width:100%;object-fit:contain">
+    <div style="font-size:20px;color:#7b8b9b;margin-top:8px;line-height:1.4;text-align:center">Four people, four pieces &#8212; one picture.</div>
+  </div>
+</div>
+</div></div>
+<div class="slide"><div class="content">
+<h1>Two views of the same fact</h1>
+<div class="sub">Division of labour creates wealth &#8212; and takes something away.</div>
+<div class="row c2" style="flex:1;min-height:0">
+  <div class="card blue" style="gap:12px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img class="portrait" src="images/money/smith.png" alt="">
+      <div><div style="font-size:29px;font-weight:900;color:#15334f">Adam Smith</div>
+      <div style="font-size:20px;color:#7b8b9b">The Wealth of Nations, 1776</div></div></div>
+    <div class="quote">&#8220;The greatest improvement in the productive powers of labour &#8230; seem to have been the effects of the division of labour.&#8221;</div>
+    <div style="font-size:22px;line-height:1.5">Specialisation is not a detail: it is <b>the source of the wealth of nations</b>.</div>
+  </div>
+  <div class="card red" style="gap:12px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img class="portrait" src="images/marx.png" alt="">
+      <div><div style="font-size:29px;font-weight:900;color:#15334f">Karl Marx</div>
+      <div style="font-size:20px;color:#7b8b9b">The German Ideology, 1846</div></div></div>
+    <div class="quote">&#8220;&#8230; to hunt in the morning, fish in the afternoon, rear cattle in the evening, criticise after dinner &#8230; without ever becoming hunter, fisherman, shepherd or critic.&#8221;</div>
+    <div style="font-size:22px;line-height:1.5">The same narrowness that raises output <b>confines the worker</b>.</div>
+  </div>
+</div>
+<div class="note">Smith measures the gain in output; Marx measures the loss in freedom.</div></div></div>
+<div class="slide"><div class="content">
+<h1>Who gains, who loses</h1>
+<div class="sub">Division of labour raises output &#8212; and charges someone for it.</div>
+<table class="tbl fill" style="height:100%">
+<thead><tr><th style="width:16%">Who</th><th class="gain">Gains</th><th class="pay">Pays</th></tr></thead>
+<tbody>
+<tr><td><b>Worker</b></td><td class="gain">becomes skilled quickly; higher output can mean higher pay</td>
+    <td class="pay"><b>boredom and monotony</b>; narrow, hard-to-move skill</td></tr>
+<tr><td><b>Firm</b></td><td class="gain">lower cost per unit; faster training; less waste</td>
+    <td class="pay">output stops if one link fails; quality can slip</td></tr>
+<tr><td><b>Economy</b></td><td class="gain">more output from the same resources</td>
+    <td class="pay">vulnerable if that one industry declines</td></tr>
+</tbody></table>
+<div class="note">Repetition is the source of the gain <b>and</b> the source of the cost.</div></div></div>
+<div class="slide"><div class="content">
+<h1>Labour mobility: two kinds, two sets of causes</h1>
+<div class="def"><b>Occupational</b> mobility changes job; <b>geographical</b> mobility changes place.</div>
+<div class="row" style="grid-template-columns:1fr 1.25fr;flex:1;min-height:0">
+  <div class="card" style="padding:10px;justify-content:center">
+    <img class="photo" src="images/traffic_jam.png" alt="" style="height:100%;max-height:340px"></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card green" style="flex:1"><h3 style="color:#2E7D32">Raises mobility</h3>
+      <div>retraining &#183; recognised qualifications &#183; cheaper transport &#183; affordable housing &#183; job information</div></div>
+    <div class="card red" style="flex:1"><h3 style="color:#C62828">Blocks mobility</h3>
+      <div>long training &#183; family ties &#183; language &#183; house prices &#183; immigration rules</div></div>
+  </div>
+</div>
+<div class="note">Better mobility lets supply reach the jobs &#8212; so regional wage gaps <b>narrow</b>.</div></div></div>
+<div class="slide"><div class="content">
+<h1>What mobility changes</h1>
+<div class="sub">Three groups, one mechanism: supply becomes more responsive.</div>
+<table class="tbl fill tint">
+<thead><tr><th style="width:18%">Who</th><th class="g">Gains from higher mobility</th><th class="c">Cost of low mobility</th></tr></thead>
+<tbody>
+<tr><td><b>Workers</b></td><td class="gain">can move to better-paid jobs; more choice</td><td class="cost">trapped in a declining industry</td></tr>
+<tr><td><b>Firms</b></td><td class="gain">fill vacancies faster; wider skill pool</td><td class="cost">skill shortages; must raise wages</td></tr>
+<tr><td><b>Economy</b></td><td class="gain">labour goes where it is most productive; regional gaps narrow</td><td class="cost"><b>structural unemployment</b> beside unfilled vacancies</td></tr>
+</tbody></table>
+<div class="def" style="font-size:23px"><b>Structural unemployment</b> = unemployment caused by a <b>mismatch</b> between workers&#8217; skills or location and the jobs available &#8212; it persists even when vacancies exist.</div>
+<div class="note">High mobility does not remove wage differences &#8212; it stops the same gap from <b>persisting</b>.</div></div></div>
+<div class="slide"><div class="content">
+<h1>Six things to keep</h1>
+<div class="sub">Say it before you see it &#8212; the button fills one blank at a time.</div>
+<div class="card" style="flex:1;font-size:23px;line-height:1.85;justify-content:space-evenly">
+<p><b>1.</b> Division of labour = breaking production into <span class="bl" data-a="separate tasks"></span>, each worker specialising in one.</p>
+<p><b>2.</b> Specialisation = concentration on a product or task the worker, firm or country is <span class="bl" data-a="best at"></span>.</p>
+<p><b>3.</b> Output per worker rises: repetition, no switching, cheaper training, <span class="bl" data-a="specialised machines"></span>.</p>
+<p><b>4.</b> The cost lands on the worker: <span class="bl" data-a="boredom and narrow skills"></span> &#8212; so dull or dangerous jobs pay a premium.</p>
+<p><b>5.</b> Mobility is <span class="bl" data-a="occupational"></span> when it changes job, geographical when it changes place.</p>
+<p><b>6.</b> Low mobility leaves <span class="bl" data-a="structural unemployment"></span>; high mobility narrows regional wage gaps.</p>
+</div>
+<div style="display:flex;gap:14px;margin-top:6px">
+  <button class="big-btn" id="nb" style="min-width:180px">Next &#9654;</button>
+  <button class="big-btn" id="rb" style="min-width:130px">Reset</button>
+</div>
+<script>(function(){
+var all=document.querySelectorAll("span.bl"), k=0;
+document.getElementById("nb").onclick=function(){
+  if(k<all.length){var s=all[k]; s.textContent=s.getAttribute("data-a");
+    s.style.color="#15334f"; s.style.borderBottomColor="#cfdbe8"; k++;}
+};
+document.getElementById("rb").onclick=function(){all.forEach(function(s){s.textContent="";}); k=0;};
+})();</script>
+</div></div>
+<div class="slide"><div class="content">
+<h1>Specialisation at a glance</h1>
+<div class="sub">One chain of ideas: split the work, weigh the gain, let labour move.</div>
+<div class="row c3" style="flex:1;min-height:0;max-height:58vh;gap:18px">
+<div class="card" style="justify-content:flex-start;gap:0;padding:13px 18px;border-top:6px solid #1E88E5"><div style="display:flex;align-items:baseline;justify-content:space-between;width:100%"><div style="font-size:19px;font-weight:800;letter-spacing:.06em;color:#1E88E5">THE SPLIT</div><div style="font-size:46px;font-weight:900;color:#1E88E5;opacity:.22;line-height:1">01</div></div><h3 style="margin:2px 0 8px;text-transform:none;color:#1E88E5;letter-spacing:0">Different jobs</h3><div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;width:100%"><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#1E88E5;margin-top:8px"></span><span>Jobs exist because work is divided</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#1E88E5;margin-top:8px"></span><span>Specialisation: one product or task</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#1E88E5;margin-top:8px"></span><span>Division of labour: one task per worker</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#1E88E5;margin-top:8px"></span><span>Output per worker rises</span></div></div></div><div class="card" style="justify-content:flex-start;gap:0;padding:13px 18px;border-top:6px solid #C99A16"><div style="display:flex;align-items:baseline;justify-content:space-between;width:100%"><div style="font-size:19px;font-weight:800;letter-spacing:.06em;color:#C99A16">GAIN AND COST</div><div style="font-size:46px;font-weight:900;color:#C99A16;opacity:.22;line-height:1">02</div></div><h3 style="margin:2px 0 8px;text-transform:none;color:#8a6b12;letter-spacing:0">Who pays for it</h3><div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;width:100%"><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#C99A16;margin-top:8px"></span><span>Worker: skilled faster, but bored</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#C99A16;margin-top:8px"></span><span>Firm: lower unit cost, fragile chain</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#C99A16;margin-top:8px"></span><span>Economy: more output, one-industry risk</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#C99A16;margin-top:8px"></span><span>Smith sees wealth, Marx sees confinement</span></div></div></div><div class="card" style="justify-content:flex-start;gap:0;padding:13px 18px;border-top:6px solid #2E7D32"><div style="display:flex;align-items:baseline;justify-content:space-between;width:100%"><div style="font-size:19px;font-weight:800;letter-spacing:.06em;color:#2E7D32">THE MOVEMENT</div><div style="font-size:46px;font-weight:900;color:#2E7D32;opacity:.22;line-height:1">03</div></div><h3 style="margin:2px 0 8px;text-transform:none;color:#2E7D32;letter-spacing:0">Labour mobility</h3><div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly;width:100%"><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#2E7D32;margin-top:8px"></span><span>Occupational: new job &#183; geographical: new place</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#2E7D32;margin-top:8px"></span><span>Retraining and transport raise it</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#2E7D32;margin-top:8px"></span><span>Family ties and house prices block it</span></div><div style="display:flex;align-items:flex-start;gap:11px;padding:7px 0;border-bottom:1px solid #eef4fa"><span style="flex:none;width:9px;height:9px;border-radius:50%;background:#2E7D32;margin-top:8px"></span><span>Low mobility &#8594; structural unemployment</span></div></div></div></div>
+<div style="width:100%;margin-top:12px;background:#14304d;color:#fff;border-radius:12px;padding:10px 22px;font-size:22px;line-height:1.35;text-align:center;font-weight:600">Split the work &#8594; share the gain <b style="color:#9fd0ff">and</b> the cost &#8594; let labour move to where it is worth most.</div>
+</div></div>
+
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 8</span><button id="nextBtn">▶</button></div></div>
+</div>
+<script>
+var CUR = 0, SLIDES = [];
+function showSlide(i){
+  if(i < 0 || i >= SLIDES.length) return;
+  SLIDES[CUR].classList.remove('active');
+  CUR = i;
+  SLIDES[CUR].classList.add('active');
+  var dots = document.querySelectorAll('#dots span');
+  for(var k = 0; k < dots.length; k++) dots[k].className = (k === CUR) ? 'on' : '';
+  document.getElementById('pageNum').textContent = (CUR + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = (CUR === 0);
+  document.getElementById('nextBtn').disabled = (CUR === SLIDES.length - 1);
+}
+function nextSlide(){ showSlide(CUR + 1); }
+function prevSlide(){ showSlide(CUR - 1); }
+function bootDeck(){
+  SLIDES = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  SLIDES.forEach(function(s, i){
+    var d = document.createElement('span');
+    d.onclick = function(){ showSlide(i); };
+    dots.appendChild(d);
+  });
+  document.getElementById('prevBtn').onclick = prevSlide;
+  document.getElementById('nextBtn').onclick = nextSlide;
+  /* 翻页只走左右下角按键：不绑定方向键 / 空格（会抢滚动条按键） */
+  var m = location.search.match(/[?&]s=(\d+)/);
+  showSlide(m ? Math.min(+m[1], SLIDES.length - 1) : 0);
+}
+window.addEventListener('DOMContentLoaded', bootDeck);
+</script>
+</body>
+</html>
