@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRE-DP 9-2 · Production and cost</title>
+<style>
+:root{--blue:#1E88E5;--darkblue:#2E4A6B;--ink:#333;--green:#2E7D32;--red:#C62828;
+      --amber:#F0B429;--teal:#00838F;--gold:#a57d12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:#F2F6FB;
+     color:var(--ink);overflow:hidden;}
+.view{width:100vw;height:100vh;position:relative;overflow:hidden;background:#fff;}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;padding:clamp(18px,2.6vh,40px) clamp(56px,6.5vw,104px) 76px;
+  opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;}
+.slide.active{opacity:1;pointer-events:auto;}
+.content{width:100%;max-width:clamp(620px,88vw,1180px);display:flex;flex-direction:column;flex:1;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;
+     background:linear-gradient(90deg,var(--blue),#64B5F6);display:flex;align-items:center;
+     justify-content:space-between;padding:0 22px;z-index:100;}
+.nav .page{color:#fff;font-size:22px;font-weight:600;}
+.nav .copy{color:rgba(255,255,255,.72);font-size:22px;letter-spacing:.5px;}
+.nav button{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;
+  font-size:clamp(22px,2.2vw,28px);font-weight:700;padding:2px 16px;border-radius:8px;
+  cursor:pointer;transition:.12s;min-width:56px;}
+.nav button:hover{background:rgba(255,255,255,.4);}
+.nav button:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.2s;cursor:pointer;}
+.dots span.on{background:#fff;transform:scale(1.35);}
+
+.cover{justify-content:center;align-items:center;text-align:center;padding-top:0;}
+.cover .course-tag{font-size:clamp(21px,2.4vw,30px);color:#888;margin-bottom:14px;}
+.cover h1{font-size:clamp(42px,6vw,72px);color:#222;font-weight:400;margin-bottom:12px;}
+.cover .sep{width:clamp(60px,8vw,100px);height:2px;background:#ccc;margin:0 auto 22px;}
+.cover .author{font-size:clamp(20px,2.1vw,26px);color:var(--darkblue);letter-spacing:2px;font-weight:700;}
+.cover .botbar{position:absolute;bottom:58px;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--blue),#1A73E8);}
+
+h1{font-size:clamp(27px,3.3vw,42px);color:var(--darkblue);margin-bottom:2px;font-weight:700;width:100%;}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--darkblue);font-weight:700;}
+.sub{font-size:clamp(21px,2.1vw,27px);color:#5b6b7b;margin-bottom:6px;width:100%;line-height:1.4;}
+.tag{font-size:clamp(19px,1.6vw,22px);color:var(--blue);font-weight:700;letter-spacing:.5px;width:100%;}
+hr{height:2px;background:#e0e8f0;border:none;margin:6px 0 10px;width:100%;}
+.txt{font-size:clamp(21px,2.1vw,28px);line-height:1.5;width:100%;}
+.txt p{margin-bottom:clamp(6px,.7vh,12px);}
+.b{font-weight:700;}
+.blue{color:var(--blue);}.db{color:var(--darkblue);}.dr{color:var(--red);}
+.green{color:var(--green);}.teal{color:var(--teal);}.gray{color:#5b6b7b;}
+.gold{color:var(--gold);}
+
+.row{display:flex;gap:clamp(10px,1.4vw,20px);width:100%;align-items:stretch;}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.grow2{flex:2;}.grow1{flex:1;}
+
+.note{border-radius:0 10px 10px 0;padding:8px 14px;
+  font-size:clamp(20px,1.9vw,25px);line-height:1.45;background:#EAF4FF;border-left:6px solid var(--blue);}
+.note.g{background:#E8F5E9;border-left-color:var(--green);}
+.note.r{background:#FDECEA;border-left-color:var(--red);}
+.note.a{background:#FFF7E0;border-left-color:var(--amber);}
+.note p{margin:0;}
+
+.card{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:10px 15px;}
+.card.g{border-color:var(--green);}.card.r{border-color:var(--red);}
+.card.t{border-color:var(--teal);}.card.a{border-color:var(--amber);}
+.card h3{font-size:clamp(21px,2.2vw,28px);margin-bottom:4px;}
+.card p{font-size:clamp(20px,1.9vw,25px);line-height:1.38;color:#445;margin-top:3px;}
+
+.panel{background:#F8FBFF;border:2px solid #e6eef7;border-radius:10px;padding:8px 12px;}
+.ends{display:flex;justify-content:space-between;font-size:22px;color:#5b6b7b;margin-top:-2px;}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;cursor:pointer;}
+.slider-lbl{font-size:clamp(19px,1.7vw,22px);font-weight:700;color:var(--darkblue);margin-bottom:2px;}
+.readout{font-size:clamp(20px,1.9vw,25px);font-weight:700;color:#1a3a5c;min-height:30px;}
+
+.big-btn{padding:8px 20px;border:none;background:var(--blue);color:#fff;border-radius:12px;
+  font-size:clamp(20px,2vw,26px);font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,58,92,.3);transition:.15s;}
+.big-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.big-btn.ghost{background:#fff;color:#1a3a5c;border:2.5px solid rgba(42,90,140,.35);box-shadow:none;}
+.big-btn.ghost:hover{background:#eaf2fb;}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+/* ── 翻卡 ── */
+.flip{perspective:1200px;height:clamp(140px,22vh,240px);cursor:pointer;
+  flex:1;min-width:0;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip.on .flip-in{transform:rotateY(180deg);}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;text-align:center;}
+.flip .front{background:#fff;border:3px solid var(--blue);color:var(--darkblue);font-weight:700;
+  font-size:clamp(20px,2vw,26px);}
+.flip .back{background:var(--darkblue);color:#fff;transform:rotateY(180deg);
+  font-size:clamp(19px,1.75vw,23px);line-height:1.35;}
+.flip .back em{color:#9fd0ff;font-style:normal;font-weight:700;}
+
+/* ── 拖拽分类 ── */
+.dc-pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;width:100%;
+  background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;padding:10px;}
+.chip{background:#fff;border:2.5px solid var(--blue);border-radius:10px;
+  padding:6px 14px;font-size:clamp(19px,1.75vw,23px);font-weight:700;color:var(--darkblue);
+  cursor:grab;user-select:none;transition:.15s;}
+.chip:hover{background:#EAF4FF;}
+.chip.ok{border-color:var(--green);background:#E8F5E9;color:var(--green);}
+.chip.no{border-color:var(--red);background:#FDECEA;color:var(--red);}
+.chip.picked{outline:4px solid var(--amber);outline-offset:2px;}
+.zone{flex:1;min-width:0;min-height:clamp(150px,22vh,240px);border:3px dashed #cfdff0;border-radius:14px;
+  padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  background:#FBFDFF;transition:.15s;}
+.zone.hot{border-color:var(--blue);background:#EAF4FF;}
+.zone .chip{max-width:100%;white-space:normal;font-size:clamp(16px,1.35vw,19px);}
+.zone .zt{width:100%;font-size:clamp(19px,1.7vw,22px);font-weight:800;color:#5b6b7b;
+  text-align:center;margin-bottom:2px;}
+
+
+/* ── 四象限分类（可带图片） ── */
+.game{display:flex;gap:14px;width:100%;flex:1;min-height:0;}
+.growcol{flex:1;min-height:0;display:flex;flex-direction:column;}
+.game .pool{width:33%;min-width:0;background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;}
+.game .pool .ph{font-size:22px;font-weight:800;color:#94a3b3;text-align:center;margin-bottom:2px;}
+.quad-wrap{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;}
+.quad{border:3px dashed #cfdff0;border-radius:12px;padding:6px 8px;background:#FBFDFF;
+  display:flex;flex-direction:column;gap:5px;overflow:auto;transition:.15s;}
+.quad.hot{border-color:var(--blue);background:#EAF4FF;}
+.quad .qt{font-size:22px;font-weight:800;color:#5b6b7b;text-align:center;letter-spacing:.4px;}
+.quad .qd{font-size:22px;color:#94a3b3;text-align:center;margin-top:-3px;}
+.quad .body{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+.chip.imgchip{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;}
+.chip.imgchip img{width:54px;height:40px;object-fit:cover;border-radius:5px;display:block;}
+.chip.imgchip span{font-size:22px;}
+.chip.small{font-size:22px;padding:5px 10px;}
+/* ── 测验 ── */
+.qstem{font-size:clamp(22px,2.2vw,29px);font-weight:700;color:var(--darkblue);
+  line-height:1.35;margin-bottom:12px;width:100%;}
+.qopts{display:flex;flex-direction:column;gap:9px;width:100%;}
+.qopt{text-align:left;padding:9px 16px;border-radius:12px;border:3px solid #d5e3f2;
+  background:#fff;font-size:clamp(20px,2vw,26px);color:var(--darkblue);font-weight:600;
+  cursor:pointer;transition:.12s;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:#EAF4FF;}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qopt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.qfb{font-size:clamp(19px,1.8vw,24px);line-height:1.4;margin-top:10px;color:#445;width:100%;}
+.qmeta{font-size:22px;color:#94a3b3;margin-top:8px;letter-spacing:.5px;}
+.result{text-align:center;padding:16px;}
+.result .big{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--blue);margin:8px 0;}
+
+.grow{flex:1;}
+.center{text-align:center;width:100%;}
+.mt{margin-top:12px;}
+
+/* ── 数据表 ── */
+.data-table{border-collapse:collapse;width:100%;font-size:clamp(20px,1.9vw,25px);}
+.data-table th,.data-table td{border:2px solid #d5e3f2;padding:6px 12px;text-align:center;}
+.data-table th{background:#E3F0FC;color:#1a3a5c;font-weight:800;}
+.data-table td:first-child{font-weight:700;color:var(--darkblue);}
+.data-table tr.hit td{background:#E8F5E9;color:#1b5e20;font-weight:800;}
+.svgbox{background:#fff;border:2px solid #e6eef7;border-radius:12px;padding:6px;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;}
+.row.fill{flex:1;min-height:0;align-items:stretch;}
+.row.fill .svgbox svg{max-height:58vh;}
+.row.fill .grow1{display:flex;flex-direction:column;}
+.row.fill .grow1 .panel{flex:0 0 auto;}
+.row.fill .grow1 .note{flex:0 0 auto;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+
+/* ── 统一收尾：填空小结 ── */
+.bl{display:inline-block;min-width:150px;border-bottom:3px solid var(--blue);
+  color:transparent;font-weight:800;text-align:center;padding:0 6px;transition:.2s;}
+.bl.on{color:var(--blue);border-bottom-color:var(--blue);}
+
+.step{display:none}
+.stepbtn{font-size:22px;padding:5px 14px}
+</style>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<style>
+:root{--gap:14px;--ink:#33424f;--line:#dce8f3}
+.content{display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:grid;gap:var(--gap)}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.fill{flex:1;min-height:0}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px;
+font-size:26px;line-height:1.55;color:var(--ink);
+display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+.card h3{margin:0;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:#1E88E5}
+.card.blue{border-color:#1E88E5;background:#F4FAFF}
+.card.green{border-color:#2E7D32;background:#F3FAF5}
+.card.amber{border-color:#8a6b12;background:#FFFAF0}
+.card.red{border-color:#C62828;background:#FFF7F6}
+.note{margin-top:auto;background:#EAF4FF;border-left:7px solid #1E88E5;border-radius:0 10px 10px 0;
+padding:12px 16px;font-size:23px;color:#12507e}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;line-height:1.5}
+.tbl th{font-size:20px;text-align:left;color:#7b8b9b;font-weight:700;
+border-bottom:2px solid var(--line);padding:12px 10px}
+.tbl td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.def{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:0 12px 12px 0;padding:14px 20px;
+font-size:29px;line-height:1.45;color:#12507e}
+.bl{display:inline-block;min-width:110px;border-bottom:2px solid #1E88E5;text-align:center;
+color:#1E88E5;font-weight:700;cursor:pointer}
+.ans{display:inline-block;min-width:140px;padding:5px 12px;border-radius:8px;background:#EAF4FF;
+color:#1E88E5;font-weight:800;text-align:center;cursor:pointer;font-size:21px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:12px;display:block}
+.big-btn{font-size:21px;padding:12px 22px;border-radius:10px;border:2px solid #1E88E5;
+background:#1E88E5;color:#fff;font-weight:800;cursor:pointer}
+.slider{width:100%;height:10px;accent-color:#1E88E5;cursor:pointer}
+.readout{font-size:25px;font-weight:900;color:#15334f}
+
+.hl{background:#FFF7E2;border:2px solid #EAD39B;border-left:8px solid #C99A16;border-radius:12px;
+padding:12px 16px;font-size:24px;font-weight:700;color:#5b4708}
+.mega{font-size:34px;font-weight:900;color:#1E88E5;line-height:1.2}
+.kick{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1E88E5;color:#fff;
+font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-right:9px;flex:none}
+.card b{color:#0d4670}
+.bullets{margin:0;padding-left:26px;font-size:23px}
+.bullets li{margin:8px 0}
+
+.tbl th.g{color:#2E7D32;background:#E8F6EC}
+.tbl th.c{color:#C62828;background:#FDECEA}
+.tbl td.gain{background:#F4FAF5;color:#216B39}
+.tbl td.cost{background:#FFF5F4;color:#9B2C2C}
+</style><style>
+.mathbox{background:#F6FBFF;border:1px solid #dce8f3;border-radius:12px;padding:8px 14px;
+text-align:center;font-size:25px;color:#15334f;line-height:1.5}
+.mathbox .katex{font-size:1.15em}
+.fig{display:block;margin:0 auto;max-width:100%;object-fit:contain;background:#fff;border-radius:10px}
+.zoomable{cursor:zoom-in;transition:transform .15s}
+.zoomable:hover{transform:scale(1.015)}
+.figbox{border:2px solid var(--line);border-radius:14px;padding:10px;background:#F8FBFE;
+display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.mini svg{height:170px;width:auto;max-width:100%}
+.costfig svg{height:300px;width:auto;max-width:100%}
+.smallfig svg{height:230px}
+.cmp{width:100%;border-collapse:collapse;font-size:21px;line-height:1.4;color:var(--ink)}
+.cmp th{font-size:21px;text-align:left;color:#5b6b7b;font-weight:800;
+border-bottom:2px solid var(--line);padding:10px 12px;background:#F8FBFE}
+.cmp td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp tr:last-child td{border-bottom:none}
+.cmp tr.hit td{background:#EAF4FF;color:#12507e;font-weight:800}
+.cmp .key{color:#12507e;font-weight:800}
+.cmp td.gain{color:#1B5E20;background:#F3FAF5;font-weight:700}
+.cmp td.cost{color:#8a4b12;background:#FFF7E0;font-weight:700}
+.summary-dense{font-size:22px;line-height:1.55;justify-content:space-evenly}
+.flow text{font-size:24px;fill:#15334f;font-weight:700}
+.flow .small{font-size:22px;fill:#5b6b7b;font-weight:600}
+.reveal-box{display:none}
+.end{justify-content:flex-start;align-items:flex-start}
+.end .tag{font-size:22px;letter-spacing:.18em;color:#8a99a8;margin-top:auto}
+.end h1{font-size:clamp(42px,5.4vw,64px);margin:12px 0}
+.end .line{font-size:26px;color:#3d4d5c;margin-top:6px}
+.end .nxt{margin-top:34px;font-size:23px;color:#12507e}
+</style></head>
+<body>
+<div class="view">
+<div class="slide cover active"><div class="course-tag">IGCSE Economics · Section 3</div><h1>Production and cost</h1><div class="sep"></div><div class="sub" style="margin-top:10px">From factors and productivity to the cost of one more cup</div><div class="author">DR. JIA · © 2026</div><div class="botbar"></div></div><div class="slide"><div class="content"><h1>Production is not productivity</h1><div class="def"><b>Production</b> = total output over a period of time.<br><b>Productivity</b> = Output per worker / per factor of production (1) per time period (1).</div><div class="row" style="grid-template-columns:0.8fr 1.2fr;flex:1;min-height:0;gap:16px"><div class="card blue" style="gap:12px;justify-content:center"><h3>One calculation</h3><div class="mathbox">$$\text{Productivity}=\frac{\text{Total Output}}{\text{Number of Workers}}$$</div><div style="font-size:22px;color:#5b6b7b">More output is not automatically more output <b>per worker</b>.</div></div><table class="cmp"><thead><tr><th>Case</th><th>Workers</th><th>Output</th><th>Output per worker</th><th>Reading</th></tr></thead><tbody><tr><td><b class="key">A</b></td><td>8</td><td>400</td><td><b>50</b></td><td>baseline</td></tr><tr><td><b class="key">B</b></td><td>10</td><td>500</td><td><b>50</b></td><td>more production, same productivity</td></tr><tr><td><b class="key">C</b></td><td>8</td><td>480</td><td><b>60</b></td><td>20% more productive</td></tr></tbody></table></div><div class="note">Compare the <b>rate</b>, not just the total: B produces more, but only C uses each worker better.</div></div></div><div class="slide"><div class="content"><h1>Labour-intensive or capital-intensive?</h1><div class="row c2" style="flex:1;min-height:0;gap:16px"><div class="figbox" style="flex:1;min-height:0"><img class="fig zoomable" src="img/prod_labour_int.jpg" alt="" style="max-height:300px"><div style="font-size:20px;color:#7b8b9b;text-align:center;line-height:1.35">Many workers, little machinery</div></div><div class="figbox" style="flex:1;min-height:0"><img class="fig zoomable" src="img/prod_capital_int.jpg" alt="" style="max-height:300px"><div style="font-size:20px;color:#7b8b9b;text-align:center;line-height:1.35">Many machines, few workers</div></div></div><div class="def"><b>Labour-intensive</b> = A production method that uses a large amount of labour (1) relative to capital (1).<br><b>Capital-intensive</b> = A production method that uses a large amount of capital (1) relative to labour (1).</div><div class="note">The label compares the <b>input mix</b>, not the size of the firm; the next page turns this into a choice.</div></div></div><div class="slide"><div class="content"><h1>Which method should the firm choose?</h1><div class="sub">Same output, different input mix: compare only the trade-off.</div><table class="cmp" style="flex:1;min-height:0"><thead><tr><th>Method</th><th style="color:#1B5E20">Advantages</th><th style="color:#8a4b12">Disadvantages</th></tr></thead><tbody><tr><td><b class="key">Labour-intensive</b><br>many workers, little capital</td><td class="gain">flexible<br>personal service<br>low set-up cost<br>easy to adjust in small amounts</td><td class="cost">higher wage costs<br>tiredness / human error<br>slow for mass output</td></tr><tr><td><b class="key">Capital-intensive</b><br>many machines, few workers</td><td class="gain">high output at lower average cost<br>uniform quality<br>no illness or industrial action</td><td class="cost">high set-up / maintenance cost<br>breakdowns / obsolescence<br>needs large, steady demand</td></tr></tbody></table><div class="note">Rule of thumb: compare the <b>price and productivity</b> of each factor &#8212; the same crop can be grown either way.</div></div></div><div class="slide"><div class="content"><h1>Investment and productivity</h1><div class="def"><b>Investment</b> = Spending on capital goods (1) to increase output (1).</div><div class="row c2" style="flex:1;min-height:0;gap:16px"><div class="figbox" style="flex:1;min-height:0"><img class="fig zoomable" src="img/prod_robot.png" alt="" style="max-height:260px"><div style="font-size:20px;color:#7b8b9b;text-align:center;line-height:1.35">Capital goods: investment in machinery</div></div><div class="card" style="gap:8px;justify-content:center"><svg class="flow" viewBox="0 0 560 220" style="height:205px;width:auto;max-width:100%"><defs><marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1E88E5"/></marker><marker id="arrGold" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a57d12"/></marker></defs><rect x="8" y="80" width="155" height="64" rx="12" fill="#F4FAFF" stroke="#1E88E5" stroke-width="3"/><text x="85" y="106" text-anchor="middle">Gross</text><text x="85" y="132" text-anchor="middle">investment</text><line x1="163" y1="112" x2="225" y2="112" stroke="#1E88E5" stroke-width="4" marker-end="url(#arrBlue)"/><text x="194" y="98" class="small" text-anchor="middle">adds</text><rect x="225" y="70" width="130" height="84" rx="12" fill="#EAF4FF" stroke="#2E4A6B" stroke-width="3"/><text x="290" y="104" text-anchor="middle">Capital</text><text x="290" y="132" text-anchor="middle">stock</text><line x1="355" y1="112" x2="417" y2="112" stroke="#a57d12" stroke-width="4" marker-end="url(#arrGold)"/><text x="386" y="152" class="small" text-anchor="middle">reduces</text><rect x="417" y="80" width="135" height="64" rx="12" fill="#FFFAF0" stroke="#a57d12" stroke-width="3"/><text x="484" y="117" text-anchor="middle">Depreciation</text><text x="280" y="190" class="small" text-anchor="middle">Net investment is the change in the capital stock</text></svg><div class="mathbox">$$\text{Net investment}=\text{Gross investment}-\text{Depreciation}$$</div></div></div><div class="row c3" style="flex:0 0 auto;gap:12px"><div class="card blue" style="font-size:22px">Better capital goods embody new technology</div><div class="card green" style="font-size:22px">Skills and training let workers use them well</div><div class="card amber" style="font-size:22px">Reliable supplies and better organisation</div></div><div class="note">Investment adds to the capital stock; depreciation wears it away. Net investment decides whether the stock grows.</div></div></div><div class="slide"><div class="content"><h1>Why one factor gains and the other loses</h1><div class="sub">Coursebook 19.1 · Table 19.1 plotted: capital fixed, labour varies.</div><div class="figbox" style="flex:1;min-height:0;justify-content:center">
+<svg class="flow" viewBox="0 0 900 450" style="width:100%;height:auto;max-height:410px;max-width:100%">
+<rect x="80" y="70" width="300" height="260" fill="#EAF4FF" opacity=".45"/>
+<rect x="380" y="70" width="300" height="260" fill="#E8F5E9" opacity=".55"/>
+<rect x="680" y="70" width="180" height="260" fill="#FFF7E0" opacity=".60"/>
+<text x="80" y="38" font-size="30" font-weight="800" fill="#12507e">Capital held constant at 5 machines</text>
+<line x1="620" y1="30" x2="680" y2="30" stroke="#1E88E5" stroke-width="6"/>
+<text x="690" y="38" font-size="28" fill="#15334f">labour productivity</text>
+<line x1="620" y1="58" x2="680" y2="58" stroke="#a57d12" stroke-width="6" stroke-dasharray="10 6"/>
+<text x="690" y="66" font-size="28" fill="#15334f">capital productivity</text>
+<line x1="80" y1="330" x2="865" y2="330" stroke="#333" stroke-width="3"/>
+<line x1="80" y1="70" x2="80" y2="330" stroke="#333" stroke-width="3"/>
+<line x1="80" y1="250" x2="865" y2="250" stroke="#dce8f3" stroke-width="2"/>
+<line x1="80" y1="170" x2="865" y2="170" stroke="#dce8f3" stroke-width="2"/>
+<line x1="80" y1="90" x2="865" y2="90" stroke="#dce8f3" stroke-width="2"/>
+<text x="80" y="62" font-size="26" fill="#5b6b7b">output per factor</text>
+<text x="860" y="362" font-size="26" fill="#5b6b7b" text-anchor="end">workers (labour)</text>
+<path d="M80,314 L180,292 L280,263 L380,228 L480,186 L580,138 L680,84 L780,74 L860,71" fill="none" stroke="#a57d12" stroke-width="6" stroke-dasharray="10 6"/>
+<path d="M80,305 L180,280 L280,255 L380,230 L480,205 L580,180 L680,155 L780,180 L860,205" fill="none" stroke="#1E88E5" stroke-width="6"/>
+<g fill="#1E88E5"><circle cx="80" cy="305" r="6"/><circle cx="180" cy="280" r="6"/><circle cx="280" cy="255" r="6"/><circle cx="380" cy="230" r="6"/><circle cx="480" cy="205" r="6"/><circle cx="580" cy="180" r="6"/><circle cx="680" cy="155" r="7"/><circle cx="780" cy="180" r="6"/><circle cx="860" cy="205" r="6"/></g>
+<text x="690" y="140" font-size="28" font-weight="800" fill="#12507e">peak: 110</text>
+<text x="770" y="252" font-size="28" font-weight="800" fill="#8a4b12">less capital per worker</text>
+<text x="480" y="108" font-size="28" font-weight="800" fill="#8a6b12">machines used more fully</text>
+<text x="230" y="402" font-size="28" font-weight="800" fill="#12507e" text-anchor="middle">1 · capital underused</text>
+<text x="530" y="402" font-size="28" font-weight="800" fill="#2E7D32" text-anchor="middle">2 · best match (peak at 7)</text>
+<text x="770" y="402" font-size="28" font-weight="800" fill="#8a4b12" text-anchor="middle">3 · crowding</text>
+</svg></div><div class="hl">More workers let the <b>fixed machines</b> be used more fully, so output per machine rises. But each extra worker has <b>less capital to work with</b>, so output per worker eventually falls.</div><div class="note">Reverse it: add machines to a fixed workforce and workers become better equipped, but each machine has fewer operators.</div></div></div><div class="slide"><div class="content"><h1>Fixed, variable and total cost</h1><div class="sub">Three ways of looking at the café&#8217;s spending as output changes.</div><div class="row c3 mini" style="flex:0 0 auto;gap:14px"><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><line x1="45" y1="85" x2="275" y2="85" stroke="#8a6b12" stroke-width="6"/><text x="205" y="78" font-size="28" font-weight="700" fill="#8a6b12">FC</text></svg></div><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><line x1="45" y1="145" x2="275" y2="35" stroke="#2E7D32" stroke-width="6"/><text x="205" y="50" font-size="28" font-weight="700" fill="#2E7D32">VC</text></svg></div><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><line x1="45" y1="85" x2="275" y2="85" stroke="#9aa5b1" stroke-width="4" stroke-dasharray="7 5"/><line x1="45" y1="85" x2="275" y2="20" stroke="#1E88E5" stroke-width="6"/><text x="205" y="32" font-size="28" font-weight="700" fill="#1E88E5">TC</text></svg></div></div><table class="cmp" style="flex:1;min-height:0"><thead><tr><th>Cost</th><th>Meaning</th><th>Café example</th></tr></thead><tbody><tr><td><b class="key">FC</b></td><td>A cost that does not change with output, e.g. rent.</td><td>rent 6,000 + insurance 1,200 + manager 8,800 = <b>16,000</b> at every output</td></tr><tr><td><b class="key">VC</b></td><td>A cost of the variable factors that rises as output rises, e.g. raw materials.</td><td>beans, milk, cups and hourly wages: <b>4 per cup</b>; zero at zero output</td></tr><tr><td><b class="key">TC</b></td><td>The sum of all costs = fixed cost plus variable cost. \(TC=FC+VC\)</td><td>at 4,000 cups: 16,000 + 16,000 = <b>32,000</b></td></tr></tbody></table><div class="note">At zero output the café still pays FC; VC is zero; TC still equals FC.</div></div></div><div class="slide"><div class="content"><h1>Stop producing, or carry on?</h1><div class="def">FC = 1,000 &#183; each extra unit adds 10 to VC &#183; maximum output 100 &#183; price = 15. <b>Profit or loss? Should the firm shut down?</b></div><div class="row c2" style="flex:1;min-height:0;gap:14px"><div class="card blue" style="gap:10px"><h3>1 · Produce all 100</h3><div style="font-size:22px">TR = 15 &times; 100 = 1,500</div><div style="font-size:22px">TC = 1,000 + 10 &times; 100 = 2,000</div><div><span class="ans" data-a="loss of 500">result?</span></div></div><div class="card amber" style="gap:10px"><h3 style="color:#8a6b12">2 · Shut down</h3><div style="font-size:22px">TR = 0 and VC = 0, but FC must still be paid.</div><div style="font-size:22px">Rent and contracts do not disappear.</div><div><span class="ans" data-a="loss of 1,000">result?</span></div></div></div><div style="display:flex;gap:14px;align-items:stretch;margin-top:6px"><button class="big-btn" id="revBtn" style="min-width:210px">Reveal the reason</button><div id="reason" class="hl reveal-box" style="flex:1">Because P (15) &gt; variable cost per unit (10), each unit contributes 5 towards fixed cost. <b>Keep producing</b>: a loss of 500 is better than a loss of 1,000.</div></div><script>(function(){document.addEventListener("click",function(e){var s=e.target.closest("span.ans");if(s){s.textContent=s.getAttribute("data-a");s.style.background="#E7F2FC";s.style.color="#15334f";s.style.minWidth="150px";return;}if(e.target.id==="revBtn"){var r=document.getElementById("reason");r.style.display="block";e.target.disabled=true;}});})();</script><div class="note">Compare the two outcomes before deciding; the next page explains why the fixed cost does not change the answer.</div></div></div><div class="slide"><div class="content"><h1>Sunk cost</h1><div class="sub">EXTENSION · not a definition-bank item.</div><div class="def"><b>Sunk cost</b> = already spent and cannot be recovered.</div><div class="row c2" style="flex:1;min-height:0;gap:16px"><div class="card amber" style="gap:14px;justify-content:center"><div style="font-size:28px"><b>Ignore it.</b></div><div style="font-size:23px">A rational decision compares only costs that change with the choice.</div></div><div class="figbox" style="flex:1;min-height:0"><img class="fig zoomable" src="img/sunk_cost_meme.png" alt="" style="max-height:330px"><div style="font-size:20px;color:#7b8b9b;text-align:center;line-height:1.35"></div></div></div></div></div><div class="slide"><div class="content"><h1>Fill in the cost table</h1><div class="sub">The blanks sit in a different column in every row &#8212; infer them from the formulas.</div><table class="tbl fill"><thead><tr><th>Q</th><th>FC</th><th>VC</th><th>TC</th><th>AFC</th><th>AVC</th><th>ATC</th></tr></thead><tbody><tr><td>1,000</td><td>16,000</td><td>4,000</td><td><span class="ans" data-a="20,000">?</span></td><td><span class="ans" data-a="16.00">?</span></td><td>4.00</td><td><span class="ans" data-a="20.00">?</span></td></tr><tr><td>2,000</td><td>16,000</td><td><span class="ans" data-a="8,000">?</span></td><td>24,000</td><td>8.00</td><td><span class="ans" data-a="4.00">?</span></td><td>12.00</td></tr><tr><td>4,000</td><td>16,000</td><td>16,000</td><td>32,000</td><td>4.00</td><td>4.00</td><td><span class="ans" data-a="8.00">?</span></td></tr><tr><td>8,000</td><td><span class="ans" data-a="16,000">?</span></td><td>32,000</td><td>48,000</td><td><span class="ans" data-a="2.00">?</span></td><td>4.00</td><td>6.00</td></tr></tbody></table><div class="hl">Use <b>TC = FC + VC</b>, then divide by Q: AFC, AVC, ATC. ATC = AFC + AVC.</div><script>(function(){document.addEventListener("click",function(e){var s=e.target.closest("span.ans");if(!s)return;s.textContent=s.getAttribute("data-a");s.style.background="#E7F2FC";s.style.color="#15334f";});})();</script><div class="note">Syllabus 3.6.2: calculation of TC, ATC, FC, AFC, VC and AVC.</div></div></div><div class="slide"><div class="content"><h1>Average costs: AFC, AVC and ATC</h1><div class="sub">The same café costs, divided by output.</div><div class="row c3 mini" style="flex:0 0 auto;gap:14px"><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><path d="M48,25 C110,95 190,130 275,140" fill="none" stroke="#8a6b12" stroke-width="6"/><text x="205" y="132" font-size="28" font-weight="700" fill="#8a6b12">AFC</text></svg></div><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><path d="M48,95 C110,140 190,145 275,105" fill="none" stroke="#2E7D32" stroke-width="6"/><text x="205" y="107" font-size="28" font-weight="700" fill="#2E7D32">AVC</text></svg></div><div class="figbox"><svg viewBox="0 0 300 180" style="height:170px;width:auto;max-width:100%"><line x1="45" y1="145" x2="280" y2="145" stroke="#333" stroke-width="3"/><line x1="45" y1="145" x2="45" y2="18" stroke="#333" stroke-width="3"/><text x="278" y="172" font-size="22" fill="#5b6b7b" text-anchor="end">output</text><text x="8" y="32" font-size="22" fill="#5b6b7b">cost</text><path d="M48,95 C110,140 190,145 275,105" fill="none" stroke="#9aa5b1" stroke-width="4" stroke-dasharray="7 5"/><path d="M48,35 C110,105 190,115 275,70" fill="none" stroke="#1E88E5" stroke-width="6"/><text x="205" y="72" font-size="28" font-weight="700" fill="#1E88E5">ATC</text></svg></div></div><table class="cmp" style="flex:1;min-height:0"><thead><tr><th>Cost</th><th>Meaning</th><th>Formula</th></tr></thead><tbody><tr><td><b class="key">AFC</b></td><td>Total fixed cost divided by output, i.e. fixed cost per unit.</td><td style="white-space:nowrap">\(AFC=\frac{FC}{Q}\)</td></tr><tr><td><b class="key">AVC</b></td><td>Total variable cost divided by output, i.e. variable cost per unit.</td><td style="white-space:nowrap">\(AVC=\frac{VC}{Q}\)</td></tr><tr><td><b class="key">ATC</b></td><td>Total cost divided by output, i.e. cost per unit.</td><td style="white-space:nowrap">\(ATC=\frac{TC}{Q}=AFC+AVC\)</td></tr></tbody></table><div class="note">AFC keeps falling; AVC can be U-shaped. ATC lies above AVC by exactly AFC.</div></div></div><div class="slide"><div class="content"><h1>Why is ATC U-shaped?</h1><div class="row c2" style="gap:16px"><div class="card blue" style="gap:8px"><div style="font-size:24px"><b>AFC keeps falling</b></div><div style="font-size:22px">The same fixed cost is divided by more units, pulling cost per unit down at first.</div></div><div class="card red" style="gap:8px"><div style="font-size:24px"><b>AVC eventually rises</b></div><div style="font-size:22px">Crowding, overtime and over-used machines push variable cost per unit back up.</div></div></div><div class="hl">Falling AFC + rising AVC = a <b>U-shaped ATC</b>; its lowest point is the cheapest output.</div><div class="figbox costfig smallfig" style="flex:1;min-height:0;justify-content:center"><svg viewBox="0 0 420 270"><line x1="60" y1="225" x2="400" y2="225" stroke="#333" stroke-width="3"/><line x1="60" y1="225" x2="60" y2="25" stroke="#333" stroke-width="3"/><text x="400" y="255" font-size="21" fill="#5b6b7b" text-anchor="end">output</text><text x="12" y="48" font-size="21" fill="#5b6b7b">cost</text><path d="M65,130 C160,195 260,200 385,150" fill="none" stroke="#9aa5b1" stroke-width="4" stroke-dasharray="8 6"/><path d="M65,55 C160,130 270,140 385,95" fill="none" stroke="#1E88E5" stroke-width="6"/><text x="320" y="88" font-size="27" font-weight="700" fill="#1E88E5">ATC</text></svg></div></div></div><div class="slide"><div class="content"><h1>Revenue is not profit</h1><div class="def"><b>Total revenue</b> = The total amount received by a firm from selling its output (1) = price &times; quantity (1).<br><b>Average revenue</b> = Total revenue divided by the quantity sold (1) i.e. the same as price (1).</div><div class="row c2" style="flex:1;min-height:0"><div class="card blue" style="gap:10px"><h3>TR</h3><div class="hl" style="font-size:24px">TR = P &times; Q</div><div style="font-size:22px;color:#3d4d5c">Sell 1,000 cups at &yen;20 &#8594; TR = &yen;20,000.</div><div style="font-size:21px;color:#7b8b9b">Tested 3 times in the definition bank.</div></div><div class="card green" style="gap:10px"><h3 style="color:#2E7D32">AR</h3><div class="hl" style="font-size:24px">AR = TR &divide; Q = price</div><div style="font-size:22px;color:#3d4d5c">If one price is charged to all buyers, AR <b>is</b> that price.</div><div style="font-size:21px;color:#8a4b12"><b>EXTENSION</b> · If different prices are charged, it is price discrimination.</div><div style="font-size:21px;color:#7b8b9b">Every unit sold at the same price.</div></div></div><div class="note">A firm with very high TR can still make a <b>loss</b> if its costs are higher. Price discrimination is outside the 0455 definition bank.</div></div></div><div class="slide"><div class="content"><h1>Nine things to keep</h1><div class="sub">Say it before you see it &#8212; the button fills one blank at a time.</div><div class="card fill summary-dense" style="font-size:22px;line-height:1.55;justify-content:space-evenly"><p><span class="kick" style="font-size:20px;width:34px;height:34px">1</span> Production is <span class="bl" data-a="total output"></span>; productivity is output per input.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">2</span> Factor demand is derived; the method chosen is <span class="bl" data-a="labour- or capital-intensive"></span>.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">3</span> Investment buys <span class="bl" data-a="capital goods"></span>; depreciation reduces the capital stock.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">4</span> Adding one factor raises the <span class="bl" data-a="other factor&#39;s"></span> productivity, but lowers its own.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">5</span> FC does not vary with output; VC does; <span class="bl" data-a="FC + VC"></span> = TC.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">6</span> AFC, AVC and ATC divide costs by output; <span class="bl" data-a="AFC + AVC"></span> = ATC.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">7</span> ATC is U-shaped: falling AFC is overtaken by <span class="bl" data-a="rising AVC"></span>.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">8</span> If P &gt; AVC, <span class="bl" data-a="keep producing"></span>; ignore sunk cost.</p><p><span class="kick" style="font-size:20px;width:34px;height:34px">9</span> TR = <span class="bl" data-a="P &#215; Q"></span>; AR = P only if all buyers pay the same price (otherwise price discrimination).</p></div>
+<div style="display:flex;gap:14px;margin-top:6px">
+<button class="big-btn" id="nb" style="min-width:180px">Next &#9654;</button>
+<button class="big-btn" id="rb" style="min-width:130px">Reset</button></div><div class="note">Next: Profit maximisation &amp; objectives.</div><script>(function(){var all=document.querySelectorAll('span.bl'),k=0;
+document.getElementById('nb').onclick=function(){if(k<all.length){var s=all[k];
+s.textContent=s.getAttribute('data-a');s.style.color='#15334f';
+s.style.borderBottomColor='#cfdbe8';k++;}};
+document.getElementById('rb').onclick=function(){all.forEach(function(s){s.textContent='';});k=0;};})();</script></div></div><div class="slide cover"><div class="content end"><div class="tag">PRODUCTION AND COST</div><h1>Production and cost</h1><div class="sep"></div><div class="line">Real inputs, real output &#8212; and what each unit costs.</div><div class="nxt">Next: Profit maximisation &amp; objectives</div><div class="author" style="margin-bottom:auto">DR. JIA · © 2026</div></div></div></div>
+<div id="zoomOverlay" style="position:fixed;inset:0;background:rgba(12,26,44,.93);z-index:9999;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:26px">
+<img id="zoomImg" src="" alt="" style="height:88vh;width:auto;max-width:95vw;max-height:88vh;object-fit:contain;background:#fff;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+<div style="position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#dce9f7;font-size:21px">Click anywhere to close &#183; Esc</div>
+</div>
+<script>(function(){
+var ov=document.getElementById('zoomOverlay'), zi=document.getElementById('zoomImg');
+function close(){ov.style.display='none';zi.src='';}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('img.zoomable');
+  if(t){zi.src=t.src;ov.style.display='flex';return;}
+  if(ov.style.display==='flex'){close();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'||e.key==='ArrowLeft'||e.key==='ArrowRight'){close();}
+});
+})();</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+if(typeof renderMathInElement==='function'){
+renderMathInElement(document.body,{delimiters:[
+{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+}});</script>
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 15</span><button id="nextBtn">▶</button></div></div>
+</div>
+<script>
+/* ══════ 分页导航 ══════ */
+var CUR = 0, SLIDES = [];
+function showSlide(i){
+  if(i < 0 || i >= SLIDES.length) return;
+  SLIDES[CUR].classList.remove('active');
+  CUR = i;
+  SLIDES[CUR].classList.add('active');
+  var dots = document.querySelectorAll('#dots span');
+  for(var k = 0; k < dots.length; k++) dots[k].className = (k === CUR) ? 'on' : '';
+  document.getElementById('pageNum').textContent = (CUR + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = (CUR === 0);
+  document.getElementById('nextBtn').disabled = (CUR === SLIDES.length - 1);
+  if(typeof onSlide === 'function') { try { onSlide(CUR); } catch(e){ console.error(e); } }
+}
+function nextSlide(){ showSlide(CUR + 1); }
+function prevSlide(){ showSlide(CUR - 1); }
+
+function bootDeck(){
+  SLIDES = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  SLIDES.forEach(function(s, i){
+    var d = document.createElement('span');
+    d.onclick = function(){ showSlide(i); };
+    dots.appendChild(d);
+  });
+  document.getElementById('prevBtn').onclick = prevSlide;
+  document.getElementById('nextBtn').onclick = nextSlide;
+    document.querySelectorAll('.flip').forEach(function(f){
+    f.onclick = function(){ f.classList.toggle('on'); };
+  });
+  var m = location.search.match(/[?&]s=(\d+)/);
+  showSlide(m ? Math.min(+m[1], SLIDES.length - 1) : 0);
+}
+
+/* ══════ 拖拽分类 ══════ */
+function mountDC(rootId, chips, zones){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var h = '<div class="dc-pool" id="' + rootId + 'pool"></div>' +
+          '<div class="row" style="margin-top:12px">';
+  zones.forEach(function(z){
+    h += '<div class="zone" data-zone="' + z.id + '"><div class="zt">' + z.label + '</div></div>';
+  });
+  h += '</div><div class="row" style="margin-top:12px;align-items:center;gap:14px">' +
+       '<button class="big-btn" id="' + rootId + 'chk">Check</button>' +
+       '<div class="readout" id="' + rootId + 'res"></div></div>';
+  root.innerHTML = h;
+
+  var pool = document.getElementById(rootId + 'pool');
+  chips.forEach(function(c, i){
+    var el = document.createElement('div');
+    el.className = 'chip';
+    el.draggable = true;
+    el.textContent = c.t;
+    el.dataset.ans = c.a;
+    el.dataset.i = i;
+    el.addEventListener('dragstart', function(e){
+      e.dataTransfer.setData('text/plain', i);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    /* 点击选中 → 点击区域放下（触屏/白板更稳） */
+    el.addEventListener('click', function(){
+      if(el.classList.contains('ok')) return;
+      var cur = root.querySelector('.chip.picked');
+      if(cur === el){ el.classList.remove('picked'); return; }
+      if(cur) cur.classList.remove('picked');
+      el.classList.add('picked');
+    });
+    pool.appendChild(el);
+  });
+
+  root.querySelectorAll('.zone').forEach(function(z){
+    z.addEventListener('dragover', function(e){ e.preventDefault(); z.classList.add('hot'); });
+    z.addEventListener('dragleave', function(){ z.classList.remove('hot'); });
+    z.addEventListener('drop', function(e){
+      e.preventDefault(); z.classList.remove('hot');
+      var i = +e.dataTransfer.getData('text/plain');
+      var chip = root.querySelector('.chip[data-i="' + i + '"]');
+      if(chip){ z.appendChild(chip); chip.classList.remove('ok','no'); }
+    });
+    z.addEventListener('click', function(){
+      var pick = root.querySelector('.chip.picked');
+      if(pick){ z.appendChild(pick); pick.classList.remove('picked','ok','no'); }
+    });
+  });
+  pool.addEventListener('click', function(){ /* 点空白不做事 */ });
+
+  document.getElementById(rootId + 'chk').onclick = function(){
+    var right = 0, total = root.querySelectorAll('.chip').length;
+    root.querySelectorAll('.chip').forEach(function(c){
+      var zone = c.closest('.zone');
+      c.classList.remove('ok', 'no');
+      if(!zone){ return; }
+      if(zone.dataset.zone === c.dataset.ans){ c.classList.add('ok'); right++; }
+      else { c.classList.add('no'); }
+    });
+    document.getElementById(rootId + 'res').innerHTML =
+      '<span class="' + (right === total ? 'green' : 'dr') + '">' + right + ' / ' + total +
+      '</span> <span class="gray">correct</span>';
+  };
+}
+
+/* ══════ 测验（逐题） ══════ */
+function mountQuiz(rootId, QS){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var i = 0, score = 0;
+  function render(){
+    var q = QS[i];
+    var h = '<div class="qstem">' + q.s + '</div><div class="qopts">';
+    q.o.forEach(function(t, k){
+      h += '<button class="qopt" data-k="' + k + '">' + String.fromCharCode(65 + k) + '. &nbsp;' + t + '</button>';
+    });
+    h += '</div><div class="qfb" id="' + rootId + 'fb"></div>' +
+         '<div class="qmeta">Question ' + (i + 1) + ' / ' + QS.length + ' &nbsp;·&nbsp; score ' + score + '</div>';
+    root.innerHTML = h;
+    root.querySelectorAll('.qopt').forEach(function(b){
+      b.onclick = function(){
+        var k = +b.dataset.k;
+        root.querySelectorAll('.qopt').forEach(function(x){ x.disabled = true; });
+        if(k === q.a){ b.classList.add('correct'); score++; }
+        else {
+          b.classList.add('wrong');
+          root.querySelectorAll('.qopt')[q.a].classList.add('correct');
+        }
+        document.getElementById(rootId + 'fb').innerHTML = q.e;
+        var nb = document.createElement('button');
+        nb.className = 'big-btn'; nb.style.marginTop = '12px';
+        nb.textContent = (i + 1 < QS.length) ? 'Next \u279c' : 'See result \u2714';
+        nb.onclick = function(){
+          if(i + 1 < QS.length){ i++; render(); } else { finish(); }
+        };
+        root.appendChild(nb);
+      };
+    });
+  }
+  function finish(){
+    root.innerHTML = '<div class="result"><h2>Result</h2><div class="big">' +
+      score + ' / ' + QS.length + '</div>' +
+      '<button class="big-btn ghost" id="' + rootId + 'again">Try again</button></div>';
+    document.getElementById(rootId + 'again').onclick = function(){ i = 0; score = 0; render(); };
+  }
+  render();
+}
+
+/* ══════ SVG 小工具 ══════ */
+function mk(tag, attrs, parent){
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(var k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function clearSvg(id){
+  var s = document.getElementById(id);
+  if(!s) return null;
+  while(s.firstChild) s.removeChild(s.firstChild);
+  return s;
+}
+/* 坐标轴：x 向右，y 向上（用像素高度换算） */
+function drawAxes(svg, box, xLabel, yLabel){
+  var x0 = box.x, y0 = box.y + box.h;
+  mk('line', {x1: x0, y1: y0, x2: x0 + box.w, y2: y0, stroke: '#333', 'stroke-width': 2}, svg);
+  mk('line', {x1: x0, y1: y0, x2: x0, y2: box.y, stroke: '#333', 'stroke-width': 2}, svg);
+  var t1 = mk('text', {x: x0 - 6, y: box.y - 8, 'text-anchor': 'end',
+    'font-size': 24, fill: '#5b6b7b'}, svg);
+  t1.textContent = yLabel;
+  var t2 = mk('text', {x: x0 + box.w, y: y0 + 26, 'text-anchor': 'end',
+    'font-size': 24, fill: '#5b6b7b'}, svg);
+  t2.textContent = xLabel;
+}
+
+
+/* ══════ 市场图（供求 + 平移 + 管制线） ══════ */
+/* 二分法求交点：D 与 S 都可能是平移过的，线性函数也能解，但统一用数值法更省事 */
+function solveP(cfg, k, m){
+  var lo = 0, hi = cfg.pmax;
+  for(var it = 0; it < 60; it++){
+    var mid = (lo + hi) / 2;
+    var gap = (cfg.d(mid) + k) - (cfg.s(mid) + m);
+    if(gap > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function drawMarket(svgId, cfg, line, label, kind, k, m){
+  k = k || 0; m = m || 0;
+  var svg = clearSvg(svgId); if(!svg) return;
+  var W = 720, H = 520, pl = 76, pr = 30, pt = 24, pb = 56;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var x0 = pl, y0 = H - pb, w = W - pl - pr, h = H - pt - pb;
+  function X(q){ return x0 + q / cfg.qmax * w; }
+  function Y(p){ return y0 - p / cfg.pmax * h; }
+
+  mk('line', {x1:x0, y1:y0, x2:x0+w, y2:y0, stroke:'#333', 'stroke-width':2}, svg);
+  mk('line', {x1:x0, y1:y0, x2:x0, y2:pt, stroke:'#333', 'stroke-width':2}, svg);
+  var ty = mk('text', {x:x0-8, y:pt-6, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  ty.textContent = cfg.pl;
+  var tx = mk('text', {x:x0+w/2, y:y0+32, 'text-anchor':'middle', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  tx.textContent = cfg.ql;
+  var t0 = mk('text', {x:x0-10, y:y0+18, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  t0.textContent = '0';
+
+  function curve(fn, shift, color, tag, dash, tagdy, tagAtStart){
+    var pts = [];
+    for(var i = 0; i <= 240; i++){
+      var p = cfg.pmax * i / 240, q = fn(p) + shift;
+      if(q >= -0.001 && q <= cfg.qmax) pts.push([X(q), Y(p)]);
+    }
+    if(pts.length < 2) return;
+    var d = pts.map(function(pt, i){ return (i ? 'L' : 'M') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ');
+    mk('path', {d:d, fill:'none', stroke:color, 'stroke-width':dash ? 2 : 3,
+      'stroke-linecap':'round', 'stroke-dasharray': dash || 'none'}, svg);
+    if(tag){
+      var last = tagAtStart ? pts[0] : pts[pts.length-1];
+      var lb = mk('text', {x:last[0]+8, y:last[1]+(tagdy||0), 'font-size': 26, 'font-weight':700,
+        fill:color, stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+      lb.textContent = tag;
+    }
+  }
+
+  var shifted = (k !== 0 || m !== 0);
+  if(shifted){
+    if(k !== 0) curve(cfg.d, 0, '#c8d2dd', 'D', '6 5', -12, true);
+    if(m !== 0) curve(cfg.s, 0, '#c8d2dd', 'S', '6 5', -8, false);
+  }
+  curve(cfg.d, k, '#2E4A6B', k !== 0 ? 'D1' : 'D', null, -12, true);
+  curve(cfg.s, m, '#1E88E5', m !== 0 ? 'S1' : 'S', null, m !== 0 ? -8 : 22, false);
+
+  /* 原均衡 */
+  if(shifted){
+    mk('circle', {cx:X(cfg.eqQ), cy:Y(cfg.eqP), r:4.5, fill:'#c8d2dd'}, svg);
+    mk('line', {x1:X(cfg.eqQ), y1:Y(cfg.eqP), x2:X(cfg.eqQ), y2:y0,
+      stroke:'#e3ebf4', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+    mk('line', {x1:x0, y1:Y(cfg.eqP), x2:X(cfg.eqQ), y2:Y(cfg.eqP),
+      stroke:'#e3ebf4', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+  }
+
+  var eqP = solveP(cfg, k, m), eqQ = cfg.d(eqP) + k;
+  var ecol = shifted ? '#1A73E8' : '#2E4A6B';
+  mk('circle', {cx:X(eqQ), cy:Y(eqP), r:5.5, fill:ecol}, svg);
+  mk('line', {x1:X(eqQ), y1:Y(eqP), x2:X(eqQ), y2:y0,
+    stroke:'#cfdff0', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+  mk('line', {x1:x0, y1:Y(eqP), x2:X(eqQ), y2:Y(eqP),
+    stroke:'#cfdff0', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+
+  var eqT = mk('text', {x:x0-10, y:Y(eqP)+6, 'text-anchor':'end', 'font-size': 24,
+    fill: shifted ? '#1A73E8' : '#5b6b7b', 'font-weight': shifted ? 700 : 400,
+    stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  eqT.textContent = cfg.unit + (Math.round(eqP*10)/10);
+  if(shifted){
+    var eqT0 = mk('text', {x:x0-10, y:Y(cfg.eqP)+6, 'text-anchor':'end', 'font-size': 24,
+      fill:'#aab4c0', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+    eqT0.textContent = cfg.unit + cfg.eqP;
+  }
+
+  if(line === null || line === undefined) return {eqP:eqP, eqQ:eqQ};
+
+  var qd = cfg.d(line), qs = cfg.s(line);
+  var col = (kind === 'ceiling') ? '#C62828' : '#00838F';
+  mk('line', {x1:x0, y1:Y(line), x2:X(Math.min(cfg.qmax, Math.max(qd, qs))), y2:Y(line),
+    stroke:col, 'stroke-width':3.5}, svg);
+  var lt = mk('text', {x:x0+8, y:Y(line)-10, 'font-size': 26, 'font-weight':700, fill:col,
+    stroke:'#fff', 'stroke-width':5, 'paint-order':'stroke'}, svg);
+  lt.textContent = label;
+
+  var binding = (kind === 'ceiling') ? (line < eqP) : (line > eqP);
+  if(!binding) return {binding:false, qd:qd, qs:qs, gap:0};
+
+  mk('line', {x1:X(qd), y1:Y(line), x2:X(qd), y2:y0, stroke:col, 'stroke-width':1.5,
+    'stroke-dasharray':'4 4'}, svg);
+  mk('line', {x1:X(qs), y1:Y(line), x2:X(qs), y2:y0, stroke:col, 'stroke-width':1.5,
+    'stroke-dasharray':'4 4'}, svg);
+  mk('line', {x1:X(qd), y1:y0+16, x2:X(qs), y2:y0+16, stroke:col, 'stroke-width':3}, svg);
+  var gt = mk('text', {x:(X(qd)+X(qs))/2, y:y0+40, 'text-anchor':'middle', 'font-size': 26,
+    'font-weight':700, fill:col}, svg);
+  gt.textContent = Math.abs(qs - qd).toFixed(1).replace('.0','') + ' ' + cfg.qu;
+  return {binding:true, qd:qd, qs:qs, gap:Math.abs(qs - qd), eqP:eqP, eqQ:eqQ};
+}
+
+/* ══════ 四象限分类（带图片） ══════ */
+function mountQuad(rootId, items){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var QUADS = [
+    {id:'private', t:'PRIVATE GOOD',      d:'rival + excludable'},
+    {id:'common',  t:'COMMON RESOURCE',   d:'rival + non-excludable'},
+    {id:'club',    t:'CLUB GOOD',         d:'non-rival + excludable'},
+    {id:'public',  t:'PUBLIC GOOD',       d:'non-rival + non-excludable'}
+  ];
+  var h = '<div class="game"><div class="pool" id="' + rootId + 'pool">' +
+          '<div class="ph">DRAG INTO A QUADRANT</div></div><div class="quad-wrap">';
+  QUADS.forEach(function(q){
+    h += '<div class="quad" data-zone="' + q.id + '"><div class="qt">' + q.t +
+         '</div><div class="qd">' + q.d + '</div><div class="body"></div></div>';
+  });
+  h += '</div></div><div class="row" style="margin-top:10px;align-items:center;gap:14px">' +
+       '<button class="big-btn" id="' + rootId + 'chk">Check</button>' +
+       '<div class="readout" id="' + rootId + 'res"></div></div>';
+  root.innerHTML = h;
+
+  var pool = document.getElementById(rootId + 'pool');
+  items.forEach(function(it, i){
+    var el = document.createElement('div');
+    el.className = 'chip ' + (it.img ? 'imgchip' : 'small');
+    el.draggable = true;
+    el.dataset.ans = it.a;
+    el.dataset.i = i;
+    el.innerHTML = it.img ? '<img src="' + it.img + '" alt=""><span>' + it.t + '</span>' : it.t;
+    el.addEventListener('dragstart', function(e){
+      e.dataTransfer.setData('text/plain', i); e.dataTransfer.effectAllowed = 'move';
+    });
+    el.addEventListener('click', function(){
+      if(el.classList.contains('ok')) return;
+      var cur = root.querySelector('.chip.picked');
+      if(cur === el){ el.classList.remove('picked'); return; }
+      if(cur) cur.classList.remove('picked');
+      el.classList.add('picked');
+    });
+    pool.appendChild(el);
+  });
+
+  root.querySelectorAll('.quad').forEach(function(z){
+    z.addEventListener('dragover', function(e){ e.preventDefault(); z.classList.add('hot'); });
+    z.addEventListener('dragleave', function(){ z.classList.remove('hot'); });
+    z.addEventListener('drop', function(e){
+      e.preventDefault(); z.classList.remove('hot');
+      var i = +e.dataTransfer.getData('text/plain');
+      var chip = root.querySelector('.chip[data-i="' + i + '"]');
+      if(chip){ z.querySelector('.body').appendChild(chip); chip.classList.remove('ok','no'); }
+    });
+    z.addEventListener('click', function(){
+      var pick = root.querySelector('.chip.picked');
+      if(pick){ z.querySelector('.body').appendChild(pick); pick.classList.remove('picked','ok','no'); }
+    });
+  });
+
+  document.getElementById(rootId + 'chk').onclick = function(){
+    var right = 0, total = root.querySelectorAll('.chip').length;
+    root.querySelectorAll('.chip').forEach(function(c){
+      var z = c.closest('.quad');
+      c.classList.remove('ok','no');
+      if(!z) return;
+      if(z.dataset.zone === c.dataset.ans){ c.classList.add('ok'); right++; }
+      else { c.classList.add('no'); }
+    });
+    document.getElementById(rootId + 'res').innerHTML =
+      '<span class="' + (right === total ? 'green' : 'dr') + '" style="font-size:30px">' +
+      right + ' / ' + total + '</span> <span class="gray">correct</span>';
+  };
+}
+var QUESTS = [
+ {s:'As disposable income rises, what usually happens to the proportion of income spent?',
+  o:['it rises','it falls','it stays the same','it falls to zero'],
+  a:1, e:'The amount spent rises, but a smaller share of income goes on spending \u2014 the rest is saved. Basic needs have a ceiling.'},
+ {s:'A household spends \u00a5480 of a \u00a5500 income. What is its saving?',
+  o:['\u00a520','\u00a5480','\u00a5980','\u00a3500'],
+  a:0, e:'Saving = income \u2212 spending = 500 \u2212 480 = \u00a520. Saving is the gap, not a separate income.'},
+ {s:'What is meant by dissaving?',
+  o:['saving in a bank','spending more than income, by drawing on savings or borrowing',
+     'a fall in the interest rate','saving less than last year'],
+  a:1, e:'At very low incomes the household must spend more than it earns. The gap is covered by past savings or by borrowing.'},
+ {s:'Which is most likely to cause a rise in household spending?',
+  o:['a fall in consumer confidence','a rise in the rate of interest',
+     'a rise in disposable income','a rise in income tax'],
+  a:2, e:'Higher disposable income means more can be spent. The other three all reduce spending.'},
+ {s:'A central bank raises interest rates. What is the most likely effect on saving and on spending?',
+  o:['saving rises, spending rises','saving rises, spending falls',
+     'saving falls, spending falls','saving falls, spending rises'],
+  a:1, e:'Saving earns more, so households save more; borrowing costs more, so they borrow and spend less. Savers\u2019 extra spending is outweighed because savers are richer and spend a smaller share.'},
+ {s:'Two households have the same income but one spends far more. Which explanation fits best?',
+  o:['the one that spends more has a lower interest rate',
+     'the households differ in age, confidence or culture',
+     'spending is fixed by income alone','the one that spends more has no savings'],
+  a:1, e:'Income is the main influence, but age, confidence and culture explain why equally rich households behave differently.'}
+];
+/* 与 AP Macro 3.2 第二页同一套消费函数，保证跨课程口径一致 */
+function CON(y){ return 15 + 0.85*y - 0.0035*y*y; }
+function SAV(y){ return y - CON(y); }
+
+var X0 = 92, X1 = 664, Y0 = 470, Y1 = 34;   /* 绘图区 */
+
+function pxYd(v){ return X0 + v/100*(X1-X0); }
+function pxVal(v){ return Y0 - v/100*(Y0-Y1); }
+
+function drawCS(){
+  var y = +document.getElementById('yd').value;
+  var svg = clearSvg('csSvg'); if(!svg) return;
+  svg.setAttribute('viewBox', '0 0 720 520');
+
+  /* 轴 */
+  mk('line', {x1:X0, y1:Y0, x2:X1+8, y2:Y0, stroke:'#333', 'stroke-width':2}, svg);
+  mk('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, stroke:'#333', 'stroke-width':2}, svg);
+  var ty = mk('text', {x:X0-8, y:Y1-6, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  ty.textContent = 'Spending (\u00a5 a day)';
+  var tx = mk('text', {x:X1, y:Y0+30, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  tx.textContent = 'Disposable income (\u00a5 a day)';
+  var t0 = mk('text', {x:X0-10, y:Y0+18, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  t0.textContent = '0';
+
+  /* 45 度线：C = Yd */
+  var g45 = mk('line', {x1:pxYd(0), y1:pxVal(0), x2:pxYd(100), y2:pxVal(100),
+    stroke:'#9aa5b1', 'stroke-width':2.5, 'stroke-dasharray':'9 7'}, svg);
+  var l45 = mk('text', {x:pxYd(100)-4, y:pxVal(100)-12, 'text-anchor':'end', 'font-size': 24,
+    'font-weight':700, fill:'#6b7c8f', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  l45.textContent = 'C = Yd';
+
+  /* 消费曲线 */
+  var pts = [];
+  for(var i = 0; i <= 100; i++) pts.push([pxYd(i), pxVal(CON(i))]);
+  mk('path', {d: pts.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' '),
+    fill:'none', stroke:'#1CADE4', 'stroke-width':4, 'stroke-linejoin':'round'}, svg);
+  var lc = mk('text', {x:pxYd(100)+10, y:pxVal(CON(100))+6, 'font-size': 24, 'font-weight':700,
+    fill:'#0e7fae', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  lc.textContent = 'spending';
+
+  /* 当前收入处的竖线 + 缺口 */
+  var cx = pxYd(y), cVal = CON(y), sVal = SAV(y);
+  mk('line', {x1:cx, y1:Y0, x2:cx, y2:pxVal(y), stroke:'#c9d3dd', 'stroke-width':1.5,
+    'stroke-dasharray':'3 3'}, svg);
+  mk('circle', {cx:cx, cy:pxVal(y), r:4, fill:'#9aa5b1'}, svg);
+
+  var col = (sVal >= 0) ? '#2E7D32' : '#C62828';
+  mk('line', {x1:cx, y1:pxVal(cVal), x2:cx, y2:pxVal(y), stroke:col, 'stroke-width':7,
+    'stroke-linecap':'round'}, svg);
+  mk('circle', {cx:cx, cy:pxVal(cVal), r:6, fill:'#1CADE4', stroke:'#fff', 'stroke-width':2}, svg);
+
+  var lab = mk('text', {x:cx+12, y:(pxVal(cVal)+pxVal(y))/2 + (sVal >= 0 ? 0 : 20), 'font-size': 24, 'font-weight':700,
+    fill:col, stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  lab.textContent = (sVal >= 0 ? 'saving' : 'dissaving') + ' \u00a5' + Math.abs(sVal).toFixed(0);
+
+  /* 读数 */
+  var pct = y > 0 ? (cVal / y * 100) : 0;
+  document.getElementById('ydv').textContent = '\u00a5' + y;
+  document.getElementById('rdYd').textContent = '\u00a5' + y;
+  document.getElementById('rdC').textContent = '\u00a5' + cVal.toFixed(0);
+  document.getElementById('rdS').textContent = (sVal >= 0 ? '\u00a5' : '\u2212\u00a5') + Math.abs(sVal).toFixed(0);
+  document.getElementById('rdPct').textContent = pct.toFixed(0) + '%';
+  var note = document.getElementById('csNote');
+  if(sVal < 0){
+    note.innerHTML = '<b class="dr">Spending more than income.</b> The household covers the gap by ' +
+      'drawing on past savings or borrowing.';
+  } else if(pct > 92){
+    note.innerHTML = 'Almost everything is spent. Saving is possible, but small.';
+  } else {
+    note.innerHTML = 'Spending is <b>' + pct.toFixed(0) + '%</b> of income \u2014 and that share keeps ' +
+      '<b>falling</b> as income rises, even though the amount spent keeps rising.';
+  }
+}
+
+/* 利率：只讲方向，不编数值 */
+function drawRate(){
+  var r = +document.getElementById('rate').value;
+  document.getElementById('ratev').textContent = r + '%';
+  function row(id, arrow, txt){
+    var el = document.getElementById(id);
+    var c = arrow === '\u2191' ? 'dr' : (arrow === '\u2193' ? 'blue' : 'gray');
+    el.innerHTML = '<b class="' + c + '" style="font-size:30px">' + arrow + '</b> &nbsp;' + txt;
+  }
+  if(r <= 3){
+    row('rowS', '\u2193', 'saving earns little \u2014 why lock money away');
+    row('rowB', '\u2191', 'borrowing is cheap');
+    row('rowC', '\u2191', 'so households spend more');
+  } else if(r >= 7){
+    row('rowS', '\u2191', 'saving earns a real reward');
+    row('rowB', '\u2193', 'borrowing is expensive \u2014 new loans fall');
+    row('rowC', '\u2193', 'and spending falls, including for existing borrowers');
+  } else {
+    row('rowS', '\u2014', 'saving is neither strongly rewarded nor punished');
+    row('rowB', '\u2014', 'borrowing is neither cheap nor dear');
+    row('rowC', '\u2014', 'spending changes little');
+  }
+}
+
+function onSlide(i){
+  if(i === 3) drawCS();
+  if(i === 6) drawRate();
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  bootDeck();
+  ['yd','rate'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('input', function(){
+      if(id === 'yd') drawCS(); else drawRate();
+    });
+  });
+  mountDC('dc1', [
+    {t:'Her pay rises 20% and she saves a larger share', a:'income'},
+    {t:'Mortgage payments jump after rates rise', a:'rate'},
+    {t:'Worried about next year, the family stops eating out', a:'conf'},
+    {t:'A couple in their thirties with two children spend almost everything', a:'age'},
+    {t:'A family keeps its festival spending after moving abroad', a:'cult'}
+  ], [{id:'income', label:'Income'}, {id:'rate', label:'Interest rate'},
+      {id:'conf', label:'Confidence'}, {id:'age', label:'Age'}, {id:'cult', label:'Culture'}]);
+  mountQuiz('qz1', QUESTS);
+});
+
+/* ── 统一收尾：填空揭示 ── */
+var _BL_I = 0;
+function revealNext(){
+  var bs = document.querySelectorAll('.bl');
+  if(!bs.length) return;
+  if(_BL_I < bs.length){
+    bs[_BL_I].textContent = bs[_BL_I].dataset.a;
+    bs[_BL_I].classList.add('on');
+    _BL_I++;
+  }
+  var b = document.getElementById('blBtn');
+  if(b && _BL_I >= bs.length){ b.disabled = true; b.textContent = 'All done \u2714'; }
+}
+function resetBlanks(){
+  _BL_I = 0;
+  document.querySelectorAll('.bl').forEach(function(x){ x.textContent = ''; x.classList.remove('on'); });
+  var b = document.getElementById('blBtn');
+  if(b){ b.disabled = false; b.textContent = 'Next \u25b6'; }
+}
+
+</script>
+<script>(function(){function r(){try{if(typeof drawCS==="function")drawCS()}catch(e){}}var v=document.querySelector(".view");if(v&&window.MutationObserver){new MutationObserver(r).observe(v,{subtree:true,attributes:true,attributeFilter:["class"]})}window.addEventListener("load",function(){setTimeout(r,250)});window.addEventListener("resize",r);})();</script>
+<script>document.addEventListener("click",function(e){if(!e.target.classList.contains("stepbtn"))return;var c=e.target.closest(".content");var s=c.querySelector(".step");if(s){s.style.display="block";e.target.style.display="none";}});</script>
+</body>
+</html>
