@@ -1351,7 +1351,7 @@ a { color: var(--gold-deep); }
      · 三列并排，页高由**最长的那一列**决定。实测 1440 视口下 AP Micro 14 条
        把整页顶到 2958px，而 IGCSE Econ 那一列底下空出 761px。
      · 列高差距越大，"不均衡"越明显；课程数一多还会更窄。
-   v3 改成：顶部一条筛选条（All / 各课程，带节数），下面三部**上下相邻**，
+   v3 改成：顶部一条筛选条（All / 各课程，带节数），下面四部**上下相邻**，
    每部内部是自适应网格。于是：
      · 页高随**总条目数**线性增长，而不是随最长那一列
      · 整列空白消失（每一部自己填满自己的宽度）
@@ -1764,6 +1764,10 @@ a { color: var(--gold-deep); }
         <span class="pick__dot" aria-hidden="true"></span>
         <span>All courses</span>
       </button>
+      <button class="pick__chip" type="button" data-pick="General" style="--c:#A8791F">
+        <span class="pick__dot" aria-hidden="true"></span>
+        <span>General</span>
+      </button>
       <button class="pick__chip" type="button" data-pick="AP Macro" style="--c:#24507E">
         <span class="pick__dot" aria-hidden="true"></span>
         <span>AP Macro</span>
@@ -1782,8 +1786,33 @@ a { color: var(--gold-deep); }
       </button>
   </nav>
 
-  <!-- ===================== 三部卷册 ===================== -->
+  <!-- ===================== 分类卷册 ===================== -->
   <main class="volumes">
+
+    <section class="volume" data-course="General" style="--vol:#A8791F">
+      <div class="vol-head" data-reveal data-reveal-delay="140">
+        <span class="vol-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.6c2.8-.8 5.2-.4 8 1.1 2.8-1.5 5.2-1.9 8-1.1v12.8c-2.8-.8-5.2-.4-8 1.1-2.8-1.5-5.2-1.9-8-1.1V5.6z"
+                  stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round" opacity=".65"/>
+            <path d="M12 6.7v12.8" stroke="var(--gold-bright)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="vol-title">
+          <h2>General</h2>
+          <span class="count">Beyond the curriculum</span>
+        </span>
+      </div>
+
+      <ul class="entries">
+        <li>
+          <a class="entry" href="general/The%20Method%20of%20Economics.html">
+            <span class="name">The Method of Economics &middot; Unit 1 &middot; Lesson 5</span>
+            <span class="meta"><span class="no">2.2</span><span class="date">Updated 2026-09-04</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <section class="volume" data-course="AP Macro" style="--vol:#24507E">
       <div class="vol-head" data-reveal data-reveal-delay="200">
@@ -1820,12 +1849,6 @@ a { color: var(--gold-deep); }
           <a class="entry" href="AP%20Macro/AP%20Macro%202.1%20Micro%20Foundations%20%26%20Bridge%20to%20Macro.html">
             <span class="name">Micro Foundations &amp; Bridge to Macro &middot; Unit 1 &middot; Lessons 3–4</span>
             <span class="meta"><span class="no">2.1</span><span class="date">Updated 2026-09-07</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="entry" href="AP%20Macro/AP%20Macro%202.2%20The%20Method%20of%20Economics.html">
-            <span class="name">The Method of Economics &middot; Unit 1 &middot; Lesson 5</span>
-            <span class="meta"><span class="no">2.2</span><span class="date">Updated 2026-09-04</span></span>
           </a>
         </li>
         <li>
@@ -2220,7 +2243,7 @@ a { color: var(--gold-deep); }
   <div class="tally" data-reveal data-reveal-delay="470">
     <span class="lbl">Projector-ready lesson decks</span>
     <span class="sep" aria-hidden="true"></span>
-    <span class="lbl">AP Micro &middot; AP Macro &middot; IGCSE</span>
+    <span class="lbl">General &middot; AP Micro &middot; AP Macro &middot; IGCSE</span>
     <span class="sep" aria-hidden="true"></span>
     <span class="lbl">Single screen per page</span>
   </div>
