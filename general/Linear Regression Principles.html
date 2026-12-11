@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Regression — Fitting a Line to Noisy Data</title>
+<style>
+:root{--accent:#1CADE4;--accent-dark:#0e7fae;--accent-light:#e3f4fb;--ink:#1f2d3d;--sub:#5b7288;--bg:#f4f8fc;--card:#ffffff;--line:#cfe0ee;--red:#d9534f;--red-light:#fdeaea;--green:#2e9e6b;--green-light:#e8f6ef;--amber:#e6a23c;--amber-light:#fdf3e3;--violet:#6a4fb6;--violet-light:#f0ecfa;--grid:#e3edf6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+     display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+main{flex:1;min-height:0;position:relative;}
+.progress{position:fixed;top:0;left:0;height:6px;background:var(--accent);width:0;z-index:99;transition:width .35s;}
+.slide{position:absolute;inset:0;padding:2.8vh 3vw 2vh;display:none;flex-direction:column;
+       opacity:0;transform:translateX(28px);transition:opacity .4s,transform .4s;overflow-y:auto;}
+.slide.active{display:flex;opacity:1;transform:none;}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1vh 2vw;background:#fff;border-top:2px solid var(--line);}
+.navbtn{background:var(--accent);color:#fff;border:none;border-radius:9px;font-size:clamp(22px,2.3vh,26px);
+        font-weight:700;padding:.8vh 1.5vw;cursor:pointer;font-family:inherit;}
+.navbtn:disabled{background:#b9c9d6;cursor:not-allowed;}
+.dots{display:flex;gap:.5vw;align-items:center;}
+.dot{width:14px;height:14px;border-radius:50%;background:#c4d6e4;cursor:pointer;transition:background .2s,transform .2s;}
+.dot.active{background:var(--accent);transform:scale(1.25);}
+.pageinfo{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;}
+.copy{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;margin-left:1.2vw;white-space:nowrap;}
+
+/* ============ content namespace ============ */
+.lr{display:block;}
+.lr .fade{transition:opacity .45s;}
+.lr .tag{font-size:clamp(22px,2.1vh,26px);font-weight:700;color:var(--accent-dark);letter-spacing:.5px;margin-bottom:.5vh;}
+.lr h1{font-size:clamp(32px,3.6vh,46px);color:var(--ink);line-height:1.22;margin-bottom:.8vh;}
+.lr h2{font-size:clamp(27px,3vh,36px);color:var(--ink);line-height:1.26;margin-bottom:.7vh;}
+.lr h3{font-size:clamp(24px,2.5vh,30px);color:var(--accent-dark);margin-bottom:.5vh;}
+.lr p{font-size:clamp(23px,2.4vh,28px);line-height:1.5;margin-bottom:.7vh;}
+.lr ul,.lr ol{margin-left:1.5em;margin-bottom:.6vh;}
+.lr li{font-size:clamp(23px,2.4vh,28px);line-height:1.45;margin-bottom:.45vh;}
+.lr b{color:var(--ink);}
+.lr .accent{color:var(--accent-dark);}
+.lr .note{font-size:clamp(22px,2.2vh,26px);color:var(--sub);line-height:1.45;}
+.lr .exl{margin:0;list-style:none;}
+.lr .exl li{font-size:clamp(22px,2.2vh,25px);line-height:1.35;margin-bottom:.5vh;}
+.lr .grow{flex:1;min-height:0;display:flex;flex-direction:column;}
+.lr .cards{display:flex;gap:1.1vw;flex-wrap:wrap;}
+.lr .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.4vh 1.2vw;flex:1 1 0;min-width:17%;}
+.lr .card h3{font-size:clamp(24px,2.5vh,29px);color:var(--accent-dark);margin-bottom:.5vh;}
+.lr .card p{font-size:clamp(22px,2.3vh,26px);margin-bottom:.3vh;}
+.lr .card .big{font-size:clamp(26px,2.8vh,33px);font-weight:800;color:var(--ink);}
+.lr .card.win{background:var(--green-light);border-color:var(--green);}
+.lr .card.warn{background:var(--amber-light);border-color:var(--amber);}
+.lr .card.lose{background:var(--red-light);border-color:var(--red);}
+.lr .card.blue{background:var(--accent-light);border-color:var(--accent);}
+.lr .card.vio{background:var(--violet-light);border-color:var(--violet);}
+.lr table{border-collapse:collapse;width:100%;background:var(--card);}
+.lr th,.lr td{border:2px solid var(--line);padding:.75vh .8vw;text-align:center;font-size:clamp(22px,2.3vh,26px);line-height:1.35;}
+.lr th{background:var(--accent-light);color:var(--accent-dark);font-weight:700;}
+.lr td.l{text-align:left;}
+.lr td.hi{background:var(--green-light);font-weight:800;}
+.lr td.lo{color:var(--red);font-weight:800;}
+.lr .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;
+     font-size:clamp(22px,2.4vh,26px);font-weight:700;padding:1vh 1.5vw;cursor:pointer;
+     transition:background .2s,transform .1s;user-select:none;font-family:inherit;}
+.lr .btn:hover{background:var(--accent-dark);}
+.lr .btn:active{transform:scale(.97);}
+.lr .btn.ghost{background:#fff;color:var(--accent-dark);border:2px solid var(--accent);}
+.lr .btn.ghost:hover{background:var(--accent-light);}
+.lr .btn.green{background:var(--green);}
+.lr .btn.green:hover{background:#257e55;}
+.lr .btn.red{background:var(--red);}
+.lr .btn.sm{font-size:clamp(22px,2.2vh,25px);padding:.7vh 1vw;}
+.lr .btn:disabled{background:#b9c9d6;cursor:not-allowed;}
+.lr .btnrow{display:flex;gap:.9vw;align-items:center;margin-top:.9vh;flex-wrap:wrap;}
+.lr .hl{background:var(--accent-light);border-left:6px solid var(--accent);padding:1vh 1.1vw;
+    border-radius:0 10px 10px 0;font-size:clamp(23px,2.4vh,28px);font-weight:700;color:var(--ink);line-height:1.45;}
+.lr .hl.green{background:var(--green-light);border-color:var(--green);}
+.lr .hl.amber{background:var(--amber-light);border-color:var(--amber);}
+.lr .hl.red{background:var(--red-light);border-color:var(--red);}
+.lr .hl.violet{background:var(--violet-light);border-color:var(--violet);}
+.lr .cover{justify-content:center;align-items:center;gap:2.2vh;text-align:center;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;}
+.lr .cover h1{font-size:clamp(52px,7vh,92px);line-height:1.14;color:#fff;margin-bottom:1.2vh;}
+.lr .cover .tag{color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:.5vh 1.2vw;}
+.lr .cover .q{font-size:clamp(30px,3.8vh,48px);color:#fff;font-weight:700;max-width:90%;line-height:1.3;}
+.lr .cover p{font-size:clamp(24px,2.8vh,34px);color:rgba(255,255,255,.92);max-width:80%;}
+.lr .cover .meta{position:absolute;bottom:3.4vh;left:0;right:0;text-align:center;
+    font-size:clamp(22px,2.3vh,27px);color:rgba(255,255,255,.85);}
+.lr .stage{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.5vh 1.3vw;margin:.7vh 0;}
+.lr .svgwrap{flex:1;min-height:0;display:flex;gap:1.4vw;align-items:stretch;}
+.lr .svgbox{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:.3vh;}
+.lr .svgbox svg{flex:1 1 0;min-height:0;width:100%;display:block;}
+.lr .side{flex:0 0 30%;min-width:260px;display:flex;flex-direction:column;gap:.8vh;justify-content:center;}
+.lr .cap{font-size:clamp(23px,2.4vh,28px);font-weight:800;color:var(--accent-dark);text-align:center;}
+.lr .cap.sub{font-size:clamp(22px,2.2vh,26px);font-weight:600;color:var(--sub);}
+.lr .lgd{display:flex;flex-wrap:wrap;gap:.3vh 1.6vw;justify-content:center;align-items:center;width:100%;
+    font-size:clamp(22px,2.2vh,25px);font-weight:700;color:var(--ink);
+    background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7vh 1vw;margin-bottom:.6vh;}
+.lr .lgd span{display:flex;align-items:center;gap:.45vw;white-space:nowrap;}
+.lr .lgd .sw{display:inline-block;width:42px;height:7px;border-radius:4px;flex:0 0 auto;}
+/* --- math --- */
+.lr .mstep{display:flex;gap:.9vw;align-items:center;background:var(--card);border:2px solid var(--line);
+    border-left:8px solid var(--accent);border-radius:12px;padding:.65vh 1vw;margin-bottom:.6vh;}
+.lr .mstep .no{flex:0 0 auto;width:2.6vw;min-width:44px;height:2.6vw;min-height:44px;border-radius:50%;
+    background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(23px,2.4vh,28px);font-weight:800;}
+.lr .mstep .mbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2vh;}
+.lr .mstep .mtitle{font-size:clamp(22px,2.3vh,27px);font-weight:800;color:var(--accent-dark);line-height:1.25;}
+.lr .mstep .mnote{font-size:clamp(22px,2.2vh,25px);color:var(--sub);line-height:1.35;}
+/* fractions: hairline bar, numerator and denominator centred on the maths axis */
+.lr .mfrac,.lr .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    vertical-align:middle;line-height:1.16;margin:0 .2em;font-size:1em;position:relative;top:.05em;}
+.lr .mfrac .num,.lr .frac .num{padding:0 .3em .09em;border-bottom:.06em solid currentColor;}
+.lr .mfrac .den,.lr .frac .den{padding:.09em .3em 0;}
+.lr .eqbox{display:flex;align-items:center;justify-content:center;gap:.5vw;flex-wrap:wrap;
+    background:var(--accent-dark);color:#fff;border-radius:12px;padding:.7vh 1vw;margin:.5vh 0;
+    font-size:clamp(24px,2.7vh,34px);font-weight:800;line-height:1.4;text-align:center;}
+.lr .eqbox.green{background:var(--green);}
+.lr .eqbox.amber{background:var(--amber);}
+.lr .eqbox.violet{background:var(--violet);}
+.lr .eqbox.red{background:var(--red);}
+.lr .eqbox.ghost{background:#fff;color:var(--ink);border:3px solid var(--accent);}
+.lr .eqbox .lbl{font-size:clamp(22px,2.1vh,24px);font-weight:700;opacity:.92;}
+/* note: .eqbox used to carry its own .frac rule at font-size:.8em, which pushed the
+   numerator and denominator below the 22px floor. Merged into .mfrac / .frac above. */
+/* inline single maths variable: maths face, italic, same size as the surrounding text */
+.lr .mvar{font-family:"Cambria","Cambria Math",Georgia,"Times New Roman",serif;font-style:italic;}
+.lr .mrow{display:flex;align-items:center;gap:.6vw;flex-wrap:wrap;font-size:clamp(23px,2.4vh,28px);}
+/* ============ maths typesetting (established 2026-10-08) ============
+   Rules: variables italic / numerals and function names upright / operators spaced /
+   scripts positioned relatively / fractions with a hairline bar / overbars and hats
+   drawn in CSS instead of combining characters.
+   Usage: wrap a formula in <span class="ma"> and leave the source as plain text
+   (L = 4F + 10); typesetMath() italicises the single letters on page load. */
+.lr .ma,.lr .eqbox,.lr .mcell{
+  font-family:"Cambria","Cambria Math",Georgia,"Times New Roman",serif;
+  font-variant-numeric:lining-nums tabular-nums;}
+.lr .ma{font-size:1.2em;line-height:1.22;}
+.lr .eqbox .ma,.lr .stat .ma,.lr td .ma,.lr .lgd .ma{font-size:1em;}
+.lr .ma i,.lr .eqbox i,.lr .mcell i{font-style:italic;font-weight:inherit;}
+.lr .ma .fn,.lr .eqbox .fn,.lr .mcell .fn{font-style:normal;}
+.lr .ma .fn::after,.lr .eqbox .fn::after{content:"";display:inline-block;width:.15em;}
+.lr .ma sup,.lr .ma sub,.lr .eqbox sup,.lr .eqbox sub,.lr .mcell sup,.lr .mcell sub{
+  font-size:.82em;line-height:0;font-style:normal;position:relative;vertical-align:baseline;}
+.lr .ma sup,.lr .eqbox sup,.lr .mcell sup{top:-.55em;}
+.lr .ma sub,.lr .eqbox sub,.lr .mcell sub{top:.14em;}
+.lr .bigop{font-size:1.32em;line-height:1;font-style:normal;position:relative;top:.08em;margin-right:.03em;}
+.lr .bar,.lr .hat{position:relative;display:inline-block;}
+.lr .bar::after{content:"";position:absolute;left:-.05em;right:-.05em;bottom:1.05em;
+  height:.06em;background:currentColor;border-radius:.03em;}
+.lr .hat::after{content:"";position:absolute;left:50%;bottom:.98em;transform:translateX(-50%);
+  width:0;height:0;border-left:.15em solid transparent;border-right:.15em solid transparent;
+  border-bottom:.16em solid currentColor;}
+/* --- controls --- */
+.lr .lab{display:flex;align-items:center;gap:.9vw;flex-wrap:wrap;font-size:clamp(22px,2.3vh,26px);
+    background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8vh 1vw;}
+.lr .lab label{font-weight:800;color:var(--ink);white-space:nowrap;}
+.lr .lab input[type=range]{flex:1;min-width:150px;height:8px;cursor:pointer;accent-color:var(--accent);}
+.lr .lab .val{font-weight:800;color:var(--accent-dark);min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums;}
+.lr .stat{background:var(--accent-light);border-radius:12px;padding:.9vh 1vw;text-align:center;}
+.lr .stat .n{font-size:clamp(30px,3.6vh,46px);font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;}
+.lr .stat .t{font-size:clamp(22px,2.2vh,25px);color:var(--sub);font-weight:700;}
+.lr .stat.bad{background:var(--red-light);} .lr .stat.bad .n{color:var(--red);}
+.lr .stat.good{background:var(--green-light);} .lr .stat.good .n{color:var(--green);}
+.lr .stat.warn{background:var(--amber-light);} .lr .stat.warn .n{color:var(--amber);}
+.lr .reveal{display:none;}
+.lr .reveal.on{display:block;}
+.lr .dim{opacity:0;transition:opacity .45s;}
+.lr .dim.on{opacity:1;}
+.lr .fill{display:inline-block;min-width:4em;border-bottom:3px solid var(--accent-dark);color:transparent;
+    font-weight:800;text-align:center;cursor:pointer;}
+.lr .fill.done{color:var(--green);border-color:var(--green);}
+.lr .badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+    padding:.2em 1em;font-size:clamp(22px,2.2vh,25px);font-weight:800;}
+.lr .badge.r{background:var(--red);} .lr .badge.g{background:var(--green);}
+.lr .badge.v{background:var(--violet);}
+@media (max-width:1100px){
+  .lr .svgwrap{flex-direction:column;} .lr .side{flex:1 1 auto;min-width:0;}
+  .lr .cards{flex-direction:column;} .lr .card{min-width:auto;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main>
+<div class="lr">
+<section class="slide cover" id="lr_cover">
+  <div class="tag">AP Macroeconomics &middot; Quantitative Toolbox</div>
+  <h1>Linear Regression</h1>
+  <div class="q">From Hooke's Law to Total Factor Productivity</div>
+  <p>Why we fit a line &middot; how we choose it &middot; what it can and cannot prove</p>
+  <div class="meta">Dr. Jia &middot; &copy; 2026</div>
+</section>
+
+<section class="slide" id="lr_why">
+  <div class="tag">Motivation &middot; 两门科学</div>
+  <h2>Straight lines are everywhere &mdash; in both kinds of science</h2>
+  <div class="cards" style="margin-top:1vh;">
+    <div class="card blue">
+      <h3>Natural sciences</h3>
+      <ul class="exl">
+        <li><b>Hooke's law</b> &nbsp;<span class="ma">F = kx</span> &mdash; force and spring extension</li>
+        <li><b>Ohm's law</b> &nbsp;<span class="ma">V = IR</span> &mdash; voltage and current</li>
+        <li><b>Uniform motion</b> &nbsp;<span class="ma">s = vt</span> &mdash; distance and time at a steady speed</li>
+        <li><b>Gay-Lussac's law</b> &nbsp;<span class="ma">P = kT</span> &mdash; pressure and temperature of a fixed gas</li>
+        <li><b>Heat absorbed</b> &nbsp;<span class="ma">Q = mc&#916;T</span> &mdash; energy and the temperature change</li>
+      </ul>
+    </div>
+    <div class="card vio">
+      <h3>Social sciences</h3>
+      <ul class="exl">
+        <li><b>Demand</b> &nbsp;<span class="ma">Q<sub>d</sub> = a &minus; bP</span> &mdash; price and quantity demanded</li>
+        <li><b>Supply</b> &nbsp;<span class="ma">Q<sub>s</sub> = c + dP</span> &mdash; price and quantity supplied</li>
+        <li><b>Consumption function</b> &nbsp;<span class="ma">C = a + bY<sub>d</sub></span> &mdash; income and household spending</li>
+        <li><b>Investment</b> &nbsp;<span class="ma">I = a &minus; br</span> &mdash; the interest rate and investment</li>
+        <li><b>Okun's law</b> &nbsp;<span class="ma">&#916;u = a &minus; bg</span> &mdash; unemployment and output growth</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hl" style="margin-top:1.2vh;">Different vocabulary, identical task: <b>draw one straight line through a cloud of points</b> &mdash; and then be able to defend where you put it.</div>
+</section>
+<section class="slide" id="lr_ideal">
+  <div class="tag">Physics ① &middot; 理想</div>
+  <h2>Hooke's law: a perfect fit</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 700 540" id="i2svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="side">
+      <div id="i2box" style="display:flex;flex-direction:column;gap:.55vh;"></div>
+      <div class="btnrow">
+        <button class="btn" id="i2Btn">Next step &#9654;</button>
+        <button class="btn ghost" id="i2Reset">Reset</button>
+      </div>
+      <div class="lab">
+        <label for="i2F">F</label>
+        <input type="range" id="i2F" min="0" max="5" step="0.5" value="0">
+        <span class="val" id="i2Fv">0.0 N</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="lr_noisy">
+  <div class="tag">Physics ② &middot; 现实</div>
+  <h2>Now let the measurements go wrong</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 700 540" id="n3svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="side">
+      <div id="n3box" style="display:flex;flex-direction:column;gap:.55vh;"></div>
+      <div class="btnrow">
+        <button class="btn" id="n3Btn">Next step &#9654;</button>
+        <button class="btn ghost" id="n3Reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lr_resid">
+  <div class="tag">Residuals &middot; 残差</div>
+  <h2>A residual is what the line misses</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 700 540" id="r4svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="side">
+      <div class="eqbox">e<sub>i</sub> = L<sub>i</sub> &minus; <span class="hat">L</span><sub>i</sub> = L<sub>i</sub> &minus; (kF<sub>i</sub> + b)</div>
+      <div id="r4box" style="display:flex;flex-direction:column;gap:.55vh;"></div>
+      <div class="btnrow">
+        <button class="btn" id="r4Btn">Next step &#9654;</button>
+        <button class="btn ghost" id="r4Reset">Reset</button>
+      </div>
+      <div class="lab">
+        <label for="r4K">k</label>
+        <input type="range" id="r4K" min="2" max="6" step="0.05" value="2.6">
+        <span class="val" id="r4Kv">2.60</span>
+      </div>
+      <div class="lab">
+        <label for="r4B">b</label>
+        <input type="range" id="r4B" min="4" max="18" step="0.05" value="10.60">
+        <span class="val" id="r4Bv">10.60</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="lr_rules">
+  <div class="tag">Loss functions &middot; 误差</div>
+  <h2>Four ways to say &ldquo;the error is small&rdquo;</h2>
+  <div class="svgwrap" style="margin-top:.5vh;">
+    <div class="side" style="flex:0 0 33%;">
+      <table>
+        <thead><tr><th style="width:56%;">Rule</th><th>What we minimise</th></tr></thead>
+        <tbody>
+          <tr class="rv"><td class="l"><b>1 &middot; Sum of residuals</b></td>
+            <td><span class="ma"><span class="bigop">&#8721;</span>e<sub>i</sub></span></td></tr>
+          <tr class="rv"><td class="l"><b>2 &middot; Absolute residuals</b></td>
+            <td><span class="ma"><span class="bigop">&#8721;</span>|e<sub>i</sub>|</span></td></tr>
+          <tr class="rv hi"><td class="l"><b>3 &middot; Squared residuals</b></td>
+            <td><span class="ma"><span class="bigop">&#8721;</span>e<sub>i</sub><sup>2</sup></span></td></tr>
+          <tr class="rv"><td class="l"><b>4 &middot; Largest residual</b></td>
+            <td><span class="ma">max |e<sub>i</sub>|</span></td></tr>
+        </tbody>
+      </table>
+      <div class="btnrow">
+        <button class="btn" id="rlBtn">Reveal next rule &#9654;</button>
+        <button class="btn ghost" id="rlReset">Reset</button>
+      </div>
+    </div>
+    <div class="svgbox">
+      <div class="lgd">
+        <span><span class="sw" style="background:#8899aa"></span><span class="ma"><span class="bigop">&#8721;</span>e</span> &nbsp;&mdash;&nbsp; any line through the mean point</span>
+        <span><span class="sw" style="background:#e6a23c"></span><span class="ma"><span class="bigop">&#8721;</span>|e|</span> &nbsp;&mdash;&nbsp; <span class="ma">k = 3.28</span>,&nbsp; <span class="ma">b = 11.66</span></span>
+        <span><span class="sw" style="background:#2e9e6b"></span><span class="ma"><span class="bigop">&#8721;</span>e&sup2;</span> &nbsp;&mdash;&nbsp; <span class="ma">k = 3.73</span>,&nbsp; <span class="ma">b = 10.61</span></span>
+        <span><span class="sw" style="background:#6a4fb6"></span><span class="ma">max |e|</span> &nbsp;&mdash;&nbsp; <span class="ma">k = 4.00</span>,&nbsp; <span class="ma">b = 10.05</span></span>
+      </div>
+      <svg viewBox="0 0 700 540" id="rl2svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lr_why2">
+  <div class="tag">Choosing the rule &middot; 规则</div>
+  <h2>Three rules fail &mdash; one rule survives</h2>
+  <table style="margin-top:.6vh;">
+    <thead><tr>
+      <th style="width:16%;">Rule</th>
+      <th style="width:84%;">Why it fails</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="l"><b><span class="ma"><span class="bigop">&#8721;</span>e<sub>i</sub></span></b></td>
+        <td class="l">Positive and negative misses cancel out. <b>Every</b> line through the mean point scores exactly zero, so this rule cannot choose at all.</td>
+      </tr>
+      <tr>
+        <td class="l"><b><span class="ma"><span class="bigop">&#8721;</span>|e<sub>i</sub>|</span></b></td>
+        <td class="l">The kink at zero ruins the derivative, so the minimum must be searched for, and it is not always unique. No formula you can quote.</td>
+      </tr>
+      <tr>
+        <td class="l"><b><span class="ma">max |e<sub>i</sub>|</span></b></td>
+        <td class="l">Only one point ever matters. Remove it and the line jumps; the other observations are thrown away.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card win" style="margin-top:1vh;">
+    <h3 style="color:#2e9e6b;">One rule survives: <span class="ma"><span class="bigop">&#8721;</span>e<sub>i</sub><sup>2</sup></span></h3>
+    <p style="margin-bottom:.4vh;">Smooth everywhere, so the minimum has a <b>closed-form solution</b>. It punishes big misses hard. It is exactly the maximum-likelihood answer when the errors are bell-shaped. And the residuals come out <b>orthogonal</b> to the data &mdash; the fact that R&sup2;, standard errors and t-tests are all built on.</p>
+    <p style="margin:0;">This is why least squares carries a theorem with its name. <b>Gauss&#8211;Markov:</b> among all estimators that are unbiased and linear in the data, least squares has the smallest variance. It is <b>BLUE</b> &mdash; the <b>B</b>est <b>L</b>inear <b>U</b>nbiased <b>E</b>stimator.</p>
+  </div>
+  <div class="hl green" style="margin-top:.9vh;">OLS did not win by being the most accurate. It won by being <b>solvable, unique, and provably the least noisy</b> of its rivals.</div>
+</section>
+
+<section class="slide" id="lr_beat">
+  <div class="tag">Choosing a line &middot; 选线</div>
+  <h2>You try to beat the machine</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 700 540" id="t5svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="side">
+      <div class="stat bad" id="t5stat">
+        <div class="n" id="t5sse">156.34</div>
+        <div class="t">total squared error &nbsp;<span class="ma"><span class="bigop">&#8721;</span>e<sup>2</sup></span></div>
+      </div>
+      <div class="lab"><label for="t5K">k</label>
+        <input type="range" id="t5K" min="2" max="5.6" step="0.05" value="2.60">
+        <span class="val" id="t5Kv">2.60</span></div>
+      <div class="lab"><label for="t5B">b</label>
+        <input type="range" id="t5B" min="4" max="18" step="0.05" value="17.20">
+        <span class="val" id="t5Bv">17.20</span></div>
+      <div class="btnrow">
+        <button class="btn green" id="t5Go">Let the machine find it</button>
+        <button class="btn ghost" id="t5Reset">Reset</button>
+      </div>
+      <div id="t5box" style="display:flex;flex-direction:column;gap:.45vh;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lr_r2">
+  <div class="tag">Goodness of fit &middot; 拟合</div>
+  <h2>R&sup2;: how much of the scatter the line explains</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 700 540" id="r2svg" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="side">
+      <div class="stat good" id="r2stat">
+        <div class="n" id="r2val">1.000</div>
+        <div class="t"><span class="ma">R<sup>2</sup> = 1 &minus; SSE / SST</span></div>
+      </div>
+      <div class="card blue" style="padding:.8vh 1vw;">
+        <p style="font-size:clamp(22px,2.2vh,25px);margin-bottom:.35vh;"><span class="ma"><b>SSE</b> = <span class="bigop">&#8721;</span>(y<sub>i</sub> &minus; <span class="hat">y</span><sub>i</sub>)<sup>2</sup></span><br>the part the line <b>misses</b></p>
+        <p style="font-size:clamp(22px,2.2vh,25px);margin-bottom:0;"><span class="ma"><b>SST</b> = <span class="bigop">&#8721;</span>(y<sub>i</sub> &minus; <span class="bar">y</span>)<sup>2</sup></span><br>all the variation there <b>is</b> &mdash; measured from the grey mean line</p>
+      </div>
+      <div class="lab">
+        <label for="r2N">noise</label>
+        <input type="range" id="r2N" min="0" max="10" step="0.25" value="0.5">
+        <span class="val" id="r2Nv">0.50</span>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="r2A">Tight</button>
+        <button class="btn ghost" id="r2B">Loose</button>
+        <button class="btn ghost" id="r2C">No relation</button>
+      </div>
+      <div class="hl" id="r2note" style="font-size:clamp(22px,2.2vh,26px);"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lr_plane">
+  <div class="tag">Multivariable &middot; 多维</div>
+  <h2>So the line becomes a plane</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 640 600" id="p9svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="cap sub">Drag the picture to rotate it &middot; the red lines are the residuals</div>
+    </div>
+    <div class="side">
+      <div class="eqbox" style="font-size:clamp(22px,2.4vh,28px);"><span class="hat">Z</span> = 0.195 + 0.401<span class="mvar">X</span> + 0.307<span class="mvar">Y</span></div>
+      <div class="lab"><label for="p9x">X</label>
+        <input type="range" id="p9x" min="0" max="1" step="0.05" value="0.5">
+        <span class="val" id="p9xv">0.50</span></div>
+      <div class="lab"><label for="p9y">Y</label>
+        <input type="range" id="p9y" min="0" max="1" step="0.05" value="0.5">
+        <span class="val" id="p9yv">0.50</span></div>
+      <div class="stat"><div class="n" id="p9z">0.54</div>
+        <div class="t">predicted <span class="hat">Z</span> for that (<span class="mvar">X</span>, <span class="mvar">Y</span>)</div></div>
+      <div class="btnrow">
+        <button class="btn" id="p9Btn">Next step &#9654;</button>
+        <button class="btn ghost" id="p9Reset">Reset</button>
+        <button class="btn ghost" id="p9Spin">Auto-rotate</button>
+      </div>
+      <div id="p9box" style="display:flex;flex-direction:column;gap:.45vh;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lr_high">
+  <div class="tag">More dimensions &middot; 高维</div>
+  <h2>Same machine, no picture</h2>
+  <div class="eqbox" style="margin-top:.5vh;font-size:clamp(30px,3.7vh,48px);padding:1.4vh 1.2vw;">
+    y = &#946;<sub>0</sub> + &#946;<sub>1</sub>x<sub>1</sub> + &#946;<sub>2</sub>x<sub>2</sub> + &hellip; + &#946;<sub>k</sub>x<sub>k</sub> + e
+  </div>
+  <div style="margin-top:.8vh;">
+    <div class="mstep hs">
+      <div class="no">1</div>
+      <div class="mbody"><div class="mtitle">The algebra does not care about the dimension</div>
+      <div class="mnote">Thirty inputs, or three: the computer still minimises <span class="ma"><span class="bigop">&#8721;</span>e<sup>2</sup></span>. You just cannot draw it any more.</div></div>
+    </div>
+    <div class="mstep hs">
+      <div class="no">2</div>
+      <div class="mbody"><div class="mtitle">Each coefficient is a ceteris paribus statement</div>
+      <div class="mnote"><span class="ma"><span class="hat">&#946;</span><sub>1</sub></span> answers: <b>how much does <span class="mvar">y</span> change when <span class="mvar">x</span><sub>1</sub> rises by one unit, with every other <span class="mvar">x</span> held fixed?</b> Regression is how economists buy ceteris paribus with data instead of with theory.</div></div>
+    </div>
+    <div class="mstep hs" style="border-left-color:#d9534f;">
+      <div class="no" style="background:#d9534f;">3</div>
+      <div class="mbody"><div class="mtitle" style="color:#d9534f;">But the coefficient is endogenous whenever x moves with the error</div>
+      <div class="mnote">Ceteris paribus holds only if the other <span class="mvar">x</span>&#8217;s are unrelated to <span class="mvar">e</span>. When they are not, the estimate is <b>biased</b>, and more controls do not repair it. Endogeneity has four standard sources:</div></div>
+    </div>
+  </div>
+  <div class="cards hs" style="margin-top:.8vh;">
+    <div class="card lose"><h3>Omitted variables</h3>
+      <p>A driver of <span class="mvar">y</span> that also moves with <span class="mvar">x</span> &mdash; ability, motivation, institutions &mdash; is left out.</p></div>
+    <div class="card lose"><h3>Reverse causality</h3>
+      <p><span class="mvar">y</span> pushes on <span class="mvar">x</span> as much as <span class="mvar">x</span> pushes on <span class="mvar">y</span>.</p></div>
+    <div class="card lose"><h3>Self-selection</h3>
+      <p>People choose their own treatment &mdash; those who buy tutoring may already study hardest.</p></div>
+    <div class="card lose"><h3>Sample selection</h3>
+      <p>The sample is not random: a wage equation estimated on workers only.</p></div>
+  </div>
+  <div class="hl amber hs" style="margin-top:.9vh;">More variables do not create identification &mdash; they only buy you a straighter-looking result.</div>
+  <div class="btnrow">
+    <button class="btn" id="highBtn">Next step &#9654;</button>
+    <button class="btn ghost" id="highReset">Reset</button>
+  </div>
+</section>
+<section class="slide" id="lr_cd">
+  <div class="tag">Application ① &middot; 生产</div>
+  <h2>Cobb-Douglas: the production function economists actually use</h2>
+  <div class="eqbox" style="margin-top:.5vh;font-size:clamp(30px,3.7vh,48px);padding:1.4vh 1.2vw;">
+    Y = A &middot; K<sup>&#945;</sup> &middot; L<sup>&#946;</sup>
+  </div>
+  <div class="cards hs" style="margin-top:.8vh;">
+    <div class="card blue"><h3>Y</h3><p>Output &mdash; what actually gets produced</p></div>
+    <div class="card blue"><h3>K</h3><p>Capital &mdash; machines, buildings, roads</p></div>
+    <div class="card blue"><h3>L</h3><p>Labour &mdash; hours worked, or employment</p></div>
+    <div class="card blue"><h3>A</h3><p>Total factor productivity: technology, institutions, know-how &mdash; everything that is neither K nor L</p></div>
+  </div>
+  <div style="margin-top:.8vh;">
+    <div class="mstep hs">
+      <div class="no">1</div>
+      <div class="mbody"><div class="mtitle"><span class="mvar">&#945;</span> and <span class="mvar">&#946;</span> are elasticities &mdash; and they behave the way real production does</div>
+      <div class="mnote">With <span class="ma">0 &lt; &#945; &lt; 1</span>, doubling <span class="mvar">K</span> alone does <b>not</b> double <span class="mvar">Y</span>: capital runs into <b>diminishing returns</b>. The same holds for labour. Straight-line thinking would miss this entirely.</div></div>
+    </div>
+    <div class="mstep hs">
+      <div class="no">2</div>
+      <div class="mbody"><div class="mtitle"><span class="mvar">&#945;</span> + <span class="mvar">&#946;</span> tells you the returns to scale</div>
+      <div class="mnote">Double <i>both</i> inputs and output rises by <span class="ma">2<sup>&#945;+&#946;</sup></span>. Equal to 1 &rarr; constant returns; above 1 &rarr; increasing; below 1 &rarr; decreasing. Under competition <span class="mvar">&#945;</span> is also capital&#8217;s share of income &mdash; roughly one third in most countries.</div></div>
+    </div>
+    <div class="mstep hs" style="border-left-color:#d9534f;">
+      <div class="no" style="background:#d9534f;">3</div>
+      <div class="mbody"><div class="mtitle" style="color:#d9534f;">But it is decidedly not a straight line</div>
+      <div class="mnote"><span class="mvar">Y</span> depends on <span class="mvar">K</span> raised to a power &mdash; that is a curve, and least squares cannot touch a curve. A believable shape that regression refuses to read&hellip; until we change the ruler.</div></div>
+    </div>
+  </div>
+  <div class="btnrow">
+    <button class="btn" id="cdBtn">Next step &#9654;</button>
+    <button class="btn ghost" id="cdReset">Reset</button>
+  </div>
+</section>
+
+<section class="slide" id="lr_logs">
+  <div class="tag">Application ② &middot; 对数</div>
+  <h2>Take logs, and the curve straightens out</h2>
+  <div class="svgwrap">
+    <div class="svgbox">
+      <svg viewBox="0 0 340 430" id="g11asvg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="cap">Before: a power curve</div>
+    </div>
+    <div class="svgbox">
+      <svg viewBox="0 0 340 430" id="g11bsvg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="cap">After logs: a straight line</div>
+    </div>
+  </div>
+  <div class="lab" style="margin-top:.7vh;">
+    <label for="g11a"><span class="mvar">&#945;</span></label>
+    <input type="range" id="g11a" min="0.15" max="0.9" step="0.05" value="0.40">
+    <span class="val" id="g11av">0.40</span>
+  </div>
+  <div class="hl" style="margin-top:.7vh;">Nothing about the technology changed &mdash; only the ruler. And once the axes are in logs, the slope <b>is</b> the exponent <span class="mvar">&#945;</span>, the same at every point along the line.</div>
+</section>
+
+<section class="slide" id="lr_tfp1">
+  <div class="tag">Application ③ &middot; 线性化</div>
+  <h2>Turning Cobb-Douglas into something regression can read</h2>
+  <div class="eqbox" style="margin-top:.5vh;font-size:clamp(28px,3.4vh,42px);padding:1.1vh 1.2vw;">
+    Y = A &middot; K<sup>&#945;</sup> &middot; L<sup>&#946;</sup>
+    &nbsp;&nbsp;&mdash;&nbsp;&nbsp;<span class="lbl">a curve, not a line</span>
+  </div>
+  <div style="margin-top:.9vh;">
+    <div class="mstep hs">
+      <div class="no">1</div>
+      <div class="mbody"><div class="mtitle">Take natural logs of both sides</div>
+      <div class="mnote"><span class="ma">ln Y = ln A + &#945; ln K + &#946; ln L</span> &nbsp;&mdash;&nbsp; multiplying has become adding. That is the whole trick.</div></div>
+    </div>
+    <div class="mstep hs">
+      <div class="no">2</div>
+      <div class="mbody"><div class="mtitle">Split the log of technology into a level and a wobble</div>
+      <div class="mnote">Write <span class="ma">ln A = a + e</span>. Then <span class="ma">ln Y = a + &#945; ln K + &#946; ln L + e</span> &mdash; a plane in logs, exactly the surface from the previous page.</div></div>
+    </div>
+    <div class="mstep hs" style="border-left-color:#6a4fb6;">
+      <div class="no" style="background:#6a4fb6;">3</div>
+      <div class="mbody"><div class="mtitle" style="color:#6a4fb6;">So which part is TFP &mdash; <span class="mvar">a</span> or <span class="mvar">a</span> + <span class="mvar">e</span>?</div>
+      <div class="mnote">Both, and that is the point. <b><span class="mvar">a</span></b> is the <i>average</i> level of technology in the sample; <b><span class="mvar">e</span></b> is each observation&#8217;s deviation from that average. So <b><span class="ma"><span class="hat">A</span> = e<sup><span class="hat">a</span></sup></span></b> is average TFP &mdash; never the TFP of one particular country.</div></div>
+    </div>
+    <div class="card warn hs" style="margin-top:.8vh;">
+      <h3>What this model leaves out</h3>
+      <p style="margin:0;">There is no term for technical <b>progress</b> &mdash; <span class="mvar">A</span> is assumed to sit still across the whole sample. In reality technology moves, and to let it move you need a richer model: a time trend, period dummies, or country and time fixed effects in a panel.</p>
+    </div>
+  </div>
+  <div class="btnrow">
+    <button class="btn" id="tfp1Btn">Next step &#9654;</button>
+    <button class="btn ghost" id="tfp1Reset">Reset</button>
+  </div>
+</section>
+
+<section class="slide" id="lr_tfp2">
+  <div class="tag">Application ④ &middot; 回归</div>
+  <h2>One economy, twenty-five years</h2>
+  <div style="display:flex;gap:2vw;flex:1;min-height:0;">
+    <div style="flex:1.2;display:flex;flex-direction:column;justify-content:center;">
+      <div class="mstep hs"><div class="no">1</div><div class="mbody">
+        <div class="mtitle">Collect the data &mdash; one economy over time</div>
+        <div class="mnote">Output <span class="mvar">Y</span>, capital <span class="mvar">K</span> and labour <span class="mvar">L</span> for a <b>single country</b>, one observation per year, all in index form with 1990 = 1.</div></div></div>
+      <div class="mstep hs"><div class="no">2</div><div class="mbody">
+        <div class="mtitle">Take the log of every column</div>
+        <div class="mnote">The regression runs on <span class="ma">(ln Y, ln K, ln L)</span> &mdash; never on the raw numbers.</div></div></div>
+      <div class="mstep hs"><div class="no">3</div><div class="mbody">
+        <div class="mtitle">Run OLS on the logged data</div>
+        <div class="mnote">It hands back <span class="ma"><span class="hat">a</span> = 1.20, <span class="hat">&#945;</span> = 0.35, <span class="hat">&#946;</span> = 0.60</span>. Every residual is zero: the six years sit exactly on the plane.</div></div></div>
+      <div class="mstep hs" style="border-left-color:#2e9e6b;"><div class="no" style="background:#2e9e6b;">4</div><div class="mbody">
+        <div class="mtitle" style="color:#2e9e6b;">Undo the logarithm</div>
+        <div class="mnote"><b><span class="ma"><span class="hat">A</span> = e<sup><span class="hat">a</span></sup> = e<sup>1.20</sup> = 3.32</span></b> &mdash; the average level of technology in this economy across the whole period.</div></div></div>
+      <div class="btnrow">
+        <button class="btn" id="tfp2Btn">Next step &#9654;</button>
+        <button class="btn ghost" id="tfp2Reset">Reset</button>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.7vh;">
+      <table>
+        <thead><tr><th>Year</th><th><span class="mvar">K</span></th><th><span class="mvar">L</span></th><th><span class="mvar">Y</span></th></tr></thead>
+        <tbody>
+          <tr><td>1990</td><td>1.00</td><td>1.00</td><td>3.32</td></tr>
+          <tr><td>1995</td><td>1.30</td><td>1.10</td><td>3.85</td></tr>
+          <tr><td>2000</td><td>1.75</td><td>1.20</td><td>4.51</td></tr>
+          <tr><td>2005</td><td>2.20</td><td>1.25</td><td>5.00</td></tr>
+          <tr><td>2010</td><td>2.80</td><td>1.30</td><td>5.57</td></tr>
+          <tr><td>2015</td><td>3.40</td><td>1.32</td><td>6.02</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="text-align:center;">index form, 1990 = 1 &middot; capital tripled while labour barely moved</div>
+      <div class="stat good"><div class="n" id="f12TFP">3.32</div>
+        <div class="t">average <span class="ma"><span class="hat">A</span> = e<sup><span class="hat">a</span></sup></span></div></div>
+      <div class="hl green" style="font-size:clamp(22px,2.3vh,26px);"><span class="ma"><span class="hat">&#945;</span> + <span class="hat">&#946;</span> = <b>0.95</b></span> &mdash; the technology is very close to <b>constant returns to scale</b>.</div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="lr_trans">
+  <div class="tag">More transforms &middot; 换尺</div>
+  <h2>More shapes that turn out to be straight lines</h2>
+  <table style="margin-top:.7vh;">
+    <thead><tr>
+      <th style="width:14%;">Shape</th>
+      <th style="width:21%;">The relationship</th>
+      <th style="width:39%;">How to linearise it</th>
+      <th style="width:26%;">Where you meet it</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="l"><b>Power</b></td>
+        <td><span class="ma">y = a x<sup>b</sup></span></td>
+        <td class="l"><span class="ma">ln y = ln a + b ln x</span> &mdash; plot logs; the slope is <span class="mvar">b</span></td>
+        <td class="l">Cobb&#8211;Douglas; species&ndash;area curves</td></tr>
+      <tr><td class="l"><b>Exponential</b></td>
+        <td><span class="ma">y = a e<sup>bt</sup></span></td>
+        <td class="l"><span class="ma">ln y = ln a + bt</span> &mdash; log only the left-hand side</td>
+        <td class="l">compound growth; radioactive decay</td></tr>
+      <tr><td class="l"><b>Quadratic</b></td>
+        <td><span class="ma">y = a + bx + cx<sup>2</sup></span></td>
+        <td class="l">feed <span class="mvar">x</span> and <span class="mvar">x</span><sup>2</sup> in as <b>two separate inputs</b></td>
+        <td class="l">cost curves; the height of a thrown ball</td></tr>
+      <tr><td class="l"><b>Inverse</b></td>
+        <td><span class="ma">y = a + b/x</span></td>
+        <td class="l">let <span class="ma">z = 1/x</span>: now <span class="ma">y = a + bz</span></td>
+        <td class="l">Boyle's law; rectangular-hyperbola demand</td></tr>
+      <tr><td class="l"><b>Inverse square</b></td>
+        <td><span class="ma">F = k/r<sup>2</sup></span></td>
+        <td class="l">let <span class="ma">z = 1/r<sup>2</sup></span>: now <span class="ma">F = kz</span> &mdash; a line through the origin</td>
+        <td class="l">gravity, light, sound, electric force</td></tr>
+      <tr><td class="l"><b>Saturating</b></td>
+        <td><span class="ma">y = x/(a + bx)</span></td>
+        <td class="l">invert both sides: <span class="ma">1/y = a/x + b</span> &mdash; regress <span class="ma">1/y</span> on <span class="ma">1/x</span></td>
+        <td class="l">enzyme kinetics; learning curves</td></tr>
+    </tbody>
+  </table>
+  <div class="hl" style="margin-top:1vh;">The trick is always the same: <b>if the curve is a straight line in disguise, find the disguise.</b> You never change the data &mdash; only the units you insist on plotting.</div>
+</section>
+
+<section class="slide" id="lr_care">
+  <div class="tag">Honesty &middot; 边界</div>
+  <h2>What a regression can and cannot tell you</h2>
+  <div class="cards hs" style="margin-top:1vh;">
+    <div class="card win" style="min-width:0;">
+      <h3>&#10003; It can</h3>
+      <ul>
+        <li>Predict <span class="mvar">y</span> for a new <span class="mvar">x</span></li>
+        <li>Size a relationship in units you can quote</li>
+        <li>Hold measured variables fixed &mdash; a partial effect</li>
+        <li>Recover elasticities, growth rates and TFP</li>
+      </ul>
+    </div>
+    <div class="card lose" style="min-width:0;">
+      <h3>&#10007; It cannot</h3>
+      <ul>
+        <li>Prove that <span class="mvar">x</span> causes <span class="mvar">y</span></li>
+        <li>Control for what nobody measured</li>
+        <li>Speak outside the range of the data</li>
+        <li>Rule out reverse causation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card warn hs" style="margin-top:1.1vh;">
+    <h3>What earns a causal claim</h3>
+    <ul>
+      <li>A randomised experiment</li>
+      <li>An instrument or a natural experiment</li>
+      <li>Difference-in-differences, regression discontinuity</li>
+    </ul>
+    <p class="note" style="margin:0;">Regression estimates <b>association</b>. Identification is a separate, harder job &mdash; and the whole game in applied economics.</p>
+  </div>
+  <div class="hl red hs" style="margin-top:1vh;">The most dangerous regression is the one whose coefficients are read as if they were causes.</div>
+  <div class="btnrow">
+    <button class="btn" id="careBtn">Next step &#9654;</button>
+    <button class="btn ghost" id="careReset">Reset</button>
+  </div>
+</section>
+
+<section class="slide" id="lr_recap">
+  <div class="tag">Recap &middot; 速查</div>
+  <h2>Everything on one page</h2>
+  <table style="margin-top:.7vh;">
+    <tbody>
+      <tr class="rv"><td class="l" style="width:34%;"><b>The fitted line</b></td>
+        <td><span class="ma"><span class="hat">y</span> = b<sub>0</sub> + b<sub>1</sub>x</span></td></tr>
+      <tr class="rv"><td class="l"><b>The residual</b></td>
+        <td><span class="ma">e<sub>i</sub> = y<sub>i</sub> &minus; <span class="hat">y</span><sub>i</sub></span></td></tr>
+      <tr class="rv hi"><td class="l"><b>What OLS minimises</b></td>
+        <td><span class="ma">S = <span class="bigop">&#8721;</span>e<sub>i</sub><sup>2</sup></span></td></tr>
+      <tr class="rv"><td class="l"><b>The slope</b></td>
+        <td><span class="ma">b<sub>1</sub> = <span class="mfrac"><span class="num"><span class="bigop">&#8721;</span>(x &minus; <span class="bar">x</span>)(y &minus; <span class="bar">y</span>)</span><span class="den"><span class="bigop">&#8721;</span>(x &minus; <span class="bar">x</span>)<sup>2</sup></span></span></span></td></tr>
+      <tr class="rv"><td class="l"><b>The intercept</b></td>
+        <td><span class="ma">b<sub>0</sub> = <span class="bar">y</span> &minus; b<sub>1</sub><span class="bar">x</span></span> &nbsp;&nbsp;<span class="note">(so the line always passes through (<span class="bar">x</span>, <span class="bar">y</span>))</span></td></tr>
+      <tr class="rv"><td class="l"><b>Gauss&#8211;Markov</b></td>
+        <td>Among unbiased estimators that are linear in the data, OLS has the smallest variance &mdash; it is <b>BLUE</b></td></tr>
+      <tr class="rv"><td class="l"><b>Share explained</b></td>
+        <td><span class="ma">R<sup>2</sup> = 1 &minus; <span class="mfrac"><span class="num">SSE</span><span class="den">SST</span></span></span>
+          &nbsp;<span class="note">SSE = <span class="bigop">&#8721;</span>(<span class="mvar">y</span><sub>i</sub> &minus; <span class="mvar"><span class="hat">y</span></span><sub>i</sub>)<sup>2</sup> &nbsp; SST = <span class="bigop">&#8721;</span>(<span class="mvar">y</span><sub>i</sub> &minus; <span class="mvar"><span class="bar">y</span></span>)<sup>2</sup></span></td></tr>
+      <tr class="rv"><td class="l"><b>Many inputs</b></td>
+        <td><span class="ma">y = &#946;<sub>0</sub> + &#946;<sub>1</sub>x<sub>1</sub> + &hellip; + &#946;<sub>k</sub>x<sub>k</sub></span> &nbsp;&nbsp;<span class="note">each <span class="mvar">&#946;</span> is ceteris paribus</span></td></tr>
+      <tr class="rv"><td class="l"><b>Log-linear (TFP)</b></td>
+        <td><span class="ma">ln Y = ln A + &#945; ln K + &#946; ln L</span>
+          &nbsp;<span class="note">&hellip; so <span class="ma"><span class="hat">A</span> = e<sup><span class="hat">a</span></sup></span>, and <span class="ma"><span class="hat">&#945;</span> + <span class="hat">&#946;</span></span> gives the returns to scale</span></td></tr>
+    </tbody>
+  </table>
+  <div class="btnrow">
+    <button class="btn" id="rcBtn">Reveal next &#9654;</button>
+    <button class="btn ghost" id="rcReset">Reset</button>
+  </div>
+</section>
+
+<section class="slide cover" id="lr_end">
+  <div class="tag">AP Macroeconomics &middot; Quantitative Toolbox</div>
+  <h1>Thank you</h1>
+  <div class="q">Linear Regression</div>
+  <div class="meta">Dr. Jia &middot; &copy; 2026</div>
+</section>
+</div>
+</main>
+<nav>
+  <button class="navbtn" id="prevBtn" disabled>&larr; Prev</button>
+  <div class="dots" id="dots"></div>
+  <div class="pageinfo" id="pageinfo">1 / 19</div>
+  <div class="copy">&copy; 2026 Dr. Jia</div>
+  <button class="navbtn" id="nextBtn">Next &rarr;</button>
+</nav>
+<script>
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var TOTAL = slides.length, cur = 0;
+function gotoSlide(i){
+  if(isNaN(i)) return;
+  cur = Math.max(0, Math.min(TOTAL-1, i));
+  for(var k=0;k<slides.length;k++) slides[k].classList.toggle('active', k===cur);
+  var info=document.getElementById('pageinfo'); if(info) info.textContent=(cur+1)+' / '+TOTAL;
+  var prog=document.getElementById('progress'); if(prog) prog.style.width=((cur+1)/TOTAL*100)+'%';
+  var pb=document.getElementById('prevBtn'), nb=document.getElementById('nextBtn');
+  if(pb) pb.disabled=(cur===0); if(nb) nb.disabled=(cur===TOTAL-1);
+  var box=document.getElementById('dots');
+  if(box) for(var d=0;d<box.children.length;d++) box.children[d].classList.toggle('active', d===cur);
+}
+(function(){
+  try{
+    var box=document.getElementById('dots');
+    if(box){
+      box.innerHTML='';
+      slides.forEach(function(_,i){
+        var d=document.createElement('div'); d.className='dot';
+        d.addEventListener('click', function(){ gotoSlide(i); });
+        box.appendChild(d);
+      });
+    }
+    document.getElementById('prevBtn').addEventListener('click', function(){ gotoSlide(cur-1); });
+    document.getElementById('nextBtn').addEventListener('click', function(){ gotoSlide(cur+1); });
+    gotoSlide(0);
+  }catch(e){ console.warn(e); }
+  /* Paging happens through the corner Prev / Next buttons only — the rule for every
+     deck since 2026-10-08. Swipe-to-page and arrow-key / space paging were removed on
+     purpose: dragging a scrollbar used to register as a swipe and skip a slide. */
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var NS = "http://www.w3.org/2000/svg";
+
+/* ---------- tiny svg helpers ---------- */
+function el(tag, attrs, parent){
+  var n = document.createElementNS(NS, tag), k;
+  if(attrs) for(k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent, x, y, s, o){
+  o = o || {};
+  var t = el("text", {
+    x:x, y:y, "font-size": o.size || 26,
+    "font-family": o.math ? '"Cambria","Cambria Math",Georgia,"Times New Roman",serif'
+                          : '"Segoe UI","Microsoft YaHei",sans-serif',
+    fill: o.fill || "#1f2d3d",
+    "text-anchor": o.anchor || "middle",
+    "font-weight": o.weight || 600
+  }, parent);
+  t.textContent = s;
+  return t;
+}
+function $(id){ return document.getElementById(id); }
+function op(node, v){ if(node) node.setAttribute("opacity", v ? 1 : 0); }
+function faded(node){ node.setAttribute("style", "transition:opacity .45s"); node.setAttribute("opacity", 0); return node; }
+function safe(name, fn){ try{ fn(); }catch(e){ console.warn("[" + name + "] " + (e && e.message)); } }
+
+/* ---------- maths typesetting engine ----------
+   Walks the text nodes inside .ma / .eqbox / .mcell: every Latin letter and every
+   lowercase Greek letter becomes italic (in maths they are almost always variables),
+   while whitelisted function names (ln, max, SSE ...) stay upright. The source can
+   therefore stay plain text, with no hand-written <i> tags. */
+var MATH_FN = { ln:1, log:1, exp:1, max:1, min:1, sin:1, cos:1, tan:1,
+                SSE:1, SST:1, OLS:1, BLUE:1, TFP:1, GDP:1, MPC:1, MPS:1 };
+function wrapLetters(root){
+  var walker = document.createTreeWalker(root, 4, null, false), texts = [], n;
+  while((n = walker.nextNode())) texts.push(n);
+  for(var i = 0; i < texts.length; i++){
+    var t = texts[i], p = t.parentNode;
+    if(!p || p.nodeType !== 1) continue;
+    if(/^(I|B|EM|STRONG)$/.test(p.tagName)) continue;
+    var cl = p.className ? String(p.className) : "";
+    if(cl && /(^|\s)(fn|mi|mvar|lbl)(\s|$)/.test(cl)) continue;
+    var s = t.nodeValue;
+    if(!/[A-Za-z\u03b1-\u03c9]/.test(s)) continue;
+    var parts = s.split(/([A-Za-z\u03b1-\u03c9]+)/), frag = document.createDocumentFragment();
+    for(var j = 0; j < parts.length; j++){
+      var piece = parts[j];
+      if(!piece) continue;
+      if(/^[A-Za-z\u03b1-\u03c9]+$/.test(piece)){
+        var e2 = document.createElement(MATH_FN[piece] ? "span" : "i");
+        if(MATH_FN[piece]) e2.className = "fn";
+        e2.textContent = piece;
+        frag.appendChild(e2);
+      } else {
+        frag.appendChild(document.createTextNode(piece));
+      }
+    }
+    p.replaceChild(frag, t);
+  }
+}
+function typesetMath(root){
+  root = root || document;
+  var list = [], i;
+  var cls = root.nodeType === 1 && root.getAttribute ? String(root.getAttribute("class") || "") : "";
+  if(/(^|\s)(ma|eqbox|mcell)(\s|$)/.test(cls)) list.push(root);
+  var found = root.querySelectorAll ? root.querySelectorAll(".ma,.eqbox,.mcell") : [];
+  for(i = 0; i < found.length; i++) list.push(found[i]);
+  for(i = 0; i < list.length; i++) wrapLetters(list[i]);
+}
+
+/* ---------- geometry + data ---------- */
+function X2(F){ return 90 + F / 5.4 * 540; }
+function Y2(L){ return 450 - (L - 8) / 24 * 400; }
+var FMAX = (634 - 90) / 540 * 5.4;
+
+var D = {
+  Fi: [0, 1, 2, 3, 4, 5],
+  Li: [10, 14, 18, 22, 26, 30],
+  F:  [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+  L:  [13.3, 12.4, 17.1, 17.0, 21.7, 21.5, 24.6, 24.4],
+  OLS: { k: 3.728571, b: 10.610714, sse: 11.746429, r2: 0.925524 },
+  LAD: { k: 3.28, b: 11.66, sae: 7.96, sse: 13.872 },
+  meanF: 2.25, meanL: 19.0
+};
+function sseAt(k, b){
+  var s = 0, i, e;
+  for(i = 0; i < 8; i++){ e = D.L[i] - (k * D.F[i] + b); s += e * e; }
+  return s;
+}
+
+function frameBuild(svg, clipId){
+  var grid = el("g", {}, svg),
+      content = el("g", { "clip-path": "url(#" + clipId + ")" }, svg),
+      axes = el("g", {}, svg),
+      top = el("g", {}, svg);
+  var F, L, x, y;
+  for(L = 10; L <= 30; L += 5){
+    y = Y2(L);
+    el("line", { x1:90, y1:y, x2:630, y2:y, stroke:"#e3edf6", "stroke-width":1.5 }, grid);
+  }
+  for(F = 1; F <= 5; F++){
+    x = X2(F);
+    el("line", { x1:x, y1:66, x2:x, y2:450, stroke:"#e3edf6", "stroke-width":1.5 }, grid);
+  }
+  for(L = 10; L <= 30; L += 5){
+    y = Y2(L);
+    el("line", { x1:83, y1:y, x2:90, y2:y, stroke:"#1f2d3d", "stroke-width":2.5 }, axes);
+    txt(axes, 76, y + 9, String(L), { anchor:"end", size:25, fill:"#5b7288" });
+  }
+  for(F = 0; F <= 5; F++){
+    x = X2(F);
+    el("line", { x1:x, y1:450, x2:x, y2:457, stroke:"#1f2d3d", "stroke-width":2.5 }, axes);
+    txt(axes, x, 490, String(F), { size:25, fill:"#5b7288" });
+  }
+  el("line", { x1:90, y1:450, x2:634, y2:450, stroke:"#1f2d3d", "stroke-width":3 }, axes);
+  el("line", { x1:90, y1:450, x2:90, y2:56, stroke:"#1f2d3d", "stroke-width":3 }, axes);
+  txt(axes, 92, 42, "Spring length L (cm)", { anchor:"start", size:27, weight:800 });
+  txt(axes, 634, 532, "Force F (newtons)", { anchor:"end", size:27, weight:800 });
+  return { grid:grid, content:content, axes:axes, top:top };
+}
+function clipFor(svg, id){
+  var defs = el("defs", {}, svg), cp = el("clipPath", { id:id }, defs);
+  el("rect", { x:88, y:52, width:548, height:400 }, cp);
+}
+function lineSeg(g, k, b, color, w, dash){
+  var a = el("line", {
+    x1:90, y1:Y2(k * 0 + b), x2:634, y2:Y2(k * FMAX + b),
+    stroke:color, "stroke-width": w || 5, "stroke-linecap":"round"
+  }, g);
+  if(dash) a.setAttribute("stroke-dasharray", dash);
+  return a;
+}
+function dot(g, F, L, attrs){
+  var a = { cx:X2(F), cy:Y2(L), r:11, fill:"#1CADE4", stroke:"#fff", "stroke-width":3.5 };
+  var k; for(k in (attrs || {})) a[k] = attrs[k];
+  return el("circle", a, g);
+}
+
+/* ================= page: the perfect fit ================= */
+safe("i2", function(){
+  var svg = $("i2svg"); if(!svg) return;
+  clipFor(svg, "i2clip");
+  var G = frameBuild(svg, "i2clip"), i, pts = [];
+  for(i = 0; i < 6; i++) pts.push(faded(dot(G.top, D.Fi[i], D.Li[i])));
+  var fit = faded(el("line", {
+    x1:X2(0), y1:Y2(10), x2:X2(5), y2:Y2(30),
+    stroke:"#0e7fae", "stroke-width":5, "stroke-linecap":"round" }, G.top));
+  var fitLbl = faded(txt(G.top, 196, 172, "L = 4F + 10",
+    { anchor:"start", size:30, fill:"#0e7fae", weight:800, math:1 }));
+  var pvx = faded(el("line", { x1:0, y1:0, x2:0, y2:450, stroke:"#e6a23c",
+    "stroke-width":3, "stroke-dasharray":"9 7" }, G.top));
+  var pvy = faded(el("line", { x1:90, y1:0, x2:0, y2:0, stroke:"#e6a23c",
+    "stroke-width":3, "stroke-dasharray":"9 7" }, G.top));
+  var probe = faded(el("circle", { cx:0, cy:0, r:12, fill:"#e6a23c",
+    stroke:"#fff", "stroke-width":3.5 }, G.top));
+  var rbox = faded(el("rect", { x:110, y:66, width:346, height:60, rx:14,
+    fill:"#fdf3e3", stroke:"#e6a23c", "stroke-width":2.5 }, G.top));
+  var rtxt = faded(txt(G.top, 283, 105, "", { size:26, fill:"#a06400", weight:800 }));
+
+  function update(){
+    var F = parseFloat($("i2F").value), L = 4 * F + 10, x = X2(F), y = Y2(L);
+    $("i2Fv").textContent = F.toFixed(1) + " N";
+    probe.setAttribute("cx", x); probe.setAttribute("cy", y);
+    pvx.setAttribute("x1", x); pvx.setAttribute("x2", x);
+    pvx.setAttribute("y1", y); pvx.setAttribute("y2", 450);
+    pvy.setAttribute("x1", 90); pvy.setAttribute("x2", x);
+    pvy.setAttribute("y1", y); pvy.setAttribute("y2", y);
+    rtxt.textContent = "F = " + F.toFixed(1) + " N  \u2192  L = " + L.toFixed(1) + " cm";
+  }
+  var STEPS = [
+    '<div class="hl">Six measurements, no error at all &mdash; every point sits exactly where the law says it should.</div>',
+    '<div class="hl">Join them up and the points <b>are</b> the line: <b><span class="ma">L = 4F + 10</span></b>.</div>',
+    '<div class="hl green">k = 4 cm/N &mdash; each extra newton buys 4 more centimetres.<br>b = 10 cm &mdash; the spring\u2019s natural length, with no weight at all.</div>',
+    '<div class="hl amber">Now use it: predict L for any force you like. Drag the slider.</div>'
+  ];
+  var step = 0, btn = $("i2Btn"), box = $("i2box");
+  function paint(){
+    var i;
+    for(i = 0; i < 6; i++) op(pts[i], step >= 1);
+    op(fit, step >= 2); op(fitLbl, step >= 2);
+    op(probe, step >= 2); op(pvx, step >= 2); op(pvy, step >= 2);
+    op(rbox, step >= 4); op(rtxt, step >= 4);
+    btn.disabled = step >= STEPS.length;
+    btn.textContent = step >= STEPS.length ? "All shown \u2713" : "Next step \u25b6";
+  }
+  function next(){ if(step < STEPS.length){ box.insertAdjacentHTML("beforeend", STEPS[step]); step++; paint(); typesetMath(box); } }
+  function reset(){ step = 0; box.innerHTML = ""; paint(); }
+  btn.addEventListener("click", next);
+  $("i2Reset").addEventListener("click", reset);
+  $("i2F").addEventListener("input", update);
+  window.i2Next = next; window.i2Reset = reset;
+  paint(); update();
+});
+
+/* ================= page: noisy data ================= */
+safe("n3", function(){
+  var svg = $("n3svg"); if(!svg) return;
+  clipFor(svg, "n3clip");
+  var G = frameBuild(svg, "n3clip"), i, pts = [];
+  var LN = [
+    { k:5.4, b:6.4,  c:"#6a4fb6" },
+    { k:4.0, b:10.0, c:"#e6a23c" },
+    { k:2.6, b:17.2, c:"#2e9e6b" }
+  ], lines = [];
+  for(i = 0; i < 3; i++) lines.push(faded(lineSeg(G.content, LN[i].k, LN[i].b, LN[i].c, 6)));
+  for(i = 0; i < 8; i++) pts.push(faded(dot(G.top, D.F[i], D.L[i])));
+
+  var STEPS = [
+    '<div class="hl">Same eight forces, same spring &mdash; but a wobbly hand, a bent ruler and a warm room are now part of the data.</div>',
+    '<div class="hl violet" style="font-size:clamp(22px,2.3vh,26px);">Try a <b>steep</b> line (k = 5.4): it shoots above the last points and cuts through the first ones.</div>',
+    '<div class="hl amber" style="font-size:clamp(22px,2.3vh,26px);">Try a <b>middle</b> line (k = 4.0): close, but still misses on both sides.</div>',
+    '<div class="hl green" style="font-size:clamp(22px,2.3vh,26px);">Try a <b>flat</b> line (k = 2.6): now it is wrong everywhere.</div>',
+    '<div class="hl red">Three lines, one cloud of points. <b>Every</b> straight line is wrong somewhere &mdash; so \u201cdraw a line\u201d is not yet a method. We need a rule for choosing.</div>'
+  ];
+  var step = 0, btn = $("n3Btn"), box = $("n3box");
+  function paint(){
+    var i;
+    for(i = 0; i < 8; i++) op(pts[i], step >= 1);
+    for(i = 0; i < 3; i++) op(lines[i], step >= i + 2);
+    btn.disabled = step >= STEPS.length;
+    btn.textContent = step >= STEPS.length ? "All shown \u2713" : "Next step \u25b6";
+  }
+  function next(){ if(step < STEPS.length){ box.insertAdjacentHTML("beforeend", STEPS[step]); step++; paint(); } }
+  function reset(){ step = 0; box.innerHTML = ""; paint(); }
+  btn.addEventListener("click", next);
+  $("n3Reset").addEventListener("click", reset);
+  window.n3Next = next; window.n3Reset = reset;
+  paint();
+});
+
+/* ================= page: residuals ================= */
+safe("r4", function(){
+  var svg = $("r4svg"); if(!svg) return;
+  clipFor(svg, "r4clip");
+  var G = frameBuild(svg, "r4clip"), i, pts = [], bars = [];
+  var fit = faded(lineSeg(G.content, 2.6, 10.61, "#0e7fae", 5));
+  for(i = 0; i < 8; i++){
+    bars.push(faded(el("line", { x1:0, y1:0, x2:0, y2:0, stroke:"#d9534f",
+      "stroke-width":6, "stroke-linecap":"round" }, G.top)));
+  }
+  for(i = 0; i < 8; i++) pts.push(faded(dot(G.top, D.F[i], D.L[i])));
+  var eLbl = faded(txt(G.top, 0, 0, "e", { anchor:"start", size:31, fill:"#d9534f", weight:800 }));
+  var eNote = faded(txt(G.top, 0, 0, "residual", { anchor:"start", size:24, fill:"#d9534f", weight:700 }));
+
+  function update(){
+    var k = parseFloat($("r4K").value), b = parseFloat($("r4B").value), i;
+    $("r4Kv").textContent = k.toFixed(2);
+    $("r4Bv").textContent = b.toFixed(2);
+    fit.setAttribute("y1", Y2(b));
+    fit.setAttribute("y2", Y2(k * FMAX + b));
+    for(i = 0; i < 8; i++){
+      var px = X2(D.F[i]), py = Y2(D.L[i]), ly = Y2(k * D.F[i] + b);
+      bars[i].setAttribute("x1", px); bars[i].setAttribute("x2", px);
+      bars[i].setAttribute("y1", py); bars[i].setAttribute("y2", ly);
+    }
+    var jx = X2(2.5), jy = Y2(21.7), jl = Y2(k * 2.5 + b);
+    eLbl.setAttribute("x", jx + 18); eLbl.setAttribute("y", (jy + jl) / 2 + 4);
+    eNote.setAttribute("x", jx + 44); eNote.setAttribute("y", (jy + jl) / 2 + 34);
+  }
+  var STEPS = [
+    '<div class="hl">Here is one candidate line. Nothing about it is special yet &mdash; it is simply <i>a</i> line.</div>',
+    '<div class="hl red">The vertical gap from a point to the line is its <b>residual</b>. Red bars measure exactly what the line misses.</div>',
+    '<div class="hl">Points above the line give positive residuals, points below give negative ones. Move the slope and watch the red bars trade places &mdash; you can never flatten them all.</div>'
+  ];
+  var step = 0, btn = $("r4Btn"), box = $("r4box");
+  function paint(){
+    var i;
+    op(fit, step >= 1);
+    for(i = 0; i < 8; i++) op(pts[i], step >= 1);
+    for(i = 0; i < 8; i++) op(bars[i], step >= 2);
+    op(eLbl, step >= 2); op(eNote, step >= 2);
+    btn.disabled = step >= STEPS.length;
+    btn.textContent = step >= STEPS.length ? "All shown \u2713" : "Next step \u25b6";
+  }
+  function next(){ if(step < STEPS.length){ box.insertAdjacentHTML("beforeend", STEPS[step]); step++; paint(); } }
+  function reset(){ step = 0; box.innerHTML = ""; paint(); }
+  btn.addEventListener("click", next);
+  $("r4Reset").addEventListener("click", reset);
+  $("r4K").addEventListener("input", update);
+  $("r4B").addEventListener("input", update);
+  window.r4Next = next; window.r4Reset = reset;
+  paint(); update();
+});
+/* ================= page: try to beat the machine ================= */
+safe("t5", function(){
+  var svg = $("t5svg"); if(!svg) return;
+  clipFor(svg, "t5clip");
+  var G = frameBuild(svg, "t5clip"), i, pts = [], bars = [];
+  var best = faded(lineSeg(G.content, D.OLS.k, D.OLS.b, "#2e9e6b", 6, "13 9"));
+  var fit  = lineSeg(G.content, 2.6, 17.2, "#0e7fae", 6);
+  for(i = 0; i < 8; i++){
+    bars.push(el("line", { x1:0, y1:0, x2:0, y2:0, stroke:"#d9534f",
+      "stroke-width":6, "stroke-linecap":"round" }, G.top));
+  }
+  for(i = 0; i < 8; i++) pts.push(dot(G.top, D.F[i], D.L[i]));
+
+  function update(){
+    var k = parseFloat($("t5K").value), b = parseFloat($("t5B").value);
+    var v = sseAt(k, b), i, ratio = v / D.OLS.sse;
+    $("t5Kv").textContent = k.toFixed(2);
+    $("t5Bv").textContent = b.toFixed(2);
+    fit.setAttribute("y1", Y2(b));
+    fit.setAttribute("y2", Y2(k * FMAX + b));
+    for(i = 0; i < 8; i++){
+      var px = X2(D.F[i]), py = Y2(D.L[i]), ly = Y2(k * D.F[i] + b);
+      bars[i].setAttribute("x1", px); bars[i].setAttribute("x2", px);
+      bars[i].setAttribute("y1", py); bars[i].setAttribute("y2", ly);
+    }
+    $("t5sse").textContent = v.toFixed(2);
+    $("t5stat").className = "stat " + (ratio < 1.2 ? "good" : (ratio < 3 ? "warn" : "bad"));
+    return v;
+  }
+  function raf(cb){
+    if(window.requestAnimationFrame) return window.requestAnimationFrame(cb);
+    return setTimeout(function(){ cb(Date.now()); }, 16);
+  }
+  var revealed = false;
+  function machine(){
+    if(revealed) return;
+    revealed = true;
+    var k0 = parseFloat($("t5K").value), b0 = parseFloat($("t5B").value), t0 = null;
+    function tick(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
+      $("t5K").value = (k0 + (D.OLS.k - k0) * e).toFixed(2);
+      $("t5B").value = (b0 + (D.OLS.b - b0) * e).toFixed(2);
+      update();
+      if(p < 1) raf(tick);
+      else {
+        op(best, 1);
+        $("t5box").innerHTML =
+          '<div class="hl green">Least squares lands on <span class="ma">k = 3.73, b = 10.61</span>, with <span class="ma"><span class="bigop">&#8721;</span>e<sup>2</sup> = <b>11.75</b></span>. No other pair of numbers can go lower.</div>' +
+          '<div class="mstep"><div class="no">1</div><div class="mbody">' +
+            '<div class="mtitle">The slope, in closed form</div>' +
+            '<div class="mnote"><span class="ma">k = ' +
+              '<span class="mfrac"><span class="num"><span class="bigop">&#8721;</span>(F &minus; <span class="bar">F</span>)(L &minus; <span class="bar">L</span>)</span>' +
+              '<span class="den"><span class="bigop">&#8721;</span>(F &minus; <span class="bar">F</span>)<sup>2</sup></span></span> = ' +
+              '<span class="mfrac"><span class="num">39.15</span><span class="den">10.50</span></span> = <b>3.73</b></span></div>' +
+          '</div></div>' +
+          '<div class="mstep"><div class="no">2</div><div class="mbody">' +
+            '<div class="mtitle">The intercept just follows</div>' +
+            '<div class="mnote"><span class="ma">b = <span class="bar">L</span> &minus; k<span class="bar">F</span> = 19.00 &minus; 3.73 &times; 2.25 = <b>10.61</b></span></div>' +
+          '</div></div>';
+        typesetMath($("t5box"));
+      }
+    }
+    raf(tick);
+  }
+  function reset(){
+    $("t5K").value = "2.60"; $("t5B").value = "17.20";
+    $("t5box").innerHTML = ""; op(best, 0); revealed = false; update();
+  }
+  $("t5Go").addEventListener("click", machine);
+  $("t5Reset").addEventListener("click", reset);
+  $("t5K").addEventListener("input", update);
+  $("t5B").addEventListener("input", update);
+  window.t5Go = machine; window.t5Reset = reset;
+  update();
+});
+
+/* ================= table-row reveal (shared) ================= */
+function rowReveal(sel, btnId, boxId, notes){
+  var rows = Array.prototype.slice.call(document.querySelectorAll(sel));
+  var btn = $(btnId), box = boxId ? $(boxId) : null;
+  if(!rows.length || !btn) return;
+  var step = 0;
+  function paint(){
+    var i;
+    for(i = 0; i < rows.length; i++) rows[i].style.display = (i < step) ? "" : "none";
+    btn.disabled = step >= rows.length;
+    btn.textContent = step >= rows.length ? "All shown \u2713" : "Reveal next \u25b6";
+  }
+  function next(){
+    if(step >= rows.length) return;
+    step++;
+    if(box && notes && notes[step - 1]) box.insertAdjacentHTML("beforeend", notes[step - 1]);
+    paint();
+  }
+  function reset(){ step = 0; if(box) box.innerHTML = ""; paint(); }
+  btn.addEventListener("click", next);
+  var rb = $(btnId.replace(/Btn$/, "Reset"));
+  if(rb) rb.addEventListener("click", reset);
+  window[btnId + "_next"] = next;
+  paint();
+}
+safe("rl", function(){
+  var svg = $("rl2svg"); if(!svg) return;
+  clipFor(svg, "rl2clip");
+  var G = frameBuild(svg, "rl2clip"), i, pts = [];
+  var mx = X2(D.meanF), my = Y2(D.meanL);
+  var cH = faded(el("line", { x1:mx - 28, y1:my, x2:mx + 28, y2:my, stroke:"#8899aa",
+    "stroke-width":5, "stroke-linecap":"round" }, G.top));
+  var cV = faded(el("line", { x1:mx, y1:my - 28, x2:mx, y2:my + 28, stroke:"#8899aa",
+    "stroke-width":5, "stroke-linecap":"round" }, G.top));
+  var cLbl = faded(txt(G.top, mx + 38, my + 10, "mean point",
+    { anchor:"start", size:24, fill:"#5b7288", weight:700 }));
+  var LN = [
+    faded(lineSeg(G.content, 1.0, D.meanL - 1.0 * D.meanF, "#8899aa", 6, "16 11")),
+    faded(lineSeg(G.content, 3.28, 11.66, "#e6a23c", 6)),
+    faded(lineSeg(G.content, 3.728571, 10.610714, "#2e9e6b", 8)),
+    faded(lineSeg(G.content, 4.0, 10.05, "#6a4fb6", 6, "16 11"))
+  ];
+  for(i = 0; i < 8; i++) pts.push(dot(G.top, D.F[i], D.L[i]));
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#lr_rules tr.rv"));
+  var step = 0, btn = $("rlBtn");
+  function paint(){
+    var i;
+    op(cH, step >= 1); op(cV, step >= 1); op(cLbl, step >= 1);
+    for(i = 0; i < 4; i++) op(LN[i], step >= i + 1);
+    for(i = 0; i < rows.length; i++) rows[i].style.display = (i < step) ? "" : "none";
+    btn.disabled = step >= 4;
+    btn.textContent = step >= 4 ? "All four shown \u2713" : "Reveal next rule \u25b6";
+  }
+  function next(){ if(step < 4){ step++; paint(); } }
+  function reset(){ step = 0; paint(); }
+  btn.addEventListener("click", next);
+  $("rlReset").addEventListener("click", reset);
+  window.rlNext = next; window.rlReset = reset;
+  paint();
+});
+safe("rc", function(){ rowReveal("#lr_recap tr.rv", "rcBtn", null, null); });
+
+/* ================= page: R squared ================= */
+safe("r2", function(){
+  var svg = $("r2svg"); if(!svg) return;
+  var XS = [1, 2, 3, 4, 5, 6, 7, 8];
+  var BASE = [9.2, 10.4, 11.6, 12.8, 14.0, 15.2, 16.4, 17.6];
+  var OFF = [-0.60, 0.90, -1.10, 0.40, 1.10, -0.70, 0.80, -0.80];
+  function RX(v){ return 110 + (v - 1) / 7 * 508; }
+  function RY(v){ return 450 - (v + 2) / 30 * 380; }
+  var defs = el("defs", {}, svg), cp = el("clipPath", { id:"r2clip" }, defs);
+  el("rect", { x:106, y:56, width:522, height:400 }, cp);
+  var g = el("g", {}, svg), i, yy, xx;
+  for(i = 0; i <= 25; i += 5){
+    yy = RY(i);
+    el("line", { x1:110, y1:yy, x2:624, y2:yy, stroke:"#e3edf6", "stroke-width":1.5 }, g);
+    el("line", { x1:104, y1:yy, x2:110, y2:yy, stroke:"#1f2d3d", "stroke-width":2.5 }, g);
+    txt(g, 96, yy + 9, String(i), { anchor:"end", size:25, fill:"#5b7288" });
+  }
+  for(i = 1; i <= 8; i++){
+    xx = RX(i);
+    el("line", { x1:xx, y1:450, x2:xx, y2:457, stroke:"#1f2d3d", "stroke-width":2.5 }, g);
+    txt(g, xx, 490, String(i), { size:25, fill:"#5b7288" });
+  }
+  el("line", { x1:110, y1:450, x2:624, y2:450, stroke:"#1f2d3d", "stroke-width":3 }, g);
+  el("line", { x1:110, y1:450, x2:110, y2:56, stroke:"#1f2d3d", "stroke-width":3 }, g);
+  txt(g, 112, 42, "y", { anchor:"start", size:28, weight:800 });
+  txt(g, 640, 488, "x", { anchor:"start", size:28, weight:800 });
+  var cg = el("g", { "clip-path":"url(#r2clip)" }, svg);
+  var meanLine = el("line", { x1:110, y1:0, x2:624, y2:0, stroke:"#8899aa",
+    "stroke-width":3, "stroke-dasharray":"13 9" }, cg);
+  var fit = el("line", { x1:0, y1:0, x2:0, y2:0, stroke:"#0e7fae",
+    "stroke-width":6, "stroke-linecap":"round" }, cg);
+  var pts = [];
+  for(i = 0; i < 8; i++){
+    pts.push(el("circle", { cx:0, cy:0, r:11, fill:"#1CADE4",
+      stroke:"#fff", "stroke-width":3.5 }, svg));
+  }
+  function update(){
+    var sig = parseFloat($("r2N").value), i, ys = [];
+    $("r2Nv").textContent = sig.toFixed(2);
+    for(i = 0; i < 8; i++) ys.push(BASE[i] + sig * OFF[i]);
+    var myv = 0;
+    for(i = 0; i < 8; i++) myv += ys[i];
+    myv /= 8;
+    var sxy = 0, sxx = 0;
+    for(i = 0; i < 8; i++){ sxy += (XS[i] - 4.5) * (ys[i] - myv); sxx += (XS[i] - 4.5) * (XS[i] - 4.5); }
+    var k = sxy / sxx, b = myv - k * 4.5;
+    var sse = 0, sst = 0;
+    for(i = 0; i < 8; i++){
+      var e = ys[i] - (b + k * XS[i]);
+      sse += e * e;
+      sst += (ys[i] - myv) * (ys[i] - myv);
+    }
+    var r2 = sst > 1e-9 ? 1 - sse / sst : 1;
+    meanLine.setAttribute("y1", RY(myv));
+    meanLine.setAttribute("y2", RY(myv));
+    fit.setAttribute("x1", RX(1)); fit.setAttribute("y1", RY(b + k * 1));
+    fit.setAttribute("x2", RX(8)); fit.setAttribute("y2", RY(b + k * 8));
+    for(i = 0; i < 8; i++){
+      pts[i].setAttribute("cx", RX(XS[i]));
+      pts[i].setAttribute("cy", RY(ys[i]));
+    }
+    $("r2val").textContent = r2.toFixed(3);
+    $("r2stat").className = "stat " + (r2 >= 0.75 ? "good" : (r2 >= 0.35 ? "warn" : "bad"));
+    var note;
+    if(r2 >= 0.9) note = "The points sit almost on the line &mdash; it explains nearly all of the variation in <span class=\"mvar\">y</span>.";
+    else if(r2 >= 0.6) note = "A clear tendency, but plenty of variation is left over. The line is useful, not decisive.";
+    else if(r2 >= 0.3) note = "The line explains very little. Suspect the relationship is not a straight line &mdash; or that something else is driving <span class=\"mvar\">y</span>.";
+    else note = "Almost nothing is explained. A straight line is probably the wrong shape for this data.";
+    $("r2note").innerHTML = note;
+  }
+  function preset(v){ $("r2N").value = v; update(); }
+  $("r2N").addEventListener("input", update);
+  $("r2A").addEventListener("click", function(){ preset(0.4); });
+  $("r2B").addEventListener("click", function(){ preset(3); });
+  $("r2C").addEventListener("click", function(){ preset(8); });
+  window.r2Update = update;
+  update();
+});
+
+/* ================= page: rotatable plane ================= */
+safe("p9", function(){
+  var svg = $("p9svg"); if(!svg) return;
+  var PT = [
+    [0.20,0.20,0.4340],[0.50,0.20,0.2890],[0.80,0.20,0.6840],
+    [0.35,0.55,0.3635],[0.65,0.55,0.7785],[0.95,0.55,0.6535],
+    [0.20,0.85,0.6520],[0.50,0.85,0.4870],[0.80,0.85,0.8720]
+  ];
+  var B = { a:0.19539, b:0.40060, c:0.30667 };
+  function planeZ(x, y){ return B.a + B.b * x + B.c * y; }
+  var AZ0 = -0.62, EL0 = 0.42;
+  var az = AZ0, el2 = EL0, CXP = 320, CYP = 295, SCP = 295;
+  var probeX = 0.5, probeY = 0.5, step = 0;
+
+  var defs = el("defs", {}, svg);
+  var mk = el("marker", { id:"p9arw", markerWidth:5, markerHeight:5, refX:3.5, refY:2.5, orient:"auto" }, defs);
+  el("path", { d:"M0,0 L5,2.5 L0,5 z", fill:"#1f2d3d" }, mk);
+  var G = el("g", {}, svg);
+
+  function P3(x, y, z){
+    var cx = x - 0.5, cy = y - 0.5, cz = z - 0.5;
+    var ca = Math.cos(az), sa = Math.sin(az);
+    var rx = cx * ca - cy * sa;
+    var ry = cx * sa + cy * ca;
+    var ce = Math.cos(el2), se = Math.sin(el2);
+    return { x: CXP + rx * SCP, y: CYP - (cz * ce - ry * se) * SCP };
+  }
+  function seg(p, q, attrs){
+    var o = { x1:p.x, y1:p.y, x2:q.x, y2:q.y, "stroke-linecap":"round" }, k;
+    for(k in attrs) o[k] = attrs[k];
+    return el("line", o, G);
+  }
+  function raf(cb){
+    if(window.requestAnimationFrame) return window.requestAnimationFrame(cb);
+    return setTimeout(function(){ cb(Date.now()); }, 16);
+  }
+  function redraw(){
+    while(G.firstChild) G.removeChild(G.firstChild);
+    var i, t, o = P3(0, 0, 0);
+
+    /* floor */
+    for(i = 0; i <= 4; i++){
+      t = i / 4;
+      seg(P3(t, 0, 0), P3(t, 1, 0), { stroke:"#dce8f2", "stroke-width":1.5 });
+      seg(P3(0, t, 0), P3(1, t, 0), { stroke:"#dce8f2", "stroke-width":1.5 });
+    }
+    /* fitted sheet */
+    if(step >= 2){
+      var corners = [[0,0],[1,0],[1,1],[0,1]], poly = [];
+      for(i = 0; i < 4; i++){
+        var c = corners[i], cp = P3(c[0], c[1], planeZ(c[0], c[1]));
+        poly.push(cp.x.toFixed(1) + "," + cp.y.toFixed(1));
+      }
+      el("polygon", { points:poly.join(" "), fill:"#6a4fb6", "fill-opacity":0.11,
+        stroke:"#6a4fb6", "stroke-width":4, "stroke-linejoin":"round" }, G);
+      for(i = 1; i <= 3; i++){
+        t = i / 4;
+        seg(P3(t, 0, planeZ(t, 0)), P3(t, 1, planeZ(t, 1)), { stroke:"#6a4fb6", "stroke-width":2, "stroke-opacity":.45 });
+        seg(P3(0, t, planeZ(0, t)), P3(1, t, planeZ(1, t)), { stroke:"#6a4fb6", "stroke-width":2, "stroke-opacity":.45 });
+      }
+    }
+    /* residual drops */
+    if(step >= 3){
+      for(i = 0; i < 9; i++){
+        var dx = PT[i][0], dy = PT[i][1];
+        var pObs = P3(dx, dy, PT[i][2]), pFit = P3(dx, dy, planeZ(dx, dy));
+        seg(pObs, pFit, { stroke:"#d9534f", "stroke-width":6 });
+      }
+    }
+    /* axes + labels */
+    var qx = P3(1,0,0), qy = P3(0,1,0), qz = P3(0,0,1);
+    seg(o, qx, { stroke:"#1f2d3d", "stroke-width":3, "marker-end":"url(#p9arw)" });
+    seg(o, qy, { stroke:"#1f2d3d", "stroke-width":3, "marker-end":"url(#p9arw)" });
+    seg(o, qz, { stroke:"#1f2d3d", "stroke-width":3, "marker-end":"url(#p9arw)" });
+    var lab = [[qx, "X"], [qy, "Y"], [qz, "Z"]];
+    for(i = 0; i < 3; i++){
+      var p = lab[i][0], ddx = p.x - o.x, ddy = p.y - o.y;
+      var L = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+      txt(G, p.x + ddx / L * 28, p.y + ddy / L * 28 + 8, lab[i][1],
+        { anchor:"middle", size:30, weight:800 });
+    }
+    /* probe: where the sheet puts Z for a chosen (X, Y) */
+    var gz = planeZ(probeX, probeY);
+    var g0 = P3(probeX, probeY, 0), g1 = P3(probeX, probeY, gz);
+    seg(g0, g1, { stroke:"#2e9e6b", "stroke-width":4, "stroke-dasharray":"10 8" });
+    el("circle", { cx:g0.x, cy:g0.y, r:6, fill:"#2e9e6b", "fill-opacity":0.3,
+      stroke:"#2e9e6b", "stroke-width":3 }, G);
+    el("circle", { cx:g1.x, cy:g1.y, r:11, fill:"#2e9e6b", stroke:"#fff", "stroke-width":4 }, G);
+    var right = g1.x < 440;
+    var lx2 = g1.x + (right ? 24 : -24);
+    var ly2 = g1.y - 20;
+    if(ly2 < 46) ly2 = g1.y + 46;
+    var zl = txt(G, lx2, ly2, "\u1E90 = " + gz.toFixed(2),
+      { anchor: right ? "start" : "end", size:26, fill:"#1e7a52", weight:800, math:1 });
+    zl.setAttribute("class", "floatlbl");
+    zl.setAttribute("stroke", "#ffffff");
+    zl.setAttribute("stroke-width", "7");
+    zl.setAttribute("paint-order", "stroke");
+    zl.setAttribute("stroke-linejoin", "round");
+    /* data points last, so they sit on top */
+    if(step >= 1){
+      for(i = 0; i < 9; i++){
+        var dp = P3(PT[i][0], PT[i][1], PT[i][2]);
+        el("circle", { cx:dp.x, cy:dp.y, r:8, fill:"#1CADE4", stroke:"#fff", "stroke-width":3 }, G);
+      }
+    }
+  }
+  function updateProbe(){
+    probeX = parseFloat($("p9x").value);
+    probeY = parseFloat($("p9y").value);
+    $("p9xv").textContent = probeX.toFixed(2);
+    $("p9yv").textContent = probeY.toFixed(2);
+    $("p9z").textContent = planeZ(probeX, probeY).toFixed(2);
+    redraw();
+  }
+
+  /* ---- rotate by dragging ---- */
+  var dragging = false, lx = 0, ly = 0, queued = false;
+  function schedule(){
+    if(queued) return;
+    queued = true;
+    raf(function(){ queued = false; redraw(); });
+  }
+  function spinBy(dx, dy){
+    az += dx * 0.010;
+    el2 = Math.max(0.08, Math.min(1.25, el2 + dy * 0.008));
+    schedule();
+  }
+  svg.style.cursor = "grab";
+  svg.addEventListener("mousedown", function(e){
+    dragging = true; lx = e.clientX; ly = e.clientY; svg.style.cursor = "grabbing"; e.preventDefault();
+  });
+  window.addEventListener("mousemove", function(e){
+    if(!dragging) return;
+    spinBy(e.clientX - lx, e.clientY - ly);
+    lx = e.clientX; ly = e.clientY;
+  });
+  window.addEventListener("mouseup", function(){ dragging = false; svg.style.cursor = "grab"; });
+  svg.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 1) return;
+    dragging = true; lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+  }, { passive:true });
+  svg.addEventListener("touchmove", function(e){
+    if(!dragging || e.touches.length !== 1) return;
+    spinBy(e.touches[0].clientX - lx, e.touches[0].clientY - ly);
+    lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+    if(e.cancelable) e.preventDefault();
+  }, { passive:false });
+  svg.addEventListener("touchend", function(){ dragging = false; });
+
+  /* ---- auto rotate ---- */
+  var spinning = false;
+  function loop(){
+    if(!spinning) return;
+    az += 0.012;
+    redraw();
+    raf(loop);
+  }
+  function toggleSpin(){
+    spinning = !spinning;
+    $("p9Spin").textContent = spinning ? "Stop" : "Auto-rotate";
+    if(spinning) loop();
+  }
+
+  var STEPS = [
+    '<div class="hl">Add a second input. <b>X</b> and <b>Y</b> both move; <b>Z</b> responds to the pair of them.</div>',
+    '<div class="hl violet">The best fit is a flat sheet. Rotate the model and watch the sheet thread through the cloud &mdash; no single line could ever do this.</div>',
+    '<div class="hl red">Residuals now run straight up and down: the vertical drop from each point to the sheet. Least squares once again makes the sum of their squares as small as it can be.</div>',
+    '<div class="hl green">Move <b>X</b> and <b>Y</b>: the green dot is where the sheet puts <b>Z</b>. Raise X by one unit and hold Y fixed &mdash; Z rises by 0.435.</div>'
+  ];
+  var btn = $("p9Btn"), box = $("p9box");
+  function paint(){
+    btn.disabled = step >= STEPS.length;
+    btn.textContent = step >= STEPS.length ? "All shown \u2713" : "Next step \u25b6";
+    redraw();
+  }
+  function setStep(s){
+    step = s;
+    box.innerHTML = "";
+    for(var i = 0; i < s && i < STEPS.length; i++) box.insertAdjacentHTML("beforeend", STEPS[i]);
+    paint();
+  }
+  function next(){ if(step < STEPS.length) setStep(step + 1); }
+  function reset(){
+    az = AZ0; el2 = EL0;
+    if(spinning) toggleSpin();
+    setStep(1);
+  }
+  btn.addEventListener("click", next);
+  $("p9Reset").addEventListener("click", reset);
+  $("p9Spin").addEventListener("click", toggleSpin);
+  $("p9x").addEventListener("input", updateProbe);
+  $("p9y").addEventListener("input", updateProbe);
+  window.p9Next = next; window.p9Reset = reset; window.p9Spin = toggleSpin;
+  window.p9Redraw = redraw; window.p9UpdateProbe = updateProbe;
+  setStep(1);
+  updateProbe();
+});
+
+/* ================= page: logs ================= */
+safe("g11", function(){
+  var svgA = $("g11asvg"), svgB = $("g11bsvg"), sl = $("g11a");
+  if(!svgA || !svgB || !sl) return;
+  var PL = 55, PB = 350, PW = 270, PH = 292;
+  function axes(svg, clipId, xlab, ylab, xs, ys){
+    var defs = el("defs", {}, svg), cp = el("clipPath", { id:clipId }, defs);
+    el("rect", { x:PL - 8, y:PB - PH - 8, width:PW + 16, height:PH + 12 }, cp);
+    var g = el("g", {}, svg), i;
+    el("line", { x1:PL, y1:PB, x2:PL + PW + 6, y2:PB, stroke:"#1f2d3d", "stroke-width":3 }, g);
+    el("line", { x1:PL, y1:PB, x2:PL, y2:PB - PH - 4, stroke:"#1f2d3d", "stroke-width":3 }, g);
+    for(i = 0; i < xs.length; i++){
+      el("line", { x1:xs[i][0], y1:PB, x2:xs[i][0], y2:PB + 6, stroke:"#1f2d3d", "stroke-width":2.5 }, g);
+      txt(g, xs[i][0], PB + 32, xs[i][1], { size:24, fill:"#5b7288" });
+    }
+    for(i = 0; i < ys.length; i++){
+      el("line", { x1:PL - 6, y1:ys[i][0], x2:PL, y2:ys[i][0], stroke:"#1f2d3d", "stroke-width":2.5 }, g);
+      txt(g, PL - 12, ys[i][0] + 8, ys[i][1], { anchor:"end", size:24, fill:"#5b7288" });
+    }
+    txt(g, PL + PW / 2, PB + 64, xlab, { size:25, weight:800 });
+    txt(g, 8, 30, ylab, { anchor:"start", size:25, weight:800 });
+    return el("g", { "clip-path":"url(#" + clipId + ")" }, svg);
+  }
+  function tag(svg, label){
+    el("rect", { x:58, y:56, width:216, height:56, rx:12, fill:"#f0ecfa",
+      stroke:"#6a4fb6", "stroke-width":2 }, svg);
+    txt(svg, 70, 94, label, { anchor:"start", size:26, fill:"#6a4fb6", weight:800 });
+  }
+  function draw(){
+    var a = parseFloat(sl.value), i;
+    $("g11av").textContent = a.toFixed(2);
+    svgA.innerHTML = ""; svgB.innerHTML = "";
+    var cA = axes(svgA, "g11ac", "K (capital)", "Y (output)",
+      [[55,"1"],[85,"2"],[145,"4"],[205,"6"],[265,"8"],[325,"10"]],
+      [[350,"0"],[277,"2"],[204,"4"],[131,"6"],[58,"8"]]);
+    var cB = axes(svgB, "g11bc", "ln K", "ln Y",
+      [[55,"0"],[111,"0.5"],[167,"1.0"],[224,"1.5"],[280,"2.0"]],
+      [[350,"0"],[284,"0.5"],[217,"1.0"],[151,"1.5"],[85,"2.0"]]);
+    var KS = [1, 2, 4, 6, 8, 10];
+    var d = "";
+    for(i = 0; i <= 60; i++){
+      var K = 1 + i / 60 * 9;
+      d += (i ? " L" : "M") + (PL + (K - 1) / 9 * PW).toFixed(1) + "," +
+           (PB - Math.pow(K, a) / 8 * PH).toFixed(1);
+    }
+    el("path", { d:d, fill:"none", stroke:"#6a4fb6", "stroke-width":6, "stroke-linecap":"round" }, cA);
+    for(i = 0; i < 6; i++){
+      var KK = KS[i];
+      el("circle", { cx:PL + (KK - 1) / 9 * PW, cy:PB - Math.pow(KK, a) / 8 * PH, r:9,
+        fill:"#1CADE4", stroke:"#fff", "stroke-width":3 }, cA);
+    }
+    el("line", { x1:PL, y1:PB, x2:PL + PW, y2:PB - (a * 2.4) / 2.2 * PH,
+      stroke:"#6a4fb6", "stroke-width":6, "stroke-linecap":"round" }, cB);
+    for(i = 0; i < 6; i++){
+      var lk = Math.log(KS[i]), ly = a * lk;
+      el("circle", { cx:PL + lk / 2.4 * PW, cy:PB - ly / 2.2 * PH, r:9,
+        fill:"#1CADE4", stroke:"#fff", "stroke-width":3 }, cB);
+    }
+    tag(svgA, "Y = K^" + a.toFixed(2));
+    tag(svgB, "slope = " + a.toFixed(2));
+  }
+  sl.addEventListener("input", draw);
+  window.g11Draw = draw;
+  draw();
+});
+
+/* ================= step revealers (shared by four pages) ================= */
+function stepReveal(rootId, btnId, resetId){
+  var els = Array.prototype.slice.call(document.querySelectorAll("#" + rootId + " .hs"));
+  var btn = $(btnId);
+  if(!els.length || !btn) return;
+  var step = 0;
+  function paint(){
+    for(var i = 0; i < els.length; i++) els[i].style.display = (i < step) ? "" : "none";
+    btn.disabled = step >= els.length;
+    btn.textContent = step >= els.length ? "All shown \u2713" : "Next step \u25b6";
+  }
+  function next(){ if(step < els.length){ step++; paint(); } }
+  function reset(){ step = 0; paint(); }
+  btn.addEventListener("click", next);
+  var rb = $(resetId);
+  if(rb) rb.addEventListener("click", reset);
+  window[btnId + "Next"] = next;
+  paint();
+}
+safe("high", function(){ stepReveal("lr_high", "highBtn", "highReset"); });
+safe("cd", function(){ stepReveal("lr_cd", "cdBtn", "cdReset"); });
+safe("care", function(){ stepReveal("lr_care", "careBtn", "careReset"); });
+safe("tfp1", function(){ stepReveal("lr_tfp1", "tfp1Btn", "tfp1Reset"); });
+safe("tfp2", function(){ stepReveal("lr_tfp2", "tfp2Btn", "tfp2Reset"); });
+
+/* ---------- run the maths typesetter once, after every page script ---------- */
+typesetMath(document);
+
+/* ---------- expose for verification ---------- */
+window.__lr = { D:D, sseAt:sseAt, X2:X2, Y2:Y2, FMAX:FMAX, slides:slides, gotoSlide:gotoSlide, typesetMath:typesetMath };
+})();
+</script>
+</body>
+</html>
