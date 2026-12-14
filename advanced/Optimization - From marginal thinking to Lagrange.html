@@ -1,0 +1,857 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economics · Enrichment — Optimization</title><style>
+  :root{
+    --accent:#1CADE4; --accent-dark:#0e7fae; --accent-light:#e3f4fb;
+    --ink:#1f2d3d; --sub:#5b7288; --bg:#f4f8fc; --card:#ffffff;
+    --line:#cfe0ee; --red:#d9534f; --red-light:#fdeaea; --green:#2e9e6b; --green-light:#e8f6ef;
+    --amber:#e6a23c; --amber-light:#fdf3e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  .progress{position:fixed;top:0;left:0;height:6px;background:var(--accent);width:0;z-index:99;transition:width .35s;}
+  main{flex:1;min-height:0;position:relative;}
+  .slide{
+    position:absolute;inset:0;padding:3.2vh 3.2vw 2.4vh;
+    display:none;flex-direction:column;
+    opacity:0;transform:translateX(28px);transition:opacity .4s,transform .4s;
+  }
+  .slide.active{display:flex;opacity:1;transform:none;}
+  .tag{font-size:clamp(22px,2.1vh,26px);font-weight:700;color:var(--accent-dark);letter-spacing:.5px;margin-bottom:.6vh;}
+  h1{font-size:clamp(32px,3.6vh,46px);color:var(--ink);line-height:1.25;margin-bottom:1vh;}
+  h2{font-size:clamp(28px,3.1vh,38px);color:var(--ink);line-height:1.3;margin-bottom:1vh;}
+  p{font-size:clamp(23px,2.4vh,28px);line-height:1.55;margin-bottom:1vh;}
+  ul,ol{margin-left:1.6em;margin-bottom:1vh;}
+  li{font-size:clamp(23px,2.4vh,28px);line-height:1.5;margin-bottom:.6vh;}
+  b{color:var(--ink);}
+  .accent{color:var(--accent-dark);}
+  .cards{display:flex;gap:1.2vw;flex-wrap:wrap;}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.6vh 1.4vw;flex:1 1 0;min-width:20%;}
+  .card h3{font-size:clamp(24px,2.5vh,30px);color:var(--accent-dark);margin-bottom:.8vh;}
+  .card p{font-size:clamp(22px,2.3vh,27px);}
+  .card .big{font-size:clamp(26px,2.8vh,33px);font-weight:700;color:var(--ink);}
+  .card.win{background:var(--green-light);border-color:var(--green);}
+  .card.warn{background:var(--amber-light);border-color:var(--amber);}
+  .card.lose{background:var(--red-light);border-color:var(--red);}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;
+    font-size:clamp(22px,2.4vh,26px);font-weight:700;padding:1.1vh 1.6vw;cursor:pointer;
+    transition:background .2s,transform .1s;user-select:none;font-family:inherit;
+  }
+  .btn:hover{background:var(--accent-dark);}
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:#fff;color:var(--accent-dark);border:2px solid var(--accent);}
+  .btn.green{background:var(--green);}
+  .btn.red{background:var(--red);}
+  .btn:disabled{background:#b9c9d6;cursor:not-allowed;}
+  .btnrow{display:flex;gap:1vw;align-items:center;margin-top:1.2vh;flex-wrap:wrap;}
+  .btnrow.side{position:absolute;right:1.4vw;top:50%;transform:translateY(-50%);flex-direction:column;align-items:stretch;margin:0;z-index:30;}
+  .btnrow.side .btn{white-space:normal;max-width:11vw;text-align:center;box-shadow:0 4px 14px rgba(14,127,174,.25);}
+  .s-foot{margin-top:auto;padding-top:1.4vh;}
+  .hl{
+    background:var(--accent-light);border-left:6px solid var(--accent);
+    padding:1.2vh 1.2vw;border-radius:0 10px 10px 0;
+    font-size:clamp(23px,2.4vh,28px);font-weight:700;color:var(--ink);
+  }
+  .hl.green{background:var(--green-light);border-color:var(--green);}
+  .hl.amber{background:var(--amber-light);border-color:var(--amber);}
+  .hl.red{background:var(--red-light);border-color:var(--red);}
+  .cap{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;line-height:1.35;}
+  .cover{justify-content:center;align-items:center;gap:2.4vh;text-align:center;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;}
+  .cover h1{font-size:clamp(58px,8vh,102px);line-height:1.15;color:#fff;}
+  .cover .tag{color:#fff;background:rgba(255,255,255,.18);}
+  .cover .q{font-size:clamp(32px,4vh,50px);color:#fff;font-weight:700;max-width:88%;}
+  .cover p{font-size:clamp(26px,3vh,36px);color:#fff;}
+  .cover .meta{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:clamp(22px,2.3vh,27px);color:rgba(255,255,255,.85);}
+  .cover .accent{color:#fff;background:rgba(255,255,255,.15);padding:.1em .5em;border-radius:6px;}
+  .cover .stage{background:transparent;border:0;box-shadow:none;margin:0;}
+  .cover .stage p{color:#fff;}
+  .stage{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.8vh 1.4vw;margin:1vh 0;flex:1;min-height:0;overflow-y:auto;}
+  .qtext{font-size:clamp(24px,2.6vh,30px);font-weight:700;color:var(--accent-dark);margin-bottom:1vh;}
+  /* ── 实验室通用 ── */
+  .lab{
+    background:var(--card);border:3px solid var(--accent);border-radius:14px;
+    padding:1.6vh 1.4vw;flex:1;min-height:0;display:flex;flex-direction:column;
+  }
+  .lab-head{display:flex;justify-content:space-between;align-items:center;gap:1vw;flex-wrap:wrap;margin-bottom:1vh;}
+  .lab-title{font-size:clamp(24px,2.6vh,30px);font-weight:800;color:var(--accent-dark);}
+  .lab-desc{background:var(--accent-light);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:1vh 1vw;font-size:clamp(22px,2.3vh,26px);margin-bottom:1vh;line-height:1.5;}
+  .verdict{margin-top:1vh;font-weight:700;font-size:clamp(22px,2.3vh,27px);padding:1vh 1.2vw;border-radius:10px;}
+  .verdict.good{background:var(--green-light);color:var(--green);}
+  .verdict.bad{background:var(--red-light);color:var(--red);}
+  .verdict.warn{background:var(--amber-light);color:var(--amber);}
+  /* ── 内生/外生分类 ── */
+  .chip{display:inline-block;background:var(--accent-light);color:var(--accent-dark);border-radius:999px;
+    padding:.7vh 1.4vw;font-size:clamp(22px,2.3vh,26px);font-weight:700;margin:.4vh .3vw;cursor:pointer;
+    border:2px solid transparent;transition:all .2s;}
+  .chip.sel{border-color:var(--accent-dark);background:#fff;}
+  .chip.ok-endo{background:var(--accent);color:#fff;}
+  .chip.ok-exo{background:var(--amber);color:#fff;}
+  .game-fb{margin-top:1vh;font-weight:700;font-size:clamp(22px,2.3vh,27px);padding:1vh 1.2vw;border-radius:10px;min-height:3vh;}
+  .game-fb.good{background:var(--green-light);color:var(--green);}
+  .game-fb.bad{background:var(--red-light);color:var(--red);}
+  /* ── 冲击演示 ── */
+  .shock-el{opacity:0;transition:opacity .8s;}
+  .shock-el.on{opacity:1;}
+  /* ── 流程步骤 ── */
+  .flow{display:flex;gap:.8vw;flex-wrap:wrap;align-items:stretch;}
+  .step{flex:1;min-width:150px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1.2vh .8vw;text-align:center;}
+  .step .n{font-size:clamp(26px,2.8vh,33px);font-weight:800;color:var(--accent);}
+  .step .t{font-size:clamp(22px,2.3vh,26px);font-weight:800;color:var(--ink);}
+  .step .d{font-size:clamp(22px,2.3vh,26px);color:var(--sub);}
+  .step.dim{opacity:.35;}
+  /* ── Summary 填空 ── */
+  .fill{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent-dark);color:var(--accent-dark);font-weight:800;text-align:center;}
+  .fill.done{color:var(--green);border-color:var(--green);}
+
+  /* R26: 表格加边框 */
+  #hkTable,#spTable{border-collapse:collapse;border:2px solid #343a40;border-radius:8px;overflow:hidden;}
+  #hkTable th,#spTable th{background:#e9ecef;border-bottom:2px solid #343a40;padding:.5vh .4vw;}
+  #hkTable td,#spTable td{border-bottom:1px solid #dee2e6;padding:.3vh .4vw;}
+  #hkTable tr:last-child td,#spTable tr:last-child td{border-bottom:none;}
+  /* R26: 6步文字下移+行距 */
+  #hkBox .hl,#spBox .hl{margin-top:auto;margin-bottom:.8vh;}
+  /* R26: plan 五行 */
+  .plan-row{display:flex;align-items:center;gap:1.2vw;padding:1.5vh 1.4vw;background:#fff;border-left:5px solid var(--accent);border-radius:0 10px 10px 0;font-size:clamp(28px,3.2vh,38px);font-weight:700;color:var(--ink);flex:1;}
+  .plan-row .num{font-size:clamp(34px,3.8vh,46px);color:var(--accent);min-width:1.8em;text-align:center;}
+  .plan-row .desc{font-weight:400;font-size:clamp(25px,2.9vh,33px);color:#495057;margin-left:auto;text-align:right;}
+  .hlq{color:var(--sub);font-style:italic;font-weight:400;background:var(--accent-light);}
+  /* R25: 6-step reveal — table cells fade independently */
+  #hkTable td,#spTable td{transition:opacity .35s;}
+  #hkTable td.iv,#spTable td.iv{font-weight:700;}
+  .hlq.done{color:var(--green);font-style:normal;font-weight:700;background:var(--green-light);}
+  .hlq.pending{color:var(--sub);font-style:italic;font-weight:400;background:var(--accent-light);}
+  .stepfade{transition:opacity .35s;}
+  /* stage tag on the six-step recipe */
+  .stg{display:inline-block;background:var(--accent-dark);color:#fff;border-radius:999px;
+    padding:0 .7em;font-size:clamp(20px,2vh,23px);font-weight:800;vertical-align:middle;line-height:1.5;}
+  .stg.g{background:var(--green);}
+  .fx{background:var(--accent-light);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:.9vh 1.2vw;font-size:clamp(23px,2.6vh,30px);line-height:1.45;}
+  .fx b{color:var(--accent-dark);}
+  /* the ceteris-paribus page has room for larger type */
+  #cpBox .hl{font-size:clamp(28px,3.2vh,38px);padding:1.6vh 1.4vw;}
+
+  /* ── 导航 ── */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.2vh 2vw;background:#fff;border-top:2px solid var(--line);
+  }
+  .navbtn{
+    background:var(--accent);color:#fff;border:none;border-radius:9px;
+    font-size:clamp(22px,2.3vh,26px);font-weight:700;padding:.9vh 1.6vw;cursor:pointer;
+  }
+  .navbtn:disabled{background:#b9c9d6;cursor:not-allowed;}
+  .dots{display:flex;gap:.5vw;align-items:center;}
+  .dot{width:14px;height:14px;border-radius:50%;background:#c4d6e4;cursor:pointer;transition:background .2s,transform .2s;}
+  .dot.active{background:var(--accent);transform:scale(1.25);}
+  .pageinfo{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;}
+  .copy{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;margin-left:1.2vw;white-space:nowrap;}
+  @media (max-width:900px){
+    .cards{flex-direction:column;}
+    .card{min-width:auto;}
+    .flow{flex-direction:column;}
+  }
+
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1vw;flex:1;min-height:0;}
+  .demo-panel{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8vh 1vw;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+  .demo-panel h3{margin:0 0 .4vh;font-size:clamp(22px,2.4vh,28px);color:var(--accent-dark);text-align:center;}
+  .demo-panel svg{width:100%;height:auto;max-height:100%;flex:1;min-height:0;}
+  .demo-controls{display:flex;gap:1.5vw;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:1vh 1.2vw;flex:0 0 auto;}
+  .demo-controls label{font-size:clamp(22px,2.4vh,27px);font-weight:700;white-space:nowrap;}
+  .demo-controls input[type=range]{flex:1;min-width:12vw;accent-color:var(--accent);}
+  .demo-val{font-size:clamp(22px,2.4vh,27px);color:var(--accent-dark);font-weight:800;min-width:5.5em;text-align:right;}
+  .demo-note{font-size:clamp(20px,2.2vh,25px);color:var(--sub);line-height:1.4;margin:.3vh 0 0 0;}
+
+  .sel td{background:var(--accent-light)!important;font-weight:700;}
+  .mx{font-size:clamp(22px,2.4vh,28px);line-height:1.5;}
+  .mx td,.mx th{padding:.7vh .8vw;}
+  .tagpill{display:inline-block;background:var(--accent-light);color:var(--accent-dark);
+    border-radius:999px;padding:.3vh 1vw;font-size:clamp(20px,2.2vh,25px);font-weight:700;margin:.2vh .3vw;}
+
+  .sel td{background:var(--accent-light)!important;font-weight:700;}
+  .stepbox{display:flex;flex-direction:column;gap:1vh;flex:1;min-height:0;overflow-y:auto;}
+  .stepitem{background:#fff;border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:.8vh 1.3vw;font-size:clamp(20px,2.2vh,25px);line-height:1.4;}
+  .stepitem .why{display:block;margin-top:.3vh;font-size:clamp(18px,2vh,22px);color:var(--sub);}
+  .mx td,.mx th{padding:.6vh .8vw;}
+
+  .f31c{border:2px solid var(--line);border-radius:12px;background:#fff;padding:.4vh .5vw;display:flex;flex-direction:column;justify-content:center;}
+  .f31c svg,.f31c canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff;}
+  .f31hint{text-align:center;font-size:clamp(19px,2.1vh,24px);color:var(--sub);padding-top:.2vh;}
+  .three-fig{display:grid;grid-template-columns:repeat(3,1fr);gap:.8vw;flex:1;min-height:0;}
+</style>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<style>.katex{font-size:1.05em;} .fx .katex-display{margin:.4em 0;} .card .katex{font-size:1.12em;}</style>
+</head><body><div class="progress" id="progress"></div><main><section class="slide cover" id="s0">
+  <div class="tag">Economics · Enrichment</div>
+  <h1>Optimization<br>from marginal thinking to multivariate calculus</h1>
+
+<div class="q">Marginal rule → calculus tools → multivariate methods</div>
+<p>MB = MC · FOC / SOC · partial derivatives · demand from utility</p><div class="meta">Dr. Jia · © 2026</div>
+
+</section>
+<section class="slide" id="s1">
+  <div class="tag">Warm-up · Today's route</div>
+  <h2>Today's route</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1vh;justify-content:center;">
+  <div class="plan-row"><span class="num">①</span><span><b>Marginal rule</b></span><span class="desc">Dynamic demo: MB = MC</span></div>
+  <div class="plan-row"><span class="num">②</span><span><b>Calculus tools</b></span><span class="desc">Marginal vs derivative · PED · FOC / SOC</span></div>
+  <div class="plan-row"><span class="num">③</span><span><b>Many variables</b></span><span class="desc">Partials · cross partials · total differential · saddle</span></div>
+  <div class="plan-row"><span class="num">④</span><span><b>Worked problem</b></span><span class="desc">Derive demand from U = &radic;(xy)</span></div>
+    <div class="plan-row"><span class="num">⑤</span><span><b>Lagrange</b></span><span class="desc">Tangency, multiplier, shadow price &amp; examples</span></div>
+</div>
+
+</section>
+<section class="slide" id="s2">
+  <div class="tag">Marginal analysis · Live model</div>
+  <h2>Net benefit is largest where MB = MC</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:.6vh;overflow:hidden;">
+  <div class="cap" style="text-align:center;font-size:clamp(21px,2.3vh,26px);">Model: $B(Q)=50Q-5Q^2$, $C(Q)=10Q+2.5Q^2$, so $MB=50-10Q$, $MC=10+5Q$. Table shows integer units; $Q^*=8/3$.</div>
+  <div style="display:flex;gap:1vw;flex:1;min-height:0;">
+    <table class="mx" style="border-collapse:collapse;border:2px solid #343a40;flex:0 0 40%;align-self:center;">
+      <tr style="background:#e9ecef;"><th>unit</th><th>MB</th><th>MC</th><th>&Delta;N</th></tr>
+      <tr id="u1"><td>1</td><td>40</td><td>15</td><td>+25</td></tr>
+      <tr id="u2"><td>2</td><td>30</td><td>20</td><td>+10</td></tr>
+      <tr class="sel" id="u3"><td>3</td><td>20</td><td>25</td><td>&minus;5</td></tr>
+      <tr id="u4"><td>4</td><td>10</td><td>30</td><td>&minus;20</td></tr>
+      <tr id="u5"><td>5</td><td>0</td><td>35</td><td>&minus;35</td></tr>
+    </table>
+    <div class="demo-grid" style="flex:1;">
+      <div class="demo-panel"><h3>Marginal curves</h3><svg id="mgSvg" viewBox="0 0 500 300" style="width:100%;height:auto;max-height:100%;"></svg></div>
+      <div class="demo-panel"><h3>Net benefit</h3><svg id="nbSvg" viewBox="0 0 500 300" style="width:100%;height:auto;max-height:100%;"></svg></div>
+    </div>
+  </div>
+  <div class="demo-controls">
+    <label for="mgQ">Quantity Q</label><input type="range" id="mgQ" min="0" max="6" step="0.1" value="2.7">
+    <span class="demo-val" id="mgQv">2.7</span><button class="btn ghost" onclick="mgReset()">Reset</button>
+  </div>
+  <div class="game-fb" id="mgFb" style="min-height:3.5vh;font-size:clamp(21px,2.3vh,26px);"></div>
+</div>
+
+</section>
+<section class="slide" id="s3">
+  <div class="tag">Marginal vs derivative</div>
+  <h2>One unit, or an infinitesimal step?</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+  <div class="hl" style="font-size:clamp(23px,2.6vh,30px);">Derivative: $\Delta x\to0$, written $f'(x)$. Marginal: $\Delta x=1$, written $f(x+1)-f(x)$. They are different numbers.</div>
+    <div style="display:flex;gap:1.2vw;flex:1;min-height:0;">
+    <div class="demo-panel" style="flex:1.25;"><svg id="parSvg" viewBox="0 0 560 300" style="width:100%;height:auto;max-height:100%;"></svg></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:1vh;min-width:0;">
+      <div class="card" style="padding:1.4vh 1.2vw;"><h3>Derivative</h3><p>$f'(3)=6$: slope of the tangent at $x=3$.</p></div>
+      <div class="card" style="padding:1.4vh 1.2vw;"><h3>Marginal</h3><p>$f(4)-f(3)=7$: the actual extra amount from one more unit.</p></div>
+      <div class="card warn" style="padding:1.4vh 1.2vw;"><h3>Economic definition</h3><p>$MC(Q)=C(Q+1)-C(Q)$, not $C'(Q)$. We use $C'$ when $Q$ is large.</p></div>
+    </div>
+  </div>
+  <div class="btnrow" style="justify-content:center;font-size:clamp(21px,2.3vh,26px);margin-top:.4vh;">
+    <label><input type="checkbox" id="cbMarg" checked> Marginal: secant $f(4)-f(3)=7$</label>
+    <label><input type="checkbox" id="cbDer" checked> Derivative: tangent $f\prime(3)=6$</label>
+  </div>
+</div>
+
+</section>
+<section class="slide" id="s4">
+  <div class="tag">Approximation · Error and limits</div>
+  <h2>The derivative is a good approximation — when quantities are large</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+  <div class="fx">$$C(Q)=\frac{Q^2}{2}+2Q:\quad C'(Q)=Q+2,\qquad C(Q+1)-C(Q)=Q+2.5$$</div>
+  <div style="display:flex;gap:1.2vw;flex:1;min-height:0;">
+    <div style="flex:1;display:flex;flex-direction:column;gap:.8vh;justify-content:center;">
+      <table class="mx" style="border-collapse:collapse;border:2px solid #343a40;">
+        <tr style="background:#e9ecef;"><th>$Q$</th><th>$C'$</th><th>one more</th><th>relative error</th></tr>
+        <tr><td>1</td><td>3</td><td>3.5</td><td>16.7%</td></tr>
+        <tr><td>10</td><td>12</td><td>12.5</td><td>4.2%</td></tr>
+        <tr><td>100</td><td>102</td><td>102.5</td><td>0.49%</td></tr>
+      </table>
+      <div class="hl green" style="font-size:clamp(22px,2.5vh,29px);">Absolute error is fixed at $0.5$; relative error shrinks with $Q$.</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:.8vh;justify-content:center;">
+      <div class="card warn" style="padding:1.2vh 1.2vw;"><h3>Small quantities</h3><p>Three units: one more is a 33% jump.</p></div>
+      <div class="card warn" style="padding:1.2vh 1.2vw;"><h3>High curvature</h3><p>$C=Q^3/3-6Q^2+40Q$: at $Q=10$, derivative 20 but true increment 24.33 — a <b>21.7%</b> gap.</p></div>
+      <div class="card warn" style="padding:1.2vh 1.2vw;"><h3>Discrete goods</h3><p>People and machines cannot be split; compare neighbouring integers.</p></div>
+    </div>
+  </div>
+</div>
+
+</section>
+<section class="slide" id="s5">
+  <div class="tag">Elasticity · Point measure</div>
+  <h2>Point PED: a local slope, not a finite change</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+    <div class="fx">$$\varepsilon=\frac{dQ}{dP}\cdot\frac{P}{Q},\qquad \frac{dTR}{dP}=Q+P\frac{dQ}{dP}=Q(1+\varepsilon)$$</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;flex:1;min-height:0;">
+      <div class="card" style="padding:1.6vh 1.3vw;display:flex;flex-direction:column;justify-content:center;">
+        <h3>At the point: $P=25$</h3>
+        <p>$Q=100-2P=50$, so $\varepsilon=(-2)\times25/50=-1$.</p>
+        <p>$\dfrac{dTR}{dP}=50(1-1)=0$: total revenue is <b>locally flat</b>.</p>
+      </div>
+      <div class="card warn" style="padding:1.6vh 1.3vw;display:flex;flex-direction:column;justify-content:center;">
+        <h3>A 1% price rise is a finite step</h3>
+        <table class="mx" style="border-collapse:collapse;border:2px solid #343a40;width:100%;">
+          <tr style="background:#e9ecef;"><th></th><th>$P$</th><th>$Q$</th><th>$TR$</th></tr>
+          <tr><td>before</td><td>25.00</td><td>50.0</td><td>1250.000</td></tr>
+          <tr><td>after +1%</td><td>25.25</td><td>49.5</td><td>1249.875</td></tr>
+        </table>
+        <p>Change: <b>&minus;0.125</b>, about &minus;0.01%.</p>
+      </div>
+    </div>
+    <div class="fx">$$\Delta TR\approx\underbrace{Q(1+\varepsilon)\,\Delta P}_{=0}+\underbrace{\tfrac12\,TR''\,(\Delta P)^2}_{\tfrac12(-4)(0.25)^2=-0.125},\qquad TR''=2\frac{dQ}{dP}=-4$$</div>
+    <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);">Unit elasticity kills the <b>first-order</b> term only. For a finite price change, the second-order term remains.</div>
+  </div>
+</section>
+<section class="slide" id="s6">
+  <div class="tag">One-dimensional optimization</div>
+  <h2>FOC finds candidates; SOC classifies them</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+  <div class="fx">$$\text{FOC: }f'(x^*)=0\qquad \text{SOC: }f''<0\ (\max),\quad f''>0\ (\min),\quad f''=0\ (\text{inconclusive})$$</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;flex:1;min-height:0;"><div style="background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8vh 1vw;display:flex;flex-direction:column;">
+<h3 style="margin:0;text-align:center;color:#2e9e6b;font-size:clamp(21px,2.3vh,26px);">maximum</h3>
+<svg viewBox="0 0 300 180" style="width:100%;height:auto;max-height:100%;">
+<rect width="300" height="180" fill="#fff"/>
+<line x1="30" y1="37" x2="270" y2="37" stroke="#adb5bd" stroke-width="2"/>
+<polyline points="30,143 33,137 36,132 39,127 42,122 45,118 48,113 51,109 54,104 57,100 60,96 62,92 66,88 69,85 72,81 75,78 78,75 81,71 84,68 87,66 90,63 93,60 95,58 99,56 102,53 105,51 108,49 110,48 114,46 117,44 120,43 123,42 125,41 129,40 132,39 135,38 138,37 141,37 144,37 147,36 150,36 153,36 156,37 159,37 161,37 165,38 168,39 171,40 174,41 176,42 180,43 183,44 186,46 189,48 191,49 195,51 198,53 201,56 204,58 206,60 210,63 213,66 216,68 219,71 221,75 225,78 228,81 231,85 234,88 236,92 240,96 243,100 246,104 249,109 251,113 255,118 258,122 261,127 264,132 267,137 270,143" fill="none" stroke="#2e9e6b" stroke-width="4"/>
+<circle cx="150" cy="37" r="7" fill="#d9534f"/>
+</svg>
+<div class="cap" style="text-align:center;margin:0;font-size:clamp(19px,2.1vh,24px);">$f(x)=-(x-3)^2+5,\ f''=-2<0$</div>
+</div><div style="background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8vh 1vw;display:flex;flex-direction:column;">
+<h3 style="margin:0;text-align:center;color:#1CADE4;font-size:clamp(21px,2.3vh,26px);">minimum</h3>
+<svg viewBox="0 0 300 180" style="width:100%;height:auto;max-height:100%;">
+<rect width="300" height="180" fill="#fff"/>
+<line x1="30" y1="143" x2="270" y2="143" stroke="#adb5bd" stroke-width="2"/>
+<polyline points="30,36 33,42 36,47 39,52 42,57 45,61 48,66 51,70 54,75 57,79 60,83 62,87 66,91 69,94 72,98 75,101 78,104 81,108 84,111 87,113 90,116 93,119 95,121 99,123 102,126 105,128 108,130 110,131 114,133 117,135 120,136 123,137 125,138 129,139 132,140 135,141 138,142 141,142 144,142 147,143 150,143 153,143 156,142 159,142 161,142 165,141 168,140 171,139 174,138 176,137 180,136 183,135 186,133 189,131 191,130 195,128 198,126 201,123 204,121 206,119 210,116 213,113 216,111 219,108 221,104 225,101 228,98 231,94 234,91 236,87 240,83 243,79 246,75 249,70 251,66 255,61 258,57 261,52 264,47 267,42 270,36" fill="none" stroke="#1CADE4" stroke-width="4"/>
+<circle cx="150" cy="143" r="7" fill="#d9534f"/>
+</svg>
+<div class="cap" style="text-align:center;margin:0;font-size:clamp(19px,2.1vh,24px);">$f(x)=(x-3)^2+1,\ f''=2>0$</div>
+</div><div style="background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8vh 1vw;display:flex;flex-direction:column;">
+<h3 style="margin:0;text-align:center;color:#e6a23c;font-size:clamp(21px,2.3vh,26px);">stationary inflection</h3>
+<svg viewBox="0 0 300 180" style="width:100%;height:auto;max-height:100%;">
+<rect width="300" height="180" fill="#fff"/>
+<line x1="30" y1="90" x2="270" y2="90" stroke="#adb5bd" stroke-width="2"/>
+<polyline points="30,142 33,138 36,134 38,131 42,127 45,124 48,121 51,119 53,116 57,114 60,111 63,109 66,107 69,105 72,104 75,102 78,101 81,99 84,98 87,97 90,96 92,95 96,94 99,93 102,93 105,92 107,92 111,91 114,91 117,91 120,90 122,90 126,90 129,90 132,90 135,90 138,90 141,90 144,90 147,90 150,90 153,89 156,89 159,89 162,89 165,89 168,89 171,89 174,89 177,89 180,89 183,88 186,88 189,88 192,87 195,87 198,86 201,86 204,85 207,84 210,83 213,82 215,81 219,80 222,78 225,77 228,75 230,74 234,72 237,70 240,68 243,65 245,63 249,60 252,58 255,55 258,52 261,48 264,45 267,41 270,38" fill="none" stroke="#e6a23c" stroke-width="4"/>
+<circle cx="150" cy="90" r="7" fill="#d9534f"/>
+</svg>
+<div class="cap" style="text-align:center;margin:0;font-size:clamp(19px,2.1vh,24px);">$f(x)=(x-3)^3+2,\ f''=0$</div>
+</div></div>
+</div>
+
+</section>
+<section class="slide" id="s7">
+  <div class="tag">Worked example · Competitive firm</div>
+  <h2>Profit maximisation in four steps</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+  <div class="hl" style="font-size:clamp(23px,2.6vh,30px);">$P=40$, $C(Q)=\frac{Q^3}{3}-6Q^2+40Q$. Find the profit-maximising output.</div>
+  <div class="btnrow" style="justify-content:flex-start;"><button class="btn" id="cfBtn" onclick="cfNext()">Next step</button><button class="btn ghost" onclick="cfReset()">Reset</button></div>
+  <div class="stepbox" id="cfBox"></div>
+</div>
+
+</section>
+<section class="slide" id="s8">
+  <div class="tag">Multivariate calculus · Partial derivatives</div>
+  <h2>Hold everything else fixed, then differentiate</h2>
+
+<div class="stage" style="display:flex;flex-direction:column;gap:1.2vh;justify-content:center;">
+  <div class="hl" style="font-size:clamp(24px,2.7vh,31px);">A partial derivative is the slope of a <b>cross-section</b>: change one variable, freeze the others.</div>
+  <div class="fx">$$f(x,y)=\sqrt{xy},\qquad f_x=\frac{\partial f}{\partial x}=\frac12\sqrt{\frac{y}{x}},\qquad f_y=\frac{\partial f}{\partial y}=\frac12\sqrt{\frac{x}{y}}$$</div>
+  <div class="fx">$$\text{At }(9,4):\quad f=6,\qquad f_x=\frac13\approx0.333,\qquad f_y=\frac34=0.750$$</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+    <div class="card" style="padding:1.5vh 1.2vw;"><h3>$f_x$: slope along $x$</h3><p>Keep $y$ fixed. A small increase in $x$ raises $f$ by about $f_x\,dx$.</p></div>
+    <div class="card" style="padding:1.5vh 1.2vw;"><h3>$f_y$: slope along $y$</h3><p>Keep $x$ fixed. At $(9,4)$, moving in $y$ raises utility more than moving in $x$.</p></div>
+  </div>
+</div>
+
+</section>
+<section class="slide" id="s9">
+  <div class="tag">Multivariate calculus · 3.1.3 Geometry of partials</div>
+  <h2>A partial derivative is the slope of a cross-section</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.8vh;">
+    <div class="hl" style="font-size:clamp(22px,2.5vh,29px);">Fix $y=4$: slice the surface $z=\sqrt{xy}$, then read the slope of the slice at $x=9$.</div>
+    <div class="three-fig"><div class="f31c"><svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" font-family="Cambria,Georgia,'Times New Roman',serif">
+<rect width="440" height="360" fill="#fff"/>
+<line x1="54.0" y1="26" x2="54.0" y2="320" stroke="#f0f5f9"/>
+<line x1="54" y1="320.0" x2="410" y2="320.0" stroke="#f0f5f9"/>
+<line x1="143.0" y1="26" x2="143.0" y2="320" stroke="#f0f5f9"/>
+<line x1="54" y1="246.5" x2="410" y2="246.5" stroke="#f0f5f9"/>
+<line x1="232.0" y1="26" x2="232.0" y2="320" stroke="#f0f5f9"/>
+<line x1="54" y1="173.0" x2="410" y2="173.0" stroke="#f0f5f9"/>
+<line x1="321.0" y1="26" x2="321.0" y2="320" stroke="#f0f5f9"/>
+<line x1="54" y1="99.5" x2="410" y2="99.5" stroke="#f0f5f9"/>
+<line x1="410.0" y1="26" x2="410.0" y2="320" stroke="#f0f5f9"/>
+<line x1="54" y1="26.0" x2="410" y2="26.0" stroke="#f0f5f9"/>
+<line x1="54" y1="320" x2="410" y2="320" stroke="#9fb0bf" stroke-width="1.6"/>
+<line x1="54" y1="320" x2="54" y2="26" stroke="#9fb0bf" stroke-width="1.6"/>
+<text x="54.0" y="338.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="46.0" y="324.0" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<text x="143.0" y="338.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="46.0" y="250.5" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">4</text>
+<text x="232.0" y="338.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="46.0" y="177.0" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">8</text>
+<text x="321.0" y="338.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="46.0" y="103.5" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">12</text>
+<text x="410.0" y="338.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">16</text>
+<text x="46.0" y="30.0" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">16</text>
+<path d="M 67.3 44.4 L 68.2 61.6 L 69.1 76.8 L 70.0 90.3 L 70.9 102.4 L 71.8 113.3 L 72.7 123.1 L 73.6 132.1 L 74.5 140.2 L 75.4 147.7 L 76.2 154.6 L 77.1 161.0 L 78.0 166.9 L 78.9 172.3 L 79.8 177.4 L 80.7 182.2 L 81.6 186.6 L 82.5 190.8 L 83.4 194.7 L 84.3 198.4 L 85.2 201.9 L 86.0 205.2 L 86.9 208.3 L 87.8 211.2 L 88.7 214.0 L 89.6 216.6 L 90.5 219.2 L 91.4 221.6 L 92.3 223.9 L 93.2 226.0 L 94.1 228.1 L 94.9 230.1 L 95.8 232.0 L 96.7 233.9 L 97.6 235.6 L 98.5 237.3 L 99.4 238.9 L 100.3 240.5 L 101.2 242.0 L 102.1 243.4 L 103.0 244.8 L 103.8 246.2 L 104.7 247.5 L 105.6 248.7 L 106.5 249.9 L 107.4 251.1 L 108.3 252.2 L 109.2 253.3 L 110.1 254.4 L 111.0 255.4 L 111.8 256.4 L 112.7 257.4 L 113.6 258.3 L 114.5 259.2 L 115.4 260.1 L 116.3 260.9 L 117.2 261.8 L 118.1 262.6 L 119.0 263.4 L 119.9 264.1 L 120.8 264.9 L 121.6 265.6 L 122.5 266.3 L 123.4 267.0 L 124.3 267.7 L 125.2 268.3 L 126.1 269.0 L 127.0 269.6 L 127.9 270.2 L 128.8 270.8 L 129.6 271.4 L 130.5 271.9 L 131.4 272.5 L 132.3 273.0 L 133.2 273.5 L 134.1 274.1 L 135.0 274.6 L 135.9 275.1 L 136.8 275.5 L 137.7 276.0 L 138.6 276.5 L 139.4 276.9 L 140.3 277.4 L 141.2 277.8 L 142.1 278.2 L 143.0 278.7 L 143.9 279.1 L 144.8 279.5 L 145.7 279.9 L 146.6 280.2 L 147.4 280.6 L 148.3 281.0 L 149.2 281.4 L 150.1 281.7 L 151.0 282.1 L 151.9 282.4 L 152.8 282.8 L 153.7 283.1 L 154.6 283.4 L 155.5 283.7 L 156.3 284.0 L 157.2 284.4 L 158.1 284.7 L 159.0 285.0 L 159.9 285.3 L 160.8 285.5 L 161.7 285.8 L 162.6 286.1 L 163.5 286.4 L 164.4 286.7 L 165.2 286.9 L 166.1 287.2 L 167.0 287.4 L 167.9 287.7 L 168.8 288.0 L 169.7 288.2 L 170.6 288.4 L 171.5 288.7 L 172.4 288.9 L 173.3 289.1 L 174.2 289.4 L 175.0 289.6 L 175.9 289.8 L 176.8 290.0 L 177.7 290.3 L 178.6 290.5 L 179.5 290.7 L 180.4 290.9 L 181.3 291.1 L 182.2 291.3 L 183.0 291.5 L 183.9 291.7 L 184.8 291.9 L 185.7 292.1 L 186.6 292.3 L 187.5 292.4 L 188.4 292.6 L 189.3 292.8 L 190.2 293.0 L 191.1 293.2 L 192.0 293.3 L 192.8 293.5 L 193.7 293.7 L 194.6 293.8 L 195.5 294.0 L 196.4 294.2 L 197.3 294.3 L 198.2 294.5 L 199.1 294.6 L 200.0 294.8 L 200.8 294.9 L 201.7 295.1 L 202.6 295.2 L 203.5 295.4 L 204.4 295.5 L 205.3 295.7 L 206.2 295.8 L 207.1 296.0 L 208.0 296.1 L 208.9 296.2 L 209.8 296.4 L 210.6 296.5 L 211.5 296.6 L 212.4 296.8 L 213.3 296.9 L 214.2 297.0 L 215.1 297.2 L 216.0 297.3 L 216.9 297.4 L 217.8 297.5 L 218.7 297.7 L 219.5 297.8 L 220.4 297.9 L 221.3 298.0 L 222.2 298.1 L 223.1 298.2 L 224.0 298.4 L 224.9 298.5 L 225.8 298.6 L 226.7 298.7 L 227.5 298.8 L 228.4 298.9 L 229.3 299.0 L 230.2 299.1 L 231.1 299.2 L 232.0 299.3 L 232.9 299.4 L 233.8 299.5 L 234.7 299.6 L 235.6 299.7 L 236.4 299.8 L 237.3 299.9 L 238.2 300.0 L 239.1 300.1 L 240.0 300.2 L 240.9 300.3 L 241.8 300.4 L 242.7 300.5 L 243.6 300.6 L 244.5 300.7 L 245.3 300.8 L 246.2 300.9 L 247.1 300.9 L 248.0 301.0 L 248.9 301.1 L 249.8 301.2 L 250.7 301.3 L 251.6 301.4 L 252.5 301.5 L 253.4 301.5 L 254.2 301.6 L 255.1 301.7 L 256.0 301.8 L 256.9 301.9 L 257.8 301.9 L 258.7 302.0 L 259.6 302.1 L 260.5 302.2 L 261.4 302.3 L 262.3 302.3 L 263.1 302.4 L 264.0 302.5 L 264.9 302.6 L 265.8 302.6 L 266.7 302.7 L 267.6 302.8 L 268.5 302.8 L 269.4 302.9 L 270.3 303.0 L 271.2 303.1 L 272.1 303.1 L 272.9 303.2 L 273.8 303.3 L 274.7 303.3 L 275.6 303.4 L 276.5 303.5 L 277.4 303.5 L 278.3 303.6 L 279.2 303.7 L 280.1 303.7 L 280.9 303.8 L 281.8 303.9 L 282.7 303.9 L 283.6 304.0 L 284.5 304.0 L 285.4 304.1 L 286.3 304.2 L 287.2 304.2 L 288.1 304.3 L 289.0 304.3 L 289.9 304.4 L 290.7 304.5 L 291.6 304.5 L 292.5 304.6 L 293.4 304.6 L 294.3 304.7 L 295.2 304.7 L 296.1 304.8 L 297.0 304.9 L 297.9 304.9 L 298.8 305.0 L 299.6 305.0 L 300.5 305.1 L 301.4 305.1 L 302.3 305.2 L 303.2 305.2 L 304.1 305.3 L 305.0 305.3 L 305.9 305.4 L 306.8 305.4 L 307.6 305.5 L 308.5 305.5 L 309.4 305.6 L 310.3 305.6 L 311.2 305.7 L 312.1 305.7 L 313.0 305.8 L 313.9 305.8 L 314.8 305.9 L 315.7 305.9 L 316.6 306.0 L 317.4 306.0 L 318.3 306.1 L 319.2 306.1 L 320.1 306.2 L 321.0 306.2 L 321.9 306.3 L 322.8 306.3 L 323.7 306.4 L 324.6 306.4 L 325.4 306.4 L 326.3 306.5 L 327.2 306.5 L 328.1 306.6 L 329.0 306.6 L 329.9 306.7 L 330.8 306.7 L 331.7 306.7 L 332.6 306.8 L 333.5 306.8 L 334.3 306.9 L 335.2 306.9 L 336.1 307.0 L 337.0 307.0 L 337.9 307.0 L 338.8 307.1 L 339.7 307.1 L 340.6 307.2 L 341.5 307.2 L 342.4 307.2 L 343.2 307.3 L 344.1 307.3 L 345.0 307.4 L 345.9 307.4 L 346.8 307.4 L 347.7 307.5 L 348.6 307.5 L 349.5 307.5 L 350.4 307.6 L 351.3 307.6 L 352.2 307.7 L 353.0 307.7 L 353.9 307.7 L 354.8 307.8 L 355.7 307.8 L 356.6 307.8 L 357.5 307.9 L 358.4 307.9 L 359.3 307.9 L 360.2 308.0 L 361.1 308.0 L 361.9 308.1 L 362.8 308.1 L 363.7 308.1 L 364.6 308.2 L 365.5 308.2 L 366.4 308.2 L 367.3 308.3 L 368.2 308.3 L 369.1 308.3 L 369.9 308.4 L 370.8 308.4 L 371.7 308.4 L 372.6 308.5 L 373.5 308.5 L 374.4 308.5 L 375.3 308.5 L 376.2 308.6 L 377.1 308.6 L 378.0 308.6 L 378.8 308.7 L 379.7 308.7 L 380.6 308.7 L 381.5 308.8 L 382.4 308.8 L 383.3 308.8 L 384.2 308.9 L 385.1 308.9 L 386.0 308.9 L 386.9 308.9 L 387.8 309.0 L 388.6 309.0 L 389.5 309.0 L 390.4 309.1 L 391.3 309.1 L 392.2 309.1 L 393.1 309.1 L 394.0 309.2 L 394.9 309.2 L 395.8 309.2 L 396.7 309.3 L 397.5 309.3 L 398.4 309.3 L 399.3 309.3 L 400.2 309.4 L 401.1 309.4 L 402.0 309.4 L 402.9 309.5 L 403.8 309.5 L 404.7 309.5 L 405.6 309.5 L 406.4 309.6 L 407.3 309.6 L 408.2 309.6 L 409.1 309.6" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 82.5 29.3 L 83.4 38.1 L 84.3 46.4 L 85.2 54.2 L 86.0 61.6 L 86.9 68.6 L 87.8 75.2 L 88.7 81.5 L 89.6 87.4 L 90.5 93.1 L 91.4 98.5 L 92.3 103.7 L 93.2 108.6 L 94.1 113.3 L 94.9 117.8 L 95.8 122.1 L 96.7 126.2 L 97.6 130.2 L 98.5 134.0 L 99.4 137.6 L 100.3 141.1 L 101.2 144.5 L 102.1 147.7 L 103.0 150.9 L 103.8 153.9 L 104.7 156.8 L 105.6 159.6 L 106.5 162.3 L 107.4 165.0 L 108.3 167.5 L 109.2 170.0 L 110.1 172.3 L 111.0 174.7 L 111.8 176.9 L 112.7 179.1 L 113.6 181.2 L 114.5 183.2 L 115.4 185.2 L 116.3 187.1 L 117.2 189.0 L 118.1 190.8 L 119.0 192.6 L 119.9 194.3 L 120.8 196.0 L 121.6 197.6 L 122.5 199.2 L 123.4 200.7 L 124.3 202.2 L 125.2 203.7 L 126.1 205.2 L 127.0 206.6 L 127.9 207.9 L 128.8 209.3 L 129.6 210.6 L 130.5 211.8 L 131.4 213.1 L 132.3 214.3 L 133.2 215.5 L 134.1 216.6 L 135.0 217.8 L 135.9 218.9 L 136.8 220.0 L 137.7 221.0 L 138.6 222.1 L 139.4 223.1 L 140.3 224.1 L 141.2 225.1 L 142.1 226.0 L 143.0 227.0 L 143.9 227.9 L 144.8 228.8 L 145.7 229.7 L 146.6 230.6 L 147.4 231.4 L 148.3 232.2 L 149.2 233.1 L 150.1 233.9 L 151.0 234.7 L 151.9 235.4 L 152.8 236.2 L 153.7 236.9 L 154.6 237.7 L 155.5 238.4 L 156.3 239.1 L 157.2 239.8 L 158.1 240.5 L 159.0 241.2 L 159.9 241.8 L 160.8 242.5 L 161.7 243.1 L 162.6 243.8 L 163.5 244.4 L 164.4 245.0 L 165.2 245.6 L 166.1 246.2 L 167.0 246.8 L 167.9 247.3 L 168.8 247.9 L 169.7 248.4 L 170.6 249.0 L 171.5 249.5 L 172.4 250.1 L 173.3 250.6 L 174.2 251.1 L 175.0 251.6 L 175.9 252.1 L 176.8 252.6 L 177.7 253.1 L 178.6 253.6 L 179.5 254.0 L 180.4 254.5 L 181.3 254.9 L 182.2 255.4 L 183.0 255.8 L 183.9 256.3 L 184.8 256.7 L 185.7 257.1 L 186.6 257.6 L 187.5 258.0 L 188.4 258.4 L 189.3 258.8 L 190.2 259.2 L 191.1 259.6 L 192.0 260.0 L 192.8 260.4 L 193.7 260.7 L 194.6 261.1 L 195.5 261.5 L 196.4 261.9 L 197.3 262.2 L 198.2 262.6 L 199.1 262.9 L 200.0 263.3 L 200.8 263.6 L 201.7 264.0 L 202.6 264.3 L 203.5 264.6 L 204.4 265.0 L 205.3 265.3 L 206.2 265.6 L 207.1 265.9 L 208.0 266.2 L 208.9 266.5 L 209.8 266.8 L 210.6 267.1 L 211.5 267.4 L 212.4 267.7 L 213.3 268.0 L 214.2 268.3 L 215.1 268.6 L 216.0 268.9 L 216.9 269.2 L 217.8 269.4 L 218.7 269.7 L 219.5 270.0 L 220.4 270.3 L 221.3 270.5 L 222.2 270.8 L 223.1 271.0 L 224.0 271.3 L 224.9 271.6 L 225.8 271.8 L 226.7 272.0 L 227.5 272.3 L 228.4 272.5 L 229.3 272.8 L 230.2 273.0 L 231.1 273.3 L 232.0 273.5 L 232.9 273.7 L 233.8 273.9 L 234.7 274.2 L 235.6 274.4 L 236.4 274.6 L 237.3 274.8 L 238.2 275.1 L 239.1 275.3 L 240.0 275.5 L 240.9 275.7 L 241.8 275.9 L 242.7 276.1 L 243.6 276.3 L 244.5 276.5 L 245.3 276.7 L 246.2 276.9 L 247.1 277.1 L 248.0 277.3 L 248.9 277.5 L 249.8 277.7 L 250.7 277.9 L 251.6 278.1 L 252.5 278.3 L 253.4 278.5 L 254.2 278.7 L 255.1 278.8 L 256.0 279.0 L 256.9 279.2 L 257.8 279.4 L 258.7 279.6 L 259.6 279.7 L 260.5 279.9 L 261.4 280.1 L 262.3 280.2 L 263.1 280.4 L 264.0 280.6 L 264.9 280.7 L 265.8 280.9 L 266.7 281.1 L 267.6 281.2 L 268.5 281.4 L 269.4 281.6 L 270.3 281.7 L 271.2 281.9 L 272.1 282.0 L 272.9 282.2 L 273.8 282.3 L 274.7 282.5 L 275.6 282.6 L 276.5 282.8 L 277.4 282.9 L 278.3 283.1 L 279.2 283.2 L 280.1 283.4 L 280.9 283.5 L 281.8 283.7 L 282.7 283.8 L 283.6 283.9 L 284.5 284.1 L 285.4 284.2 L 286.3 284.4 L 287.2 284.5 L 288.1 284.6 L 289.0 284.8 L 289.9 284.9 L 290.7 285.0 L 291.6 285.2 L 292.5 285.3 L 293.4 285.4 L 294.3 285.5 L 295.2 285.7 L 296.1 285.8 L 297.0 285.9 L 297.9 286.0 L 298.8 286.2 L 299.6 286.3 L 300.5 286.4 L 301.4 286.5 L 302.3 286.7 L 303.2 286.8 L 304.1 286.9 L 305.0 287.0 L 305.9 287.1 L 306.8 287.2 L 307.6 287.4 L 308.5 287.5 L 309.4 287.6 L 310.3 287.7 L 311.2 287.8 L 312.1 287.9 L 313.0 288.0 L 313.9 288.1 L 314.8 288.3 L 315.7 288.4 L 316.6 288.5 L 317.4 288.6 L 318.3 288.7 L 319.2 288.8 L 320.1 288.9 L 321.0 289.0 L 321.9 289.1 L 322.8 289.2 L 323.7 289.3 L 324.6 289.4 L 325.4 289.5 L 326.3 289.6 L 327.2 289.7 L 328.1 289.8 L 329.0 289.9 L 329.9 290.0 L 330.8 290.1 L 331.7 290.2 L 332.6 290.3 L 333.5 290.4 L 334.3 290.5 L 335.2 290.6 L 336.1 290.7 L 337.0 290.7 L 337.9 290.8 L 338.8 290.9 L 339.7 291.0 L 340.6 291.1 L 341.5 291.2 L 342.4 291.3 L 343.2 291.4 L 344.1 291.5 L 345.0 291.6 L 345.9 291.6 L 346.8 291.7 L 347.7 291.8 L 348.6 291.9 L 349.5 292.0 L 350.4 292.1 L 351.3 292.1 L 352.2 292.2 L 353.0 292.3 L 353.9 292.4 L 354.8 292.5 L 355.7 292.6 L 356.6 292.6 L 357.5 292.7 L 358.4 292.8 L 359.3 292.9 L 360.2 293.0 L 361.1 293.0 L 361.9 293.1 L 362.8 293.2 L 363.7 293.3 L 364.6 293.3 L 365.5 293.4 L 366.4 293.5 L 367.3 293.6 L 368.2 293.6 L 369.1 293.7 L 369.9 293.8 L 370.8 293.9 L 371.7 293.9 L 372.6 294.0 L 373.5 294.1 L 374.4 294.2 L 375.3 294.2 L 376.2 294.3 L 377.1 294.4 L 378.0 294.4 L 378.8 294.5 L 379.7 294.6 L 380.6 294.7 L 381.5 294.7 L 382.4 294.8 L 383.3 294.9 L 384.2 294.9 L 385.1 295.0 L 386.0 295.1 L 386.9 295.1 L 387.8 295.2 L 388.6 295.3 L 389.5 295.3 L 390.4 295.4 L 391.3 295.5 L 392.2 295.5 L 393.1 295.6 L 394.0 295.6 L 394.9 295.7 L 395.8 295.8 L 396.7 295.8 L 397.5 295.9 L 398.4 296.0 L 399.3 296.0 L 400.2 296.1 L 401.1 296.1 L 402.0 296.2 L 402.9 296.3 L 403.8 296.3 L 404.7 296.4 L 405.6 296.4 L 406.4 296.5 L 407.3 296.6 L 408.2 296.6 L 409.1 296.7" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 104.7 29.9 L 105.6 34.9 L 106.5 39.7 L 107.4 44.4 L 108.3 48.9 L 109.2 53.3 L 110.1 57.5 L 111.0 61.6 L 111.8 65.6 L 112.7 69.4 L 113.6 73.2 L 114.5 76.8 L 115.4 80.3 L 116.3 83.8 L 117.2 87.1 L 118.1 90.3 L 119.0 93.5 L 119.9 96.5 L 120.8 99.5 L 121.6 102.4 L 122.5 105.2 L 123.4 108.0 L 124.3 110.7 L 125.2 113.3 L 126.1 115.8 L 127.0 118.3 L 127.9 120.8 L 128.8 123.1 L 129.6 125.4 L 130.5 127.7 L 131.4 129.9 L 132.3 132.1 L 133.2 134.2 L 134.1 136.2 L 135.0 138.3 L 135.9 140.2 L 136.8 142.2 L 137.7 144.1 L 138.6 145.9 L 139.4 147.7 L 140.3 149.5 L 141.2 151.2 L 142.1 153.0 L 143.0 154.6 L 143.9 156.3 L 144.8 157.9 L 145.7 159.4 L 146.6 161.0 L 147.4 162.5 L 148.3 164.0 L 149.2 165.4 L 150.1 166.9 L 151.0 168.3 L 151.9 169.7 L 152.8 171.0 L 153.7 172.3 L 154.6 173.7 L 155.5 174.9 L 156.3 176.2 L 157.2 177.4 L 158.1 178.7 L 159.0 179.9 L 159.9 181.0 L 160.8 182.2 L 161.7 183.3 L 162.6 184.4 L 163.5 185.5 L 164.4 186.6 L 165.2 187.7 L 166.1 188.8 L 167.0 189.8 L 167.9 190.8 L 168.8 191.8 L 169.7 192.8 L 170.6 193.8 L 171.5 194.7 L 172.4 195.7 L 173.3 196.6 L 174.2 197.5 L 175.0 198.4 L 175.9 199.3 L 176.8 200.2 L 177.7 201.0 L 178.6 201.9 L 179.5 202.7 L 180.4 203.5 L 181.3 204.4 L 182.2 205.2 L 183.0 205.9 L 183.9 206.7 L 184.8 207.5 L 185.7 208.3 L 186.6 209.0 L 187.5 209.8 L 188.4 210.5 L 189.3 211.2 L 190.2 211.9 L 191.1 212.6 L 192.0 213.3 L 192.8 214.0 L 193.7 214.7 L 194.6 215.3 L 195.5 216.0 L 196.4 216.6 L 197.3 217.3 L 198.2 217.9 L 199.1 218.5 L 200.0 219.2 L 200.8 219.8 L 201.7 220.4 L 202.6 221.0 L 203.5 221.6 L 204.4 222.1 L 205.3 222.7 L 206.2 223.3 L 207.1 223.9 L 208.0 224.4 L 208.9 225.0 L 209.8 225.5 L 210.6 226.0 L 211.5 226.6 L 212.4 227.1 L 213.3 227.6 L 214.2 228.1 L 215.1 228.6 L 216.0 229.1 L 216.9 229.6 L 217.8 230.1 L 218.7 230.6 L 219.5 231.1 L 220.4 231.6 L 221.3 232.0 L 222.2 232.5 L 223.1 233.0 L 224.0 233.4 L 224.9 233.9 L 225.8 234.3 L 226.7 234.8 L 227.5 235.2 L 228.4 235.6 L 229.3 236.1 L 230.2 236.5 L 231.1 236.9 L 232.0 237.3 L 232.9 237.7 L 233.8 238.1 L 234.7 238.5 L 235.6 238.9 L 236.4 239.3 L 237.3 239.7 L 238.2 240.1 L 239.1 240.5 L 240.0 240.9 L 240.9 241.2 L 241.8 241.6 L 242.7 242.0 L 243.6 242.4 L 244.5 242.7 L 245.3 243.1 L 246.2 243.4 L 247.1 243.8 L 248.0 244.1 L 248.9 244.5 L 249.8 244.8 L 250.7 245.2 L 251.6 245.5 L 252.5 245.8 L 253.4 246.2 L 254.2 246.5 L 255.1 246.8 L 256.0 247.1 L 256.9 247.5 L 257.8 247.8 L 258.7 248.1 L 259.6 248.4 L 260.5 248.7 L 261.4 249.0 L 262.3 249.3 L 263.1 249.6 L 264.0 249.9 L 264.9 250.2 L 265.8 250.5 L 266.7 250.8 L 267.6 251.1 L 268.5 251.4 L 269.4 251.7 L 270.3 251.9 L 271.2 252.2 L 272.1 252.5 L 272.9 252.8 L 273.8 253.0 L 274.7 253.3 L 275.6 253.6 L 276.5 253.8 L 277.4 254.1 L 278.3 254.4 L 279.2 254.6 L 280.1 254.9 L 280.9 255.1 L 281.8 255.4 L 282.7 255.7 L 283.6 255.9 L 284.5 256.1 L 285.4 256.4 L 286.3 256.6 L 287.2 256.9 L 288.1 257.1 L 289.0 257.4 L 289.9 257.6 L 290.7 257.8 L 291.6 258.1 L 292.5 258.3 L 293.4 258.5 L 294.3 258.8 L 295.2 259.0 L 296.1 259.2 L 297.0 259.4 L 297.9 259.6 L 298.8 259.9 L 299.6 260.1 L 300.5 260.3 L 301.4 260.5 L 302.3 260.7 L 303.2 260.9 L 304.1 261.1 L 305.0 261.4 L 305.9 261.6 L 306.8 261.8 L 307.6 262.0 L 308.5 262.2 L 309.4 262.4 L 310.3 262.6 L 311.2 262.8 L 312.1 263.0 L 313.0 263.2 L 313.9 263.4 L 314.8 263.6 L 315.7 263.8 L 316.6 263.9 L 317.4 264.1 L 318.3 264.3 L 319.2 264.5 L 320.1 264.7 L 321.0 264.9 L 321.9 265.1 L 322.8 265.2 L 323.7 265.4 L 324.6 265.6 L 325.4 265.8 L 326.3 266.0 L 327.2 266.1 L 328.1 266.3 L 329.0 266.5 L 329.9 266.7 L 330.8 266.8 L 331.7 267.0 L 332.6 267.2 L 333.5 267.3 L 334.3 267.5 L 335.2 267.7 L 336.1 267.8 L 337.0 268.0 L 337.9 268.2 L 338.8 268.3 L 339.7 268.5 L 340.6 268.6 L 341.5 268.8 L 342.4 269.0 L 343.2 269.1 L 344.1 269.3 L 345.0 269.4 L 345.9 269.6 L 346.8 269.7 L 347.7 269.9 L 348.6 270.0 L 349.5 270.2 L 350.4 270.3 L 351.3 270.5 L 352.2 270.6 L 353.0 270.8 L 353.9 270.9 L 354.8 271.1 L 355.7 271.2 L 356.6 271.4 L 357.5 271.5 L 358.4 271.6 L 359.3 271.8 L 360.2 271.9 L 361.1 272.1 L 361.9 272.2 L 362.8 272.3 L 363.7 272.5 L 364.6 272.6 L 365.5 272.8 L 366.4 272.9 L 367.3 273.0 L 368.2 273.2 L 369.1 273.3 L 369.9 273.4 L 370.8 273.5 L 371.7 273.7 L 372.6 273.8 L 373.5 273.9 L 374.4 274.1 L 375.3 274.2 L 376.2 274.3 L 377.1 274.4 L 378.0 274.6 L 378.8 274.7 L 379.7 274.8 L 380.6 274.9 L 381.5 275.1 L 382.4 275.2 L 383.3 275.3 L 384.2 275.4 L 385.1 275.5 L 386.0 275.7 L 386.9 275.8 L 387.8 275.9 L 388.6 276.0 L 389.5 276.1 L 390.4 276.2 L 391.3 276.4 L 392.2 276.5 L 393.1 276.6 L 394.0 276.7 L 394.9 276.8 L 395.8 276.9 L 396.7 277.0 L 397.5 277.2 L 398.4 277.3 L 399.3 277.4 L 400.2 277.5 L 401.1 277.6 L 402.0 277.7 L 402.9 277.8 L 403.8 277.9 L 404.7 278.0 L 405.6 278.1 L 406.4 278.2 L 407.3 278.3 L 408.2 278.4 L 409.1 278.6" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 132.3 26.4 L 133.2 29.7 L 134.1 32.9 L 135.0 36.0 L 135.9 39.1 L 136.8 42.2 L 137.7 45.1 L 138.6 48.0 L 139.4 50.8 L 140.3 53.6 L 141.2 56.3 L 142.1 59.0 L 143.0 61.6 L 143.9 64.2 L 144.8 66.7 L 145.7 69.1 L 146.6 71.5 L 147.4 73.9 L 148.3 76.2 L 149.2 78.5 L 150.1 80.7 L 151.0 82.9 L 151.9 85.1 L 152.8 87.2 L 153.7 89.3 L 154.6 91.3 L 155.5 93.3 L 156.3 95.3 L 157.2 97.2 L 158.1 99.1 L 159.0 101.0 L 159.9 102.9 L 160.8 104.7 L 161.7 106.4 L 162.6 108.2 L 163.5 109.9 L 164.4 111.6 L 165.2 113.3 L 166.1 114.9 L 167.0 116.5 L 167.9 118.1 L 168.8 119.7 L 169.7 121.2 L 170.6 122.7 L 171.5 124.2 L 172.4 125.7 L 173.3 127.2 L 174.2 128.6 L 175.0 130.0 L 175.9 131.4 L 176.8 132.8 L 177.7 134.1 L 178.6 135.4 L 179.5 136.7 L 180.4 138.0 L 181.3 139.3 L 182.2 140.6 L 183.0 141.8 L 183.9 143.0 L 184.8 144.2 L 185.7 145.4 L 186.6 146.6 L 187.5 147.7 L 188.4 148.9 L 189.3 150.0 L 190.2 151.1 L 191.1 152.2 L 192.0 153.3 L 192.8 154.4 L 193.7 155.4 L 194.6 156.5 L 195.5 157.5 L 196.4 158.5 L 197.3 159.5 L 198.2 160.5 L 199.1 161.5 L 200.0 162.4 L 200.8 163.4 L 201.7 164.3 L 202.6 165.3 L 203.5 166.2 L 204.4 167.1 L 205.3 168.0 L 206.2 168.9 L 207.1 169.8 L 208.0 170.6 L 208.9 171.5 L 209.8 172.3 L 210.6 173.2 L 211.5 174.0 L 212.4 174.8 L 213.3 175.6 L 214.2 176.4 L 215.1 177.2 L 216.0 178.0 L 216.9 178.8 L 217.8 179.6 L 218.7 180.3 L 219.5 181.1 L 220.4 181.8 L 221.3 182.6 L 222.2 183.3 L 223.1 184.0 L 224.0 184.7 L 224.9 185.4 L 225.8 186.1 L 226.7 186.8 L 227.5 187.5 L 228.4 188.2 L 229.3 188.8 L 230.2 189.5 L 231.1 190.2 L 232.0 190.8 L 232.9 191.4 L 233.8 192.1 L 234.7 192.7 L 235.6 193.3 L 236.4 194.0 L 237.3 194.6 L 238.2 195.2 L 239.1 195.8 L 240.0 196.4 L 240.9 197.0 L 241.8 197.5 L 242.7 198.1 L 243.6 198.7 L 244.5 199.3 L 245.3 199.8 L 246.2 200.4 L 247.1 200.9 L 248.0 201.5 L 248.9 202.0 L 249.8 202.5 L 250.7 203.1 L 251.6 203.6 L 252.5 204.1 L 253.4 204.6 L 254.2 205.2 L 255.1 205.7 L 256.0 206.2 L 256.9 206.7 L 257.8 207.2 L 258.7 207.7 L 259.6 208.1 L 260.5 208.6 L 261.4 209.1 L 262.3 209.6 L 263.1 210.0 L 264.0 210.5 L 264.9 211.0 L 265.8 211.4 L 266.7 211.9 L 267.6 212.3 L 268.5 212.8 L 269.4 213.2 L 270.3 213.7 L 271.2 214.1 L 272.1 214.5 L 272.9 215.0 L 273.8 215.4 L 274.7 215.8 L 275.6 216.2 L 276.5 216.6 L 277.4 217.1 L 278.3 217.5 L 279.2 217.9 L 280.1 218.3 L 280.9 218.7 L 281.8 219.1 L 282.7 219.5 L 283.6 219.8 L 284.5 220.2 L 285.4 220.6 L 286.3 221.0 L 287.2 221.4 L 288.1 221.7 L 289.0 222.1 L 289.9 222.5 L 290.7 222.9 L 291.6 223.2 L 292.5 223.6 L 293.4 223.9 L 294.3 224.3 L 295.2 224.7 L 296.1 225.0 L 297.0 225.3 L 297.9 225.7 L 298.8 226.0 L 299.6 226.4 L 300.5 226.7 L 301.4 227.1 L 302.3 227.4 L 303.2 227.7 L 304.1 228.0 L 305.0 228.4 L 305.9 228.7 L 306.8 229.0 L 307.6 229.3 L 308.5 229.7 L 309.4 230.0 L 310.3 230.3 L 311.2 230.6 L 312.1 230.9 L 313.0 231.2 L 313.9 231.5 L 314.8 231.8 L 315.7 232.1 L 316.6 232.4 L 317.4 232.7 L 318.3 233.0 L 319.2 233.3 L 320.1 233.6 L 321.0 233.9 L 321.9 234.2 L 322.8 234.4 L 323.7 234.7 L 324.6 235.0 L 325.4 235.3 L 326.3 235.6 L 327.2 235.8 L 328.1 236.1 L 329.0 236.4 L 329.9 236.6 L 330.8 236.9 L 331.7 237.2 L 332.6 237.4 L 333.5 237.7 L 334.3 238.0 L 335.2 238.2 L 336.1 238.5 L 337.0 238.7 L 337.9 239.0 L 338.8 239.3 L 339.7 239.5 L 340.6 239.8 L 341.5 240.0 L 342.4 240.2 L 343.2 240.5 L 344.1 240.7 L 345.0 241.0 L 345.9 241.2 L 346.8 241.5 L 347.7 241.7 L 348.6 241.9 L 349.5 242.2 L 350.4 242.4 L 351.3 242.6 L 352.2 242.9 L 353.0 243.1 L 353.9 243.3 L 354.8 243.6 L 355.7 243.8 L 356.6 244.0 L 357.5 244.2 L 358.4 244.4 L 359.3 244.7 L 360.2 244.9 L 361.1 245.1 L 361.9 245.3 L 362.8 245.5 L 363.7 245.7 L 364.6 246.0 L 365.5 246.2 L 366.4 246.4 L 367.3 246.6 L 368.2 246.8 L 369.1 247.0 L 369.9 247.2 L 370.8 247.4 L 371.7 247.6 L 372.6 247.8 L 373.5 248.0 L 374.4 248.2 L 375.3 248.4 L 376.2 248.6 L 377.1 248.8 L 378.0 249.0 L 378.8 249.2 L 379.7 249.4 L 380.6 249.6 L 381.5 249.8 L 382.4 250.0 L 383.3 250.2 L 384.2 250.4 L 385.1 250.5 L 386.0 250.7 L 386.9 250.9 L 387.8 251.1 L 388.6 251.3 L 389.5 251.5 L 390.4 251.6 L 391.3 251.8 L 392.2 252.0 L 393.1 252.2 L 394.0 252.4 L 394.9 252.5 L 395.8 252.7 L 396.7 252.9 L 397.5 253.1 L 398.4 253.2 L 399.3 253.4 L 400.2 253.6 L 401.1 253.7 L 402.0 253.9 L 402.9 254.1 L 403.8 254.2 L 404.7 254.4 L 405.6 254.6 L 406.4 254.7 L 407.3 254.9 L 408.2 255.1 L 409.1 255.2" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 167.0 27.0 L 167.9 29.3 L 168.8 31.6 L 169.7 33.8 L 170.6 36.0 L 171.5 38.1 L 172.4 40.2 L 173.3 42.3 L 174.2 44.4 L 175.0 46.4 L 175.9 48.4 L 176.8 50.4 L 177.7 52.3 L 178.6 54.2 L 179.5 56.1 L 180.4 58.0 L 181.3 59.8 L 182.2 61.6 L 183.0 63.4 L 183.9 65.1 L 184.8 66.9 L 185.7 68.6 L 186.6 70.3 L 187.5 71.9 L 188.4 73.6 L 189.3 75.2 L 190.2 76.8 L 191.1 78.4 L 192.0 79.9 L 192.8 81.5 L 193.7 83.0 L 194.6 84.5 L 195.5 86.0 L 196.4 87.4 L 197.3 88.9 L 198.2 90.3 L 199.1 91.7 L 200.0 93.1 L 200.8 94.5 L 201.7 95.8 L 202.6 97.2 L 203.5 98.5 L 204.4 99.8 L 205.3 101.1 L 206.2 102.4 L 207.1 103.7 L 208.0 104.9 L 208.9 106.2 L 209.8 107.4 L 210.6 108.6 L 211.5 109.8 L 212.4 111.0 L 213.3 112.1 L 214.2 113.3 L 215.1 114.4 L 216.0 115.6 L 216.9 116.7 L 217.8 117.8 L 218.7 118.9 L 219.5 119.9 L 220.4 121.0 L 221.3 122.1 L 222.2 123.1 L 223.1 124.2 L 224.0 125.2 L 224.9 126.2 L 225.8 127.2 L 226.7 128.2 L 227.5 129.2 L 228.4 130.2 L 229.3 131.1 L 230.2 132.1 L 231.1 133.0 L 232.0 134.0 L 232.9 134.9 L 233.8 135.8 L 234.7 136.7 L 235.6 137.6 L 236.4 138.5 L 237.3 139.4 L 238.2 140.2 L 239.1 141.1 L 240.0 142.0 L 240.9 142.8 L 241.8 143.7 L 242.7 144.5 L 243.6 145.3 L 244.5 146.1 L 245.3 146.9 L 246.2 147.7 L 247.1 148.5 L 248.0 149.3 L 248.9 150.1 L 249.8 150.9 L 250.7 151.6 L 251.6 152.4 L 252.5 153.1 L 253.4 153.9 L 254.2 154.6 L 255.1 155.4 L 256.0 156.1 L 256.9 156.8 L 257.8 157.5 L 258.7 158.2 L 259.6 158.9 L 260.5 159.6 L 261.4 160.3 L 262.3 161.0 L 263.1 161.7 L 264.0 162.3 L 264.9 163.0 L 265.8 163.7 L 266.7 164.3 L 267.6 165.0 L 268.5 165.6 L 269.4 166.2 L 270.3 166.9 L 271.2 167.5 L 272.1 168.1 L 272.9 168.7 L 273.8 169.4 L 274.7 170.0 L 275.6 170.6 L 276.5 171.2 L 277.4 171.8 L 278.3 172.3 L 279.2 172.9 L 280.1 173.5 L 280.9 174.1 L 281.8 174.7 L 282.7 175.2 L 283.6 175.8 L 284.5 176.3 L 285.4 176.9 L 286.3 177.4 L 287.2 178.0 L 288.1 178.5 L 289.0 179.1 L 289.9 179.6 L 290.7 180.1 L 291.6 180.6 L 292.5 181.2 L 293.4 181.7 L 294.3 182.2 L 295.2 182.7 L 296.1 183.2 L 297.0 183.7 L 297.9 184.2 L 298.8 184.7 L 299.6 185.2 L 300.5 185.7 L 301.4 186.2 L 302.3 186.6 L 303.2 187.1 L 304.1 187.6 L 305.0 188.1 L 305.9 188.5 L 306.8 189.0 L 307.6 189.4 L 308.5 189.9 L 309.4 190.4 L 310.3 190.8 L 311.2 191.2 L 312.1 191.7 L 313.0 192.1 L 313.9 192.6 L 314.8 193.0 L 315.7 193.4 L 316.6 193.9 L 317.4 194.3 L 318.3 194.7 L 319.2 195.1 L 320.1 195.6 L 321.0 196.0 L 321.9 196.4 L 322.8 196.8 L 323.7 197.2 L 324.6 197.6 L 325.4 198.0 L 326.3 198.4 L 327.2 198.8 L 328.1 199.2 L 329.0 199.6 L 329.9 200.0 L 330.8 200.4 L 331.7 200.7 L 332.6 201.1 L 333.5 201.5 L 334.3 201.9 L 335.2 202.2 L 336.1 202.6 L 337.0 203.0 L 337.9 203.4 L 338.8 203.7 L 339.7 204.1 L 340.6 204.4 L 341.5 204.8 L 342.4 205.2 L 343.2 205.5 L 344.1 205.9 L 345.0 206.2 L 345.9 206.6 L 346.8 206.9 L 347.7 207.2 L 348.6 207.6 L 349.5 207.9 L 350.4 208.3 L 351.3 208.6 L 352.2 208.9 L 353.0 209.3 L 353.9 209.6 L 354.8 209.9 L 355.7 210.2 L 356.6 210.6 L 357.5 210.9 L 358.4 211.2 L 359.3 211.5 L 360.2 211.8 L 361.1 212.1 L 361.9 212.5 L 362.8 212.8 L 363.7 213.1 L 364.6 213.4 L 365.5 213.7 L 366.4 214.0 L 367.3 214.3 L 368.2 214.6 L 369.1 214.9 L 369.9 215.2 L 370.8 215.5 L 371.7 215.8 L 372.6 216.1 L 373.5 216.4 L 374.4 216.6 L 375.3 216.9 L 376.2 217.2 L 377.1 217.5 L 378.0 217.8 L 378.8 218.1 L 379.7 218.3 L 380.6 218.6 L 381.5 218.9 L 382.4 219.2 L 383.3 219.4 L 384.2 219.7 L 385.1 220.0 L 386.0 220.2 L 386.9 220.5 L 387.8 220.8 L 388.6 221.0 L 389.5 221.3 L 390.4 221.6 L 391.3 221.8 L 392.2 222.1 L 393.1 222.3 L 394.0 222.6 L 394.9 222.8 L 395.8 223.1 L 396.7 223.4 L 397.5 223.6 L 398.4 223.9 L 399.3 224.1 L 400.2 224.3 L 401.1 224.6 L 402.0 224.8 L 402.9 225.1 L 403.8 225.3 L 404.7 225.6 L 405.6 225.8 L 406.4 226.0 L 407.3 226.3 L 408.2 226.5 L 409.1 226.7" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 208.0 27.2 L 208.9 28.9 L 209.8 30.6 L 210.6 32.2 L 211.5 33.9 L 212.4 35.5 L 213.3 37.1 L 214.2 38.6 L 215.1 40.2 L 216.0 41.7 L 216.9 43.2 L 217.8 44.7 L 218.7 46.2 L 219.5 47.7 L 220.4 49.2 L 221.3 50.6 L 222.2 52.0 L 223.1 53.4 L 224.0 54.8 L 224.9 56.2 L 225.8 57.6 L 226.7 58.9 L 227.5 60.3 L 228.4 61.6 L 229.3 62.9 L 230.2 64.2 L 231.1 65.5 L 232.0 66.8 L 232.9 68.0 L 233.8 69.3 L 234.7 70.5 L 235.6 71.7 L 236.4 72.9 L 237.3 74.1 L 238.2 75.3 L 239.1 76.5 L 240.0 77.7 L 240.9 78.8 L 241.8 80.0 L 242.7 81.1 L 243.6 82.2 L 244.5 83.3 L 245.3 84.4 L 246.2 85.5 L 247.1 86.6 L 248.0 87.7 L 248.9 88.7 L 249.8 89.8 L 250.7 90.8 L 251.6 91.9 L 252.5 92.9 L 253.4 93.9 L 254.2 94.9 L 255.1 95.9 L 256.0 96.9 L 256.9 97.9 L 257.8 98.8 L 258.7 99.8 L 259.6 100.8 L 260.5 101.7 L 261.4 102.6 L 262.3 103.6 L 263.1 104.5 L 264.0 105.4 L 264.9 106.3 L 265.8 107.2 L 266.7 108.1 L 267.6 109.0 L 268.5 109.9 L 269.4 110.7 L 270.3 111.6 L 271.2 112.4 L 272.1 113.3 L 272.9 114.1 L 273.8 115.0 L 274.7 115.8 L 275.6 116.6 L 276.5 117.4 L 277.4 118.2 L 278.3 119.0 L 279.2 119.8 L 280.1 120.6 L 280.9 121.4 L 281.8 122.2 L 282.7 122.9 L 283.6 123.7 L 284.5 124.5 L 285.4 125.2 L 286.3 126.0 L 287.2 126.7 L 288.1 127.4 L 289.0 128.2 L 289.9 128.9 L 290.7 129.6 L 291.6 130.3 L 292.5 131.0 L 293.4 131.7 L 294.3 132.4 L 295.2 133.1 L 296.1 133.8 L 297.0 134.5 L 297.9 135.2 L 298.8 135.8 L 299.6 136.5 L 300.5 137.2 L 301.4 137.8 L 302.3 138.5 L 303.2 139.1 L 304.1 139.8 L 305.0 140.4 L 305.9 141.0 L 306.8 141.7 L 307.6 142.3 L 308.5 142.9 L 309.4 143.5 L 310.3 144.1 L 311.2 144.8 L 312.1 145.4 L 313.0 146.0 L 313.9 146.6 L 314.8 147.1 L 315.7 147.7 L 316.6 148.3 L 317.4 148.9 L 318.3 149.5 L 319.2 150.0 L 320.1 150.6 L 321.0 151.2 L 321.9 151.7 L 322.8 152.3 L 323.7 152.9 L 324.6 153.4 L 325.4 153.9 L 326.3 154.5 L 327.2 155.0 L 328.1 155.6 L 329.0 156.1 L 329.9 156.6 L 330.8 157.2 L 331.7 157.7 L 332.6 158.2 L 333.5 158.7 L 334.3 159.2 L 335.2 159.7 L 336.1 160.2 L 337.0 160.7 L 337.9 161.2 L 338.8 161.7 L 339.7 162.2 L 340.6 162.7 L 341.5 163.2 L 342.4 163.7 L 343.2 164.2 L 344.1 164.6 L 345.0 165.1 L 345.9 165.6 L 346.8 166.1 L 347.7 166.5 L 348.6 167.0 L 349.5 167.5 L 350.4 167.9 L 351.3 168.4 L 352.2 168.8 L 353.0 169.3 L 353.9 169.7 L 354.8 170.2 L 355.7 170.6 L 356.6 171.0 L 357.5 171.5 L 358.4 171.9 L 359.3 172.3 L 360.2 172.8 L 361.1 173.2 L 361.9 173.6 L 362.8 174.0 L 363.7 174.5 L 364.6 174.9 L 365.5 175.3 L 366.4 175.7 L 367.3 176.1 L 368.2 176.5 L 369.1 176.9 L 369.9 177.3 L 370.8 177.7 L 371.7 178.1 L 372.6 178.5 L 373.5 178.9 L 374.4 179.3 L 375.3 179.7 L 376.2 180.1 L 377.1 180.5 L 378.0 180.9 L 378.8 181.2 L 379.7 181.6 L 380.6 182.0 L 381.5 182.4 L 382.4 182.7 L 383.3 183.1 L 384.2 183.5 L 385.1 183.9 L 386.0 184.2 L 386.9 184.6 L 387.8 184.9 L 388.6 185.3 L 389.5 185.7 L 390.4 186.0 L 391.3 186.4 L 392.2 186.7 L 393.1 187.1 L 394.0 187.4 L 394.9 187.8 L 395.8 188.1 L 396.7 188.5 L 397.5 188.8 L 398.4 189.1 L 399.3 189.5 L 400.2 189.8 L 401.1 190.1 L 402.0 190.5 L 402.9 190.8 L 403.8 191.1 L 404.7 191.5 L 405.6 191.8 L 406.4 192.1 L 407.3 192.4 L 408.2 192.7 L 409.1 193.1" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<path d="M 254.2 26.0 L 255.1 27.3 L 256.0 28.6 L 256.9 29.9 L 257.8 31.1 L 258.7 32.4 L 259.6 33.6 L 260.5 34.9 L 261.4 36.1 L 262.3 37.3 L 263.1 38.5 L 264.0 39.7 L 264.9 40.9 L 265.8 42.1 L 266.7 43.2 L 267.6 44.4 L 268.5 45.5 L 269.4 46.7 L 270.3 47.8 L 271.2 48.9 L 272.1 50.0 L 272.9 51.1 L 273.8 52.2 L 274.7 53.3 L 275.6 54.3 L 276.5 55.4 L 277.4 56.5 L 278.3 57.5 L 279.2 58.5 L 280.1 59.6 L 280.9 60.6 L 281.8 61.6 L 282.7 62.6 L 283.6 63.6 L 284.5 64.6 L 285.4 65.6 L 286.3 66.6 L 287.2 67.5 L 288.1 68.5 L 289.0 69.4 L 289.9 70.4 L 290.7 71.3 L 291.6 72.2 L 292.5 73.2 L 293.4 74.1 L 294.3 75.0 L 295.2 75.9 L 296.1 76.8 L 297.0 77.7 L 297.9 78.6 L 298.8 79.5 L 299.6 80.3 L 300.5 81.2 L 301.4 82.1 L 302.3 82.9 L 303.2 83.8 L 304.1 84.6 L 305.0 85.4 L 305.9 86.3 L 306.8 87.1 L 307.6 87.9 L 308.5 88.7 L 309.4 89.5 L 310.3 90.3 L 311.2 91.1 L 312.1 91.9 L 313.0 92.7 L 313.9 93.5 L 314.8 94.2 L 315.7 95.0 L 316.6 95.8 L 317.4 96.5 L 318.3 97.3 L 319.2 98.0 L 320.1 98.8 L 321.0 99.5 L 321.9 100.2 L 322.8 101.0 L 323.7 101.7 L 324.6 102.4 L 325.4 103.1 L 326.3 103.8 L 327.2 104.5 L 328.1 105.2 L 329.0 105.9 L 329.9 106.6 L 330.8 107.3 L 331.7 108.0 L 332.6 108.7 L 333.5 109.3 L 334.3 110.0 L 335.2 110.7 L 336.1 111.3 L 337.0 112.0 L 337.9 112.6 L 338.8 113.3 L 339.7 113.9 L 340.6 114.6 L 341.5 115.2 L 342.4 115.8 L 343.2 116.5 L 344.1 117.1 L 345.0 117.7 L 345.9 118.3 L 346.8 118.9 L 347.7 119.5 L 348.6 120.2 L 349.5 120.8 L 350.4 121.4 L 351.3 121.9 L 352.2 122.5 L 353.0 123.1 L 353.9 123.7 L 354.8 124.3 L 355.7 124.9 L 356.6 125.4 L 357.5 126.0 L 358.4 126.6 L 359.3 127.1 L 360.2 127.7 L 361.1 128.3 L 361.9 128.8 L 362.8 129.4 L 363.7 129.9 L 364.6 130.5 L 365.5 131.0 L 366.4 131.5 L 367.3 132.1 L 368.2 132.6 L 369.1 133.1 L 369.9 133.7 L 370.8 134.2 L 371.7 134.7 L 372.6 135.2 L 373.5 135.7 L 374.4 136.2 L 375.3 136.8 L 376.2 137.3 L 377.1 137.8 L 378.0 138.3 L 378.8 138.8 L 379.7 139.3 L 380.6 139.8 L 381.5 140.2 L 382.4 140.7 L 383.3 141.2 L 384.2 141.7 L 385.1 142.2 L 386.0 142.7 L 386.9 143.1 L 387.8 143.6 L 388.6 144.1 L 389.5 144.5 L 390.4 145.0 L 391.3 145.5 L 392.2 145.9 L 393.1 146.4 L 394.0 146.8 L 394.9 147.3 L 395.8 147.7 L 396.7 148.2 L 397.5 148.6 L 398.4 149.1 L 399.3 149.5 L 400.2 149.9 L 401.1 150.4 L 402.0 150.8 L 402.9 151.2 L 403.8 151.7 L 404.7 152.1 L 405.6 152.5 L 406.4 153.0 L 407.3 153.4 L 408.2 153.8 L 409.1 154.2" fill="none" stroke="#bfd8e8" stroke-width="1.6"/>
+<line x1="54" y1="246.5" x2="410" y2="246.5" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="58" y="232" font-size="13.5" fill="#a3352c" text-anchor="start" font-weight="700">y = 4</text>
+<circle cx="254.2" cy="246.5" r="6" fill="#1CADE4" stroke="#fff" stroke-width="2.4"/>
+<text x="266" y="264" font-size="13.5" fill="#0e6f96" text-anchor="start" font-weight="700">(9, 4)</text>
+<text x="50.0" y="20.0" font-size="14" fill="#8a9aa8" text-anchor="end" font-weight="normal" font-style="italic">y</text>
+<text x="414.0" y="338.0" font-size="14" fill="#8a9aa8" text-anchor="start" font-weight="normal" font-style="italic">x</text>
+<text x="232.0" y="30.0" font-size="14" fill="#0e6f96" text-anchor="middle" font-weight="700" font-style="normal">① 等高线：把 y 切成一条线</text>
+</svg></div>
+<div class="f31c"><canvas id="f31"></canvas>
+<div class="f31hint">按住拖动可旋转</div></div>
+<div class="f31c"><svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" font-family="Cambria,Georgia,'Times New Roman',serif">
+<rect width="440" height="360" fill="#fff"/>
+<line x1="58" y1="300.0" x2="410" y2="300.0" stroke="#f0f5f9"/>
+<text x="50.0" y="304.0" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="58" y1="237.6" x2="410" y2="237.6" stroke="#f0f5f9"/>
+<text x="50.0" y="241.6" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">2</text>
+<line x1="58" y1="175.1" x2="410" y2="175.1" stroke="#f0f5f9"/>
+<text x="50.0" y="179.1" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">4</text>
+<line x1="58" y1="112.7" x2="410" y2="112.7" stroke="#f0f5f9"/>
+<text x="50.0" y="116.7" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">6</text>
+<line x1="58" y1="50.2" x2="410" y2="50.2" stroke="#f0f5f9"/>
+<text x="50.0" y="54.2" font-size="12" fill="#a8b6c2" text-anchor="end" font-weight="normal" font-style="normal">8</text>
+<text x="58.0" y="318.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">0</text>
+<text x="146.0" y="318.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">4</text>
+<text x="234.0" y="318.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">8</text>
+<text x="322.0" y="318.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">12</text>
+<text x="410.0" y="318.0" font-size="12" fill="#a8b6c2" text-anchor="middle" font-weight="normal" font-style="normal">16</text>
+<line x1="58" y1="300" x2="410" y2="300" stroke="#9fb0bf" stroke-width="1.6"/>
+<line x1="58" y1="300" x2="58" y2="44" stroke="#9fb0bf" stroke-width="1.6"/>
+<path d="M 58.0 300.0 L 58.4 291.2 L 58.9 287.5 L 59.3 284.7 L 59.8 282.3 L 60.2 280.3 L 60.6 278.4 L 61.1 276.6 L 61.5 275.0 L 62.0 273.5 L 62.4 272.1 L 62.8 270.7 L 63.3 269.4 L 63.7 268.2 L 64.2 267.0 L 64.6 265.8 L 65.0 264.7 L 65.5 263.6 L 65.9 262.5 L 66.4 261.5 L 66.8 260.5 L 67.2 259.5 L 67.7 258.6 L 68.1 257.7 L 68.6 256.7 L 69.0 255.8 L 69.4 255.0 L 69.9 254.1 L 70.3 253.3 L 70.8 252.4 L 71.2 251.6 L 71.6 250.8 L 72.1 250.0 L 72.5 249.3 L 73.0 248.5 L 73.4 247.8 L 73.8 247.0 L 74.3 246.3 L 74.7 245.6 L 75.2 244.9 L 75.6 244.2 L 76.0 243.5 L 76.5 242.8 L 76.9 242.1 L 77.4 241.4 L 77.8 240.8 L 78.2 240.1 L 78.7 239.5 L 79.1 238.8 L 79.6 238.2 L 80.0 237.6 L 80.4 236.9 L 80.9 236.3 L 81.3 235.7 L 81.8 235.1 L 82.2 234.5 L 82.6 233.9 L 83.1 233.3 L 83.5 232.8 L 84.0 232.2 L 84.4 231.6 L 84.8 231.0 L 85.3 230.5 L 85.7 229.9 L 86.2 229.4 L 86.6 228.8 L 87.0 228.3 L 87.5 227.7 L 87.9 227.2 L 88.4 226.7 L 88.8 226.1 L 89.2 225.6 L 89.7 225.1 L 90.1 224.6 L 90.6 224.0 L 91.0 223.5 L 91.4 223.0 L 91.9 222.5 L 92.3 222.0 L 92.8 221.5 L 93.2 221.0 L 93.6 220.5 L 94.1 220.0 L 94.5 219.6 L 95.0 219.1 L 95.4 218.6 L 95.8 218.1 L 96.3 217.6 L 96.7 217.2 L 97.2 216.7 L 97.6 216.2 L 98.0 215.8 L 98.5 215.3 L 98.9 214.8 L 99.4 214.4 L 99.8 213.9 L 100.2 213.5 L 100.7 213.0 L 101.1 212.6 L 101.6 212.1 L 102.0 211.7 L 102.4 211.3 L 102.9 210.8 L 103.3 210.4 L 103.8 209.9 L 104.2 209.5 L 104.6 209.1 L 105.1 208.7 L 105.5 208.2 L 106.0 207.8 L 106.4 207.4 L 106.8 207.0 L 107.3 206.5 L 107.7 206.1 L 108.2 205.7 L 108.6 205.3 L 109.0 204.9 L 109.5 204.5 L 109.9 204.1 L 110.4 203.7 L 110.8 203.3 L 111.2 202.9 L 111.7 202.5 L 112.1 202.1 L 112.6 201.7 L 113.0 201.3 L 113.4 200.9 L 113.9 200.5 L 114.3 200.1 L 114.8 199.7 L 115.2 199.3 L 115.6 198.9 L 116.1 198.5 L 116.5 198.2 L 117.0 197.8 L 117.4 197.4 L 117.8 197.0 L 118.3 196.6 L 118.7 196.3 L 119.2 195.9 L 119.6 195.5 L 120.0 195.1 L 120.5 194.8 L 120.9 194.4 L 121.4 194.0 L 121.8 193.7 L 122.2 193.3 L 122.7 192.9 L 123.1 192.6 L 123.6 192.2 L 124.0 191.9 L 124.4 191.5 L 124.9 191.1 L 125.3 190.8 L 125.8 190.4 L 126.2 190.1 L 126.6 189.7 L 127.1 189.4 L 127.5 189.0 L 128.0 188.7 L 128.4 188.3 L 128.8 188.0 L 129.3 187.6 L 129.7 187.3 L 130.2 186.9 L 130.6 186.6 L 131.0 186.2 L 131.5 185.9 L 131.9 185.5 L 132.4 185.2 L 132.8 184.9 L 133.2 184.5 L 133.7 184.2 L 134.1 183.9 L 134.6 183.5 L 135.0 183.2 L 135.4 182.9 L 135.9 182.5 L 136.3 182.2 L 136.8 181.9 L 137.2 181.5 L 137.6 181.2 L 138.1 180.9 L 138.5 180.5 L 139.0 180.2 L 139.4 179.9 L 139.8 179.6 L 140.3 179.2 L 140.7 178.9 L 141.2 178.6 L 141.6 178.3 L 142.0 178.0 L 142.5 177.6 L 142.9 177.3 L 143.4 177.0 L 143.8 176.7 L 144.2 176.4 L 144.7 176.1 L 145.1 175.7 L 145.6 175.4 L 146.0 175.1 L 146.4 174.8 L 146.9 174.5 L 147.3 174.2 L 147.8 173.9 L 148.2 173.6 L 148.6 173.3 L 149.1 173.0 L 149.5 172.6 L 150.0 172.3 L 150.4 172.0 L 150.8 171.7 L 151.3 171.4 L 151.7 171.1 L 152.2 170.8 L 152.6 170.5 L 153.0 170.2 L 153.5 169.9 L 153.9 169.6 L 154.4 169.3 L 154.8 169.0 L 155.2 168.7 L 155.7 168.4 L 156.1 168.1 L 156.6 167.8 L 157.0 167.5 L 157.4 167.3 L 157.9 167.0 L 158.3 166.7 L 158.8 166.4 L 159.2 166.1 L 159.6 165.8 L 160.1 165.5 L 160.5 165.2 L 161.0 164.9 L 161.4 164.6 L 161.8 164.3 L 162.3 164.1 L 162.7 163.8 L 163.2 163.5 L 163.6 163.2 L 164.0 162.9 L 164.5 162.6 L 164.9 162.4 L 165.4 162.1 L 165.8 161.8 L 166.2 161.5 L 166.7 161.2 L 167.1 160.9 L 167.6 160.7 L 168.0 160.4 L 168.4 160.1 L 168.9 159.8 L 169.3 159.5 L 169.8 159.3 L 170.2 159.0 L 170.6 158.7 L 171.1 158.4 L 171.5 158.2 L 172.0 157.9 L 172.4 157.6 L 172.8 157.3 L 173.3 157.1 L 173.7 156.8 L 174.2 156.5 L 174.6 156.3 L 175.0 156.0 L 175.5 155.7 L 175.9 155.4 L 176.4 155.2 L 176.8 154.9 L 177.2 154.6 L 177.7 154.4 L 178.1 154.1 L 178.6 153.8 L 179.0 153.6 L 179.4 153.3 L 179.9 153.0 L 180.3 152.8 L 180.8 152.5 L 181.2 152.2 L 181.6 152.0 L 182.1 151.7 L 182.5 151.5 L 183.0 151.2 L 183.4 150.9 L 183.8 150.7 L 184.3 150.4 L 184.7 150.1 L 185.2 149.9 L 185.6 149.6 L 186.0 149.4 L 186.5 149.1 L 186.9 148.9 L 187.4 148.6 L 187.8 148.3 L 188.2 148.1 L 188.7 147.8 L 189.1 147.6 L 189.6 147.3 L 190.0 147.1 L 190.4 146.8 L 190.9 146.5 L 191.3 146.3 L 191.8 146.0 L 192.2 145.8 L 192.6 145.5 L 193.1 145.3 L 193.5 145.0 L 194.0 144.8 L 194.4 144.5 L 194.8 144.3 L 195.3 144.0 L 195.7 143.8 L 196.2 143.5 L 196.6 143.3 L 197.0 143.0 L 197.5 142.8 L 197.9 142.5 L 198.4 142.3 L 198.8 142.0 L 199.2 141.8 L 199.7 141.5 L 200.1 141.3 L 200.6 141.1 L 201.0 140.8 L 201.4 140.6 L 201.9 140.3 L 202.3 140.1 L 202.8 139.8 L 203.2 139.6 L 203.6 139.3 L 204.1 139.1 L 204.5 138.9 L 205.0 138.6 L 205.4 138.4 L 205.8 138.1 L 206.3 137.9 L 206.7 137.7 L 207.2 137.4 L 207.6 137.2 L 208.0 136.9 L 208.5 136.7 L 208.9 136.5 L 209.4 136.2 L 209.8 136.0 L 210.2 135.7 L 210.7 135.5 L 211.1 135.3 L 211.6 135.0 L 212.0 134.8 L 212.4 134.6 L 212.9 134.3 L 213.3 134.1 L 213.8 133.9 L 214.2 133.6 L 214.6 133.4 L 215.1 133.2 L 215.5 132.9 L 216.0 132.7 L 216.4 132.5 L 216.8 132.2 L 217.3 132.0 L 217.7 131.8 L 218.2 131.5 L 218.6 131.3 L 219.0 131.1 L 219.5 130.8 L 219.9 130.6 L 220.4 130.4 L 220.8 130.1 L 221.2 129.9 L 221.7 129.7 L 222.1 129.5 L 222.6 129.2 L 223.0 129.0 L 223.4 128.8 L 223.9 128.5 L 224.3 128.3 L 224.8 128.1 L 225.2 127.9 L 225.6 127.6 L 226.1 127.4 L 226.5 127.2 L 227.0 127.0 L 227.4 126.7 L 227.8 126.5 L 228.3 126.3 L 228.7 126.1 L 229.2 125.8 L 229.6 125.6 L 230.0 125.4 L 230.5 125.2 L 230.9 124.9 L 231.4 124.7 L 231.8 124.5 L 232.2 124.3 L 232.7 124.1 L 233.1 123.8 L 233.6 123.6 L 234.0 123.4 L 234.4 123.2 L 234.9 123.0 L 235.3 122.7 L 235.8 122.5 L 236.2 122.3 L 236.6 122.1 L 237.1 121.9 L 237.5 121.6 L 238.0 121.4 L 238.4 121.2 L 238.8 121.0 L 239.3 120.8 L 239.7 120.5 L 240.2 120.3 L 240.6 120.1 L 241.0 119.9 L 241.5 119.7 L 241.9 119.5 L 242.4 119.3 L 242.8 119.0 L 243.2 118.8 L 243.7 118.6 L 244.1 118.4 L 244.6 118.2 L 245.0 118.0 L 245.4 117.7 L 245.9 117.5 L 246.3 117.3 L 246.8 117.1 L 247.2 116.9 L 247.6 116.7 L 248.1 116.5 L 248.5 116.3 L 249.0 116.0 L 249.4 115.8 L 249.8 115.6 L 250.3 115.4 L 250.7 115.2 L 251.2 115.0 L 251.6 114.8 L 252.0 114.6 L 252.5 114.4 L 252.9 114.1 L 253.4 113.9 L 253.8 113.7 L 254.2 113.5 L 254.7 113.3 L 255.1 113.1 L 255.6 112.9 L 256.0 112.7 L 256.4 112.5 L 256.9 112.3 L 257.3 112.1 L 257.8 111.9 L 258.2 111.6 L 258.6 111.4 L 259.1 111.2 L 259.5 111.0 L 260.0 110.8 L 260.4 110.6 L 260.8 110.4 L 261.3 110.2 L 261.7 110.0 L 262.2 109.8 L 262.6 109.6 L 263.0 109.4 L 263.5 109.2 L 263.9 109.0 L 264.4 108.8 L 264.8 108.6 L 265.2 108.4 L 265.7 108.2 L 266.1 108.0 L 266.6 107.8 L 267.0 107.6 L 267.4 107.3 L 267.9 107.1 L 268.3 106.9 L 268.8 106.7 L 269.2 106.5 L 269.6 106.3 L 270.1 106.1 L 270.5 105.9 L 271.0 105.7 L 271.4 105.5 L 271.8 105.3 L 272.3 105.1 L 272.7 104.9 L 273.2 104.7 L 273.6 104.5 L 274.0 104.3 L 274.5 104.1 L 274.9 103.9 L 275.4 103.7 L 275.8 103.5 L 276.2 103.3 L 276.7 103.1 L 277.1 102.9 L 277.6 102.7 L 278.0 102.6 L 278.4 102.4 L 278.9 102.2 L 279.3 102.0 L 279.8 101.8 L 280.2 101.6 L 280.6 101.4 L 281.1 101.2 L 281.5 101.0 L 282.0 100.8 L 282.4 100.6 L 282.8 100.4 L 283.3 100.2 L 283.7 100.0 L 284.2 99.8 L 284.6 99.6 L 285.0 99.4 L 285.5 99.2 L 285.9 99.0 L 286.4 98.8 L 286.8 98.6 L 287.2 98.4 L 287.7 98.3 L 288.1 98.1 L 288.6 97.9 L 289.0 97.7 L 289.4 97.5 L 289.9 97.3 L 290.3 97.1 L 290.8 96.9 L 291.2 96.7 L 291.6 96.5 L 292.1 96.3 L 292.5 96.1 L 293.0 95.9 L 293.4 95.8 L 293.8 95.6 L 294.3 95.4 L 294.7 95.2 L 295.2 95.0 L 295.6 94.8 L 296.0 94.6 L 296.5 94.4 L 296.9 94.2 L 297.4 94.0 L 297.8 93.9 L 298.2 93.7 L 298.7 93.5 L 299.1 93.3 L 299.6 93.1 L 300.0 92.9 L 300.4 92.7 L 300.9 92.5 L 301.3 92.3 L 301.8 92.2 L 302.2 92.0 L 302.6 91.8 L 303.1 91.6 L 303.5 91.4 L 304.0 91.2 L 304.4 91.0 L 304.8 90.9 L 305.3 90.7 L 305.7 90.5 L 306.2 90.3 L 306.6 90.1 L 307.0 89.9 L 307.5 89.7 L 307.9 89.6 L 308.4 89.4 L 308.8 89.2 L 309.2 89.0 L 309.7 88.8 L 310.1 88.6 L 310.6 88.4 L 311.0 88.3 L 311.4 88.1 L 311.9 87.9 L 312.3 87.7 L 312.8 87.5 L 313.2 87.3 L 313.6 87.2 L 314.1 87.0 L 314.5 86.8 L 315.0 86.6 L 315.4 86.4 L 315.8 86.2 L 316.3 86.1 L 316.7 85.9 L 317.2 85.7 L 317.6 85.5 L 318.0 85.3 L 318.5 85.2 L 318.9 85.0 L 319.4 84.8 L 319.8 84.6 L 320.2 84.4 L 320.7 84.2 L 321.1 84.1 L 321.6 83.9 L 322.0 83.7 L 322.4 83.5 L 322.9 83.3 L 323.3 83.2 L 323.8 83.0 L 324.2 82.8 L 324.6 82.6 L 325.1 82.4 L 325.5 82.3 L 326.0 82.1 L 326.4 81.9 L 326.8 81.7 L 327.3 81.6 L 327.7 81.4 L 328.2 81.2 L 328.6 81.0 L 329.0 80.8 L 329.5 80.7 L 329.9 80.5 L 330.4 80.3 L 330.8 80.1 L 331.2 80.0 L 331.7 79.8 L 332.1 79.6 L 332.6 79.4 L 333.0 79.2 L 333.4 79.1 L 333.9 78.9 L 334.3 78.7 L 334.8 78.5 L 335.2 78.4 L 335.6 78.2 L 336.1 78.0 L 336.5 77.8 L 337.0 77.7 L 337.4 77.5 L 337.8 77.3 L 338.3 77.1 L 338.7 77.0 L 339.2 76.8 L 339.6 76.6 L 340.0 76.4 L 340.5 76.3 L 340.9 76.1 L 341.4 75.9 L 341.8 75.7 L 342.2 75.6 L 342.7 75.4 L 343.1 75.2 L 343.6 75.0 L 344.0 74.9 L 344.4 74.7 L 344.9 74.5 L 345.3 74.4 L 345.8 74.2 L 346.2 74.0 L 346.6 73.8 L 347.1 73.7 L 347.5 73.5 L 348.0 73.3 L 348.4 73.1 L 348.8 73.0 L 349.3 72.8 L 349.7 72.6 L 350.2 72.5 L 350.6 72.3 L 351.0 72.1 L 351.5 71.9 L 351.9 71.8 L 352.4 71.6 L 352.8 71.4 L 353.2 71.3 L 353.7 71.1 L 354.1 70.9 L 354.6 70.8 L 355.0 70.6 L 355.4 70.4 L 355.9 70.2 L 356.3 70.1 L 356.8 69.9 L 357.2 69.7 L 357.6 69.6 L 358.1 69.4 L 358.5 69.2 L 359.0 69.1 L 359.4 68.9 L 359.8 68.7 L 360.3 68.6 L 360.7 68.4 L 361.2 68.2 L 361.6 68.0 L 362.0 67.9 L 362.5 67.7 L 362.9 67.5 L 363.4 67.4 L 363.8 67.2 L 364.2 67.0 L 364.7 66.9 L 365.1 66.7 L 365.6 66.5 L 366.0 66.4 L 366.4 66.2 L 366.9 66.0 L 367.3 65.9 L 367.8 65.7 L 368.2 65.5 L 368.6 65.4 L 369.1 65.2 L 369.5 65.0 L 370.0 64.9 L 370.4 64.7 L 370.8 64.5 L 371.3 64.4 L 371.7 64.2 L 372.2 64.0 L 372.6 63.9 L 373.0 63.7 L 373.5 63.6 L 373.9 63.4 L 374.4 63.2 L 374.8 63.1 L 375.2 62.9 L 375.7 62.7 L 376.1 62.6 L 376.6 62.4 L 377.0 62.2 L 377.4 62.1 L 377.9 61.9 L 378.3 61.7 L 378.8 61.6 L 379.2 61.4 L 379.6 61.3 L 380.1 61.1 L 380.5 60.9 L 381.0 60.8 L 381.4 60.6 L 381.8 60.4 L 382.3 60.3 L 382.7 60.1 L 383.2 60.0 L 383.6 59.8 L 384.0 59.6 L 384.5 59.5 L 384.9 59.3 L 385.4 59.1 L 385.8 59.0 L 386.2 58.8 L 386.7 58.7 L 387.1 58.5 L 387.6 58.3 L 388.0 58.2 L 388.4 58.0 L 388.9 57.9 L 389.3 57.7 L 389.8 57.5 L 390.2 57.4 L 390.6 57.2 L 391.1 57.0 L 391.5 56.9 L 392.0 56.7 L 392.4 56.6 L 392.8 56.4 L 393.3 56.2 L 393.7 56.1 L 394.2 55.9 L 394.6 55.8 L 395.0 55.6 L 395.5 55.4 L 395.9 55.3 L 396.4 55.1 L 396.8 55.0 L 397.2 54.8 L 397.7 54.7 L 398.1 54.5 L 398.6 54.3 L 399.0 54.2 L 399.4 54.0 L 399.9 53.9 L 400.3 53.7 L 400.8 53.5 L 401.2 53.4 L 401.6 53.2 L 402.1 53.1 L 402.5 52.9 L 403.0 52.8 L 403.4 52.6 L 403.8 52.4 L 404.3 52.3 L 404.7 52.1 L 405.2 52.0 L 405.6 51.8 L 406.0 51.7 L 406.5 51.5 L 406.9 51.3 L 407.4 51.2 L 407.8 51.0 L 408.2 50.9 L 408.7 50.7 L 409.1 50.6 L 409.6 50.4 L 410.0 50.2" fill="none" stroke="#1CADE4" stroke-width="3"/>
+<line x1="80.0" y1="195.9" x2="410.0" y2="44.0" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="256.0" cy="112.7" r="6" fill="#c0392b" stroke="#fff" stroke-width="2.4"/>
+<text x="196" y="300" font-size="13.5" fill="#a3352c" text-anchor="end" font-weight="700">(9, 6)</text>
+<text x="352" y="176" font-size="13.5" fill="#a3352c" text-anchor="start" font-weight="700">斜率 = 1/3</text>
+<text x="234.0" y="26.0" font-size="14" fill="#0e6f96" text-anchor="middle" font-weight="700" font-style="normal">③ 摊平：这条剖面的斜率</text>
+<text x="414.0" y="318.0" font-size="14" fill="#8a9aa8" text-anchor="start" font-weight="normal" font-style="italic">x</text>
+<text x="54.0" y="36.0" font-size="13" fill="#8a9aa8" text-anchor="start" font-weight="normal" font-style="italic">f(x,4)</text>
+</svg></div>
+</div>
+<script>
+(function(){
+  var cv=document.getElementById('f31');
+  if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d');
+  var W=440,H=360,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width='100%'; cv.style.height='auto';
+  ctx.scale(dpr,dpr);
+  var M=16, ZMAX=16, S=17.5, yaw=-0.62, pitch=0.52;
+  var cx=W/2, cy=H/2+8;
+  function Z(x,y){ return Math.sqrt(x*y); }
+  function pr(x,y,z){
+    var X=(x-8)/8, Y=(y-8)/8, Zc=z/16;
+    var ca=Math.cos(yaw), sa=Math.sin(yaw);
+    var xr=X*ca-Y*sa, yr=X*sa+Y*ca;
+    var cb=Math.cos(pitch), sb=Math.sin(pitch);
+    return [cx+xr*145, cy-(Zc*cb-yr*sb)*145, yr*cb+Zc*sb];
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var q=[],i,j,x0,x1,y0,y1,p,d,zc,N=16;
+    for(i=0;i<N;i++)for(j=0;j<N;j++){
+      x0=0.6+(M-0.6)*i/N; x1=0.6+(M-0.6)*(i+1)/N;
+      y0=0.6+(M-0.6)*j/N; y1=0.6+(M-0.6)*(j+1)/N;
+      p=[pr(x0,y0,Z(x0,y0)),pr(x1,y0,Z(x1,y0)),pr(x1,y1,Z(x1,y1)),pr(x0,y1,Z(x0,y1))];
+      d=(p[0][2]+p[1][2]+p[2][2]+p[3][2])/4;
+      q.push({p:p,d:d});
+    }
+    q.sort(function(a,b){return a.d-b.d;});
+    for(i=0;i<q.length;i++){
+      ctx.beginPath(); ctx.moveTo(q[i].p[0][0],q[i].p[0][1]);
+      for(j=1;j<4;j++) ctx.lineTo(q[i].p[j][0],q[i].p[j][1]);
+      ctx.closePath();
+      ctx.fillStyle='rgba(28,173,228,0.13)'; ctx.fill();
+      ctx.strokeStyle='rgba(28,173,228,0.28)'; ctx.lineWidth=0.7; ctx.stroke();
+    }
+    var c,k,pts;
+    for(k=0;k<7;k++){
+      c=[3,4.5,6,7.5,9,10.5,12][k]; pts=[];
+      for(i=1;i<=220;i++){ var x=M*i/220, y=c*c/x;
+        if(y>0.5&&y<=M) pts.push(pr(x,y,c)); }
+      if(pts.length>2){
+        ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+        for(i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+        ctx.strokeStyle='rgba(14,111,150,.85)'; ctx.lineWidth=1.9; ctx.stroke();
+      }
+    }
+    pts=[];
+    for(i=0;i<=220;i++){ var x2=M*i/220; pts.push(pr(x2,4,Z(x2,4))); }
+    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+    for(i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+    ctx.strokeStyle='#c0392b'; ctx.lineWidth=2.8; ctx.stroke();
+    var o=pr(9,4,6);
+    ctx.beginPath(); ctx.arc(o[0],o[1],5.5,0,6.284); ctx.fillStyle='#c0392b'; ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2.2; ctx.stroke();
+    ctx.font='700 13px Cambria,Georgia,serif'; ctx.textAlign='left';
+    ctx.lineWidth=4.5; ctx.strokeStyle='rgba(255,255,255,.95)';
+    ctx.strokeText('(9, 4, 6)',o[0]+8,o[1]-7);
+    ctx.fillStyle='#a3352c'; ctx.fillText('(9, 4, 6)',o[0]+8,o[1]-7);
+    function ax(p1,p2,lab){
+      var a=pr(p1[0],p1[1],p1[2]), b=pr(p2[0],p2[1],p2[2]);
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]);
+      ctx.strokeStyle='#8a9aa8'; ctx.lineWidth=1.5; ctx.stroke();
+      var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1;
+      var ux=dx/L, uy=dy/L;
+      ctx.beginPath();
+      ctx.moveTo(b[0],b[1]);
+      ctx.lineTo(b[0]-ux*8-uy*4, b[1]-uy*8+ux*4);
+      ctx.lineTo(b[0]-ux*8+uy*4, b[1]-uy*8-ux*4);
+      ctx.closePath(); ctx.fillStyle='#8a9aa8'; ctx.fill();
+      ctx.font='italic 700 13px Cambria,Georgia,serif'; ctx.textAlign='center';
+      ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.95)';
+      ctx.strokeText(lab, b[0]+ux*13, b[1]+uy*13+4);
+      ctx.fillStyle='#6b7c8c'; ctx.fillText(lab, b[0]+ux*13, b[1]+uy*13+4);
+    }
+    ax([0,0,0],[17,0,0],'x');
+    ax([0,0,0],[0,17,0],'y');
+    ax([0,0,0],[0,0,17],'z');
+    ctx.textAlign='center'; ctx.font='700 14px Cambria,Georgia,serif';
+    ctx.fillStyle='#0e6f96';
+    ctx.strokeText('② 立起来：一刀切出这条曲线',W/2,20);
+    ctx.fillText('② 立起来：一刀切出这条曲线',W/2,20);
+  }
+  var drag=false,lx=0,ly=0;
+  function down(e){ drag=true; var t=e.touches?e.touches[0]:e; lx=t.clientX; ly=t.clientY; cv.style.cursor='grabbing'; }
+  function move(e){ if(!drag) return; var t=e.touches?e.touches[0]:e;
+    yaw+=(t.clientX-lx)*0.012; pitch+=(t.clientY-ly)*0.008;
+    pitch=Math.max(-0.1,Math.min(1.25,pitch)); lx=t.clientX; ly=t.clientY; draw();
+    if(e.cancelable) e.preventDefault(); }
+  function up(){ drag=false; cv.style.cursor='grab'; }
+  cv.style.cursor='grab';
+  cv.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',down,{passive:true}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
+  draw();
+})();
+
+</script>
+<figcaption data-page-node-id="nBjAHTbrhz6rdsKfAQnTEL"><strong data-page-node-id="IPyvQQhQywiEW8hA52SLF8">图 3-1</strong>　偏导数的三个层次。<b data-page-node-id="Zv31z8QvjzXdRcPZsE8HXX">①</b> 在等高线图上把 <span data-page-node-id="nIXQYl0FmR6hNSgl0OYyXv" class="ma">y</span> 固定在 4，相当于沿一条水平线切过去；<b data-page-node-id="vKTSy5Y1N4jblwSgq1tMDH">②</b> 把曲面立起来看：那一刀切出的正是一条空间曲线，它就是这个偏导要研究的对象；<b data-page-node-id="WrGJE5kRY3vmSJ8PCep7V3">③</b> 把这条曲线摊平到 <span data-page-node-id="wGfsqR7YRzsIlTA0keWi6O" class="ma">(x, f)</span> 平面上，得到 <span data-page-node-id="vGIjYBEsNAjP2iRUqXcUTr" class="ma">f(x, 4) = 2√x</span>，它在 <span data-page-node-id="QJnCX6vgQ7QFZ6pEt3Xy2A" class="ma">x = 9</span> 处的斜率 <span data-page-node-id="eHKfFD8cpuvnS0CfzmB9Zy" class="ma">1/3</span> 就是 <span data-page-node-id="bUJYH5VNXxrJGwUQhjErDh" class="ma">∂f/∂x</span>。<b data-page-node-id="6XaqqEuDk37p1C5Kjzk3lk">偏导数不是抽象符号，它就是一条剖面的斜率</b>——只是这条剖面先要从曲面上切出来。</figcaption>
+</figure></div>
+  </div>
+</section>
+<section class="slide" id="s10">
+  <div class="tag">Multivariate calculus · 3.1.4 Cross partials</div>
+  <h2>Cross partials, complements and substitutes</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.9vh;">
+    <div class="fx">$$f_{xy}=\frac{\partial}{\partial y}(f_x),\qquad f_{yx}=\frac{\partial}{\partial x}(f_y),\qquad f_{xy}=f_{yx}\ \text{(Young)}$$</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card win" style="padding:1.3vh 1.2vw;"><h3>Complements · 互补品</h3><p>$f_{xy}&gt;0$: more of one input raises the marginal product of the other. Machines make workers more productive.</p></div>
+      <div class="card lose" style="padding:1.3vh 1.2vw;"><h3>Substitutes · 替代品</h3><p>$f_{xy}&lt;0$: more of one input lowers the marginal product of the other. Two inputs compete in use.</p></div>
+    </div>
+    <div class="fx">$$Y=K^{0.3}L^{0.7}:\quad \frac{\partial^2 Y}{\partial L\,\partial K}=0.21K^{-0.7}L^{-0.3}&gt;0\ \Rightarrow\ K,L\ \text{are complements (互补)}$$</div>
+    <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);">The Hessian collects every second partial: $H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix}$, symmetric when $f_{xy}=f_{yx}$. Its determinant drives the second-order test.</div>
+  </div>
+</section>
+<section class="slide" id="s11">
+  <div class="tag">Multivariate calculus · 3.2.1 Total differential</div>
+  <h2>Total differential: two linear approximations added</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.9vh;">
+    <div class="fx">$$dY=\frac{\partial Y}{\partial K}dK+\frac{\partial Y}{\partial L}dL\qquad\text{(equation of the tangent plane)}$$</div>
+    <table class="mx" style="border-collapse:collapse;border:2px solid #343a40;width:90%;margin:0 auto;">
+      <tr style="background:#e9ecef;"><th>notation</th><th>meaning</th><th>use</th></tr>
+      <tr><td>$\partial Y/\partial K$</td><td>only $K$ changes</td><td>short run, marginal product</td></tr>
+      <tr><td>$dY$</td><td>all variables move</td><td>growth, comparative statics</td></tr>
+      <tr><td>$dY/dK$</td><td>along a chosen path</td><td>isoquant, budget line</td></tr>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card" style="padding:1.3vh 1.2vw;"><h3>Small change is accurate</h3><p>$Y=K^{0.3}L^{0.7}$ at $K=L=100$, $\Delta K=10,\Delta L=5$: $dY\approx0.3(10)+0.7(5)=6.5$; exact increment $6.49$ &mdash; error only <b>0.15%</b>.</p></div>
+      <div class="card warn" style="padding:1.3vh 1.2vw;"><h3>Large change is not</h3><p>Double $K$: differential says $30$, true increment $100(2^{0.3}-1)\approx23.1$ &mdash; <b>30% too high</b>. Error is second order in the step size.</p></div>
+    </div>
+    <div class="hl green" style="font-size:clamp(22px,2.5vh,29px);">Along a constraint, set $dY=0$ to get the substitution rate: $dK/dL=-MP_L/MP_K$, hence $MRTS=MP_L/MP_K$.</div>
+  </div>
+</section>
+<section class="slide" id="s12">
+  <div class="tag">Multivariate calculus · 3.2.2 Log total differential</div>
+  <h2>Log differentials: the engine of growth accounting</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.9vh;">
+    <div class="fx">$$d\ln x=\frac{dx}{x}\quad\text{(a log change IS a growth rate)}$$</div>
+    <div class="fx">$$Y=AK^\alpha L^\beta\ \Rightarrow\ \ln Y=\ln A+\alpha\ln K+\beta\ln L\ \Rightarrow\ \frac{dY}{Y}=\frac{dA}{A}+\alpha\frac{dK}{K}+\beta\frac{dL}{L}$$</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card" style="padding:1.3vh 1.2vw;"><h3>Growth accounting</h3><p>$g_Y=g_A+\alpha g_K+\beta g_L$. With $\alpha=0.3,\beta=0.7$, $g_A=1\%$, $g_K=3\%$, $g_L=1\%$: $g_Y=1+0.9+0.7=\mathbf{2.6\%}$.</p></div>
+      <div class="card warn" style="padding:1.3vh 1.2vw;"><h3>Solow residual</h3><p>$g_A=g_Y-\alpha g_K-\beta g_L$: output growth not explained by measured inputs. What remains is called technology &mdash; and also our ignorance.</p></div>
+    </div>
+    <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);">Taking logs converts products into sums and percentage changes into additions &mdash; that is why the formula is everywhere.</div>
+  </div>
+</section>
+<section class="slide" id="s13">
+  <div class="tag">Multivariate calculus · Bivariate FOC &amp; SOC</div>
+  <h2>Two variables: a stationary point can still be a saddle</h2>
+  <div class="stage" style="display:flex;gap:1vw;">
+    <div style="flex:0 0 40%;display:flex;flex-direction:column;gap:.8vh;justify-content:center;">
+      <div class="fx">$$\text{FOC (bivariate): }f_x=f_y=0,\qquad D=f_{xx}f_{yy}-f_{xy}^2=\det H$$</div>
+      <table class="mx" style="border-collapse:collapse;border:2px solid #343a40;">
+        <tr style="background:#e9ecef;"><th>$D$</th><th>$f_{xx}$</th><th>verdict</th></tr>
+        <tr><td>$&gt;0$</td><td>$&lt;0$</td><td>local maximum</td></tr>
+        <tr><td>$&gt;0$</td><td>$&gt;0$</td><td>local minimum</td></tr>
+        <tr><td>$&lt;0$</td><td>any</td><td><b>saddle point</b></td></tr>
+        <tr><td>$=0$</td><td>any</td><td>inconclusive</td></tr>
+      </table>
+      <div class="fx">$$f=x^2-y^2:\ D=(2)(-2)-0=-4&lt;0\ \Rightarrow\ \text{saddle}$$</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5vh;min-width:0;">
+      <canvas id="saddle3d" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;"></canvas>
+      <div class="cap" style="text-align:center;font-size:clamp(19px,2.1vh,24px);">This is exactly the <b>FOC and SOC for a function of two variables</b>. Blue: rising along $x$; amber: falling along $y$. Drag to rotate.</div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s14">
+  <div class="tag">Worked problem · Demand from utility</div>
+  <h2>Derive demand from U = &radic;(xy), budget px + y = 100</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+    <div class="hl" style="font-size:clamp(22px,2.5vh,29px);">Same answer, two routes. Choose a method, then reveal its steps.</div>
+    <div class="btnrow" style="justify-content:flex-start;">
+      <button class="btn" id="tabA" onclick="showMethod('A')">Method A · substitution</button>
+      <button class="btn ghost" id="tabB" onclick="showMethod('B')">Method B · MRS = price ratio</button>
+    </div>
+    <div class="stepbox" id="maBox" style="display:flex;"></div>
+    <button id="maBtn" style="display:none"></button>
+    <div class="stepbox" id="mbBox" style="display:none;"></div>
+    <button id="mbBtn" style="display:none"></button>
+    <div class="btnrow" style="justify-content:flex-start;">
+      <button class="btn" id="stepBtn" onclick="stepNext()">Next step</button>
+      <button class="btn ghost" onclick="stepReset()">Reset</button>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s15">
+  <div class="tag">Summary</div>
+  <h2>What to keep from this lesson</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.2vh;justify-content:center;">
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);">① A firm keeps producing while $MB&gt;MC$; net benefit peaks where $MB=MC$.</div>
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);">② Marginal means one extra unit; a derivative is an infinitesimal approximation that improves as quantities grow.</div>
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);">③ FOC finds candidates, SOC classifies them; a stationary point can still be a saddle.</div>
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);">④ Partial derivatives slice a surface; the total differential adds the slices and gives the tangent plane.</div>
+    <div class="hl amber" style="font-size:clamp(24px,2.7vh,31px);">⑤ From $U=\sqrt{xy}$ and $px+y=100$, both substitution and $MRS=p$ give $x^*=50/p$.</div>
+  </div>
+</section>
+<section class="slide" id="s16">
+  <div class="tag">To be continued</div>
+  <h1>Next lesson: Lagrange multiplier</h1>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.4vh;justify-content:center;max-width:80%;margin:0 auto;">
+    <div class="hl amber" style="font-size:clamp(25px,2.8vh,32px);">Many constraints cannot be solved for one variable. The Lagrange method keeps the constraint, produces $\lambda$, and turns tangency into a routine set of equations.</div>
+    <div class="hl green" style="font-size:clamp(24px,2.7vh,31px);">After that: how economists analyse <b>real data</b> &mdash; GDP, inflation and unemployment.</div>
+  </div>
+  <div class="meta" style="position:static;text-align:center;margin-top:2vh;">Thank you! · Dr. Jia · © 2026</div>
+</section>
+
+</main><nav>
+<button class="navbtn" id="prevBtn" onclick="gotoSlide(cur-1)" disabled>&larr; Prev</button>
+<div class="dots" id="dots"></div><div class="pageinfo" id="pageinfo">1 / 17</div>
+<div class="copy">&copy; 2026 Dr. Jia</div>
+<button class="navbtn" id="nextBtn" onclick="gotoSlide(cur+1)">Next &rarr;</button></nav>
+<script>
+const slides=document.querySelectorAll('.slide'), TOTAL=slides.length; let cur=0;
+function gotoSlide(i){
+  if(i<0||i>=TOTAL) return;
+  slides[cur].classList.remove('active'); cur=i; slides[cur].classList.add('active');
+  document.getElementById('progress').style.width=((cur+1)/TOTAL*100)+'%';
+  document.getElementById('prevBtn').disabled=(cur===0);
+  document.getElementById('nextBtn').disabled=(cur===TOTAL-1);
+  document.getElementById('pageinfo').textContent=(cur+1)+' / '+TOTAL;
+  document.querySelectorAll('.dot').forEach((d,di)=>d.classList.toggle('active',di===cur));
+  location.hash=cur;
+}
+const dotsBox=document.getElementById('dots');
+for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>gotoSlide(i);dotsBox.appendChild(d);}
+/* merged marginal demo */
+function mg(){
+  const q=+document.getElementById('mgQ').value;
+  const TB=50*q-5*q*q, TC=10*q+2.5*q*q, MB=50-10*q, MC=10+5*q;
+  document.getElementById('mgQv').textContent=q.toFixed(1);
+  for(let i=1;i<=5;i++) document.getElementById('u'+i).classList.toggle('sel',i===Math.round(q));
+  const X=v=>55+v/6*420,Y=v=>270-(v+20)/80*230,YN=v=>270-(v+40)/100*230;
+  let grid=''; for(let k=1;k<=6;k++) grid+='<line x1="'+X(k)+'" y1="20" x2="'+X(k)+'" y2="285" stroke="#e9ecef" stroke-width="1.5"/>';
+  let a=[],b=[],c=[];
+  for(let i=0;i<=60;i++){const t=i/10;a.push(X(t)+','+Y(50-10*t));b.push(X(t)+','+Y(10+5*t));c.push(X(t)+','+YN(40*t-7.5*t*t));}
+  document.getElementById('mgSvg').innerHTML='<rect width="500" height="300" fill="#fff" rx="8"/>'+
+   '<line x1="55" y1="285" x2="480" y2="285" stroke="#343a40" stroke-width="2.5"/><line x1="55" y1="285" x2="55" y2="20" stroke="#343a40" stroke-width="2.5"/>'+
+   '<text x="450" y="290" font-size="19" fill="#343a40">Q</text><text x="12" y="32" font-size="19" fill="#343a40">MB,MC</text><text x="12" y="265" font-size="17" fill="#adb5bd">0</text>'+grid+
+   '<polyline points="'+a.join(' ')+'" fill="none" stroke="#1CADE4" stroke-width="4"/><polyline points="'+b.join(' ')+'" fill="none" stroke="#d9534f" stroke-width="4"/>'+
+   '<line x1="'+X(q)+'" y1="285" x2="'+X(q)+'" y2="'+Y(MB)+'" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 5"/>'+
+   '<circle cx="'+X(q)+'" cy="'+Y(MB)+'" r="7" fill="#1CADE4"/><circle cx="'+X(q)+'" cy="'+Y(MC)+'" r="7" fill="#d9534f"/>';
+  document.getElementById('nbSvg').innerHTML='<rect width="500" height="300" fill="#fff" rx="8"/>'+
+   '<line x1="55" y1="285" x2="480" y2="285" stroke="#343a40" stroke-width="2.5"/><line x1="55" y1="285" x2="55" y2="20" stroke="#343a40" stroke-width="2.5"/>'+
+   '<text x="450" y="290" font-size="19" fill="#343a40">Q</text><text x="12" y="32" font-size="19" fill="#343a40">N</text><text x="12" y="265" font-size="17" fill="#adb5bd">0</text>'+grid+
+   '<polyline points="'+c.join(' ')+'" fill="none" stroke="#e6a23c" stroke-width="5"/>'+
+   '<line x1="'+X(q)+'" y1="285" x2="'+X(q)+'" y2="'+YN(TB-TC)+'" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 5"/>'+
+   '<circle cx="'+X(q)+'" cy="'+YN(TB-TC)+'" r="7" fill="#d9534f"/>';
+  const v=MB>MC?'MB &gt; MC: produce more.':(MB<MC?'MB &lt; MC: too many units.':'MB = MC: net benefit is maximised.');
+  document.getElementById('mgFb').innerHTML='Q = '+q.toFixed(1)+' &nbsp; MB = '+MB.toFixed(1)+' &nbsp; MC = '+MC.toFixed(1)+' &nbsp; net = '+(TB-TC).toFixed(1)+'<br/>'+v;
+  document.getElementById('mgFb').className='game-fb '+(Math.abs(MB-MC)<0.8?'good':'');
+}
+window.mgReset=function(){document.getElementById('mgQ').value=2.7;mg();};
+/* static parabola figure with toggles */
+function parDraw(){
+  const pts=[];for(let i=0;i<=60;i++){const x=6*i/60,y=x*x;
+    pts.push((60+x/6*440).toFixed(0)+','+(270-y/36*230).toFixed(0));}
+  let out='<rect width="560" height="300" fill="#fff" rx="8"/>'+
+    '<line x1="55" y1="270" x2="530" y2="270" stroke="#343a40" stroke-width="2.5"/>'+
+    '<line x1="55" y1="270" x2="55" y2="20" stroke="#343a40" stroke-width="2.5"/>'+
+    '<text x="500" y="295" font-size="19" fill="#343a40">x</text><text x="12" y="32" font-size="19" fill="#343a40">f(x)</text>'+
+    '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#1CADE4" stroke-width="4"/>'+
+    '<circle cx="280" cy="212" r="7" fill="#343a40"/>';
+  if(document.getElementById('cbMarg').checked){
+    out+='<line x1="280" y1="212" x2="353" y2="168" stroke="#2e9e6b" stroke-width="4"/>'+
+         '<circle cx="353" cy="168" r="7" fill="#343a40"/>'+
+         '<text x="300" y="190" font-size="19" fill="#2e9e6b">secant: 7</text>';
+  }
+  if(document.getElementById('cbDer').checked){
+    out+='<line x1="220" y1="244" x2="340" y2="181" stroke="#d9534f" stroke-width="4" stroke-dasharray="7 5"/>'+
+         '<text x="150" y="235" font-size="19" fill="#d9534f">tangent: 6</text>';
+  }
+  document.getElementById('parSvg').innerHTML=out;
+}
+['cbMarg','cbDer'].forEach(function(id){
+  const e=document.getElementById(id); if(e) e.addEventListener('change',parDraw);
+});
+/* steppers */
+function makeStepper(btnId,boxId,steps){
+  let i=-1; const btn=document.getElementById(btnId),box=document.getElementById(boxId);
+  function show(){btn.disabled=(i>=steps.length-1);btn.textContent=(i>=steps.length-1)?'All shown ✓':'Next step';}
+  window[btnId.replace('Btn','Next')]=function(){
+    i++; if(i>=steps.length) return;
+    const d=document.createElement('div');d.className='stepitem';d.innerHTML=steps[i];box.appendChild(d);
+    if(window.renderMathInElement){renderMathInElement(d,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}
+    show();
+  };
+  window[btnId.replace('Btn','Reset')]=function(){i=-1;box.innerHTML='';btn.disabled=false;btn.textContent='Next step';};
+}
+makeStepper('cfBtn','cfBox',[
+  '<b>Step 1 · Write the objective.</b> $TR=40Q$, so $\\pi(Q)=40Q-C(Q)=-\\frac{Q^3}{3}+6Q^2$.<span class="why">Profit is revenue minus cost; everything is now one variable.</span>',
+  '<b>Step 2 · First-order condition.</b> $\\pi^{\\prime}(Q)=-Q^2+12Q=Q(12-Q)=0$, so $Q=0$ or $Q=12$.<span class="why">FOC only lists candidates; both must be checked.</span>',
+  '<b>Step 3 · Second-order condition.</b> $\\pi^{\\prime\\prime}(Q)=-2Q+12$: at $12$ it is $-12&lt;0$ (max); at $0$ it is $12&gt;0$ (min).<span class="why">The derivative being zero does not tell us which candidate wins.</span>',
+  '<b>Step 4 · Evaluate and check.</b> $\\pi(12)=288$ and $MC(12)=40=P$.<span class="why">The marginal rule agrees with the calculus answer.</span>'
+]);
+makeStepper('maBtn','maBox',[
+  '<b>Step 1 · Substitute the budget.</b> $y=100-px$, so $U=\\sqrt{x(100-px)}$.<span class="why">The constraint is linear, so eliminating $y$ is easy here.</span>',
+  '<b>Step 2 · Maximise the square.</b> $U^2=100x-px^2$, so $(U^2)^{\\prime}=100-2px=0$.<span class="why">$U$ is increasing in $U^2$, so they share the maximiser.</span>',
+  '<b>Step 3 · Solve and check.</b> $x^*=50/p$, and $(U^2)^{\\prime\\prime}=-2p&lt;0$.<span class="why">The second-order condition holds for every $p>0$.</span>'
+]);
+makeStepper('mbBtn','mbBox',[
+  '<b>Step 1 · Compute the MRS.</b> $MU_x=\\tfrac12\\sqrt{y/x}$, $MU_y=\\tfrac12\\sqrt{x/y}$, so $MRS=MU_x/MU_y=y/x$.<span class="why">MRS is the slope of the indifference curve.</span>',
+  '<b>Step 2 · Set MRS = price ratio.</b> $y/x=p_x/p_y=p$, hence $y=px$.<span class="why">Tangency: the indifference curve and budget line have the same slope.</span>',
+  '<b>Step 3 · Join the budget.</b> $px+y=100$ with $y=px$ gives $x^*=50/p$, $y^*=50$.<span class="why">Two equations, two unknowns &mdash; the same answer as Method A.</span>'
+]);
+window.stepNext=function(){};
+window.stepReset=function(){};
+window.showMethod=function(k){
+  document.getElementById('maBox').style.display=(k==='A'?'flex':'none');
+  document.getElementById('mbBox').style.display=(k==='B'?'flex':'none');
+  document.getElementById('tabA').className=(k==='A'?'btn':'btn ghost');
+  document.getElementById('tabB').className=(k==='B'?'btn':'btn ghost');
+  window.stepNext=(k==='A'?maNext:mbNext);
+  window.stepReset=(k==='A'?maReset:mbReset);
+  if(k==='A' && document.getElementById('maBox').children.length===0) maNext();
+  if(k==='B' && document.getElementById('mbBox').children.length===0) mbNext();
+  document.getElementById('stepBtn').textContent='Next step';
+  document.getElementById('stepBtn').disabled=false;
+};
+showMethod('A');
+document.getElementById('mgQ').addEventListener('input',mg); mg(); parDraw(); cfNext();
+try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}catch(e){document.title='MATH_ERR:'+e.message;}
+const h=parseInt(location.hash.slice(1)||'0',10); if(!isNaN(h)&&h<TOTAL) gotoSlide(h); else gotoSlide(0);
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('saddle3d');
+  if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d');
+  var W=840,H=460;
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width='100%'; cv.style.height='auto';
+  ctx.scale(dpr,dpr);
+  var yaw=-0.62, pitch=0.50, s=66;
+  var N=24, R=2.0;
+  function Z(x,y){ return (x*x-y*y)/2; }
+  function proj(x,y,z){
+    var ca=Math.cos(yaw), sa=Math.sin(yaw);
+    var X=x*ca-y*sa, Y=x*sa+y*ca;
+    var cb=Math.cos(pitch), sb=Math.sin(pitch);
+    return [W/2+X*s, H/2-(z*cb-Y*sb)*s, Y*cb+z*sb];
+  }
+  function hex(c){ return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; }
+  function mix(a,b,t){ var A=hex(a),B=hex(b);
+    return 'rgb('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+')'; }
+  function path(pts,close){
+    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+    if(close) ctx.closePath();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var q=[],i,j,x0,x1,y0,y1,p,zc,d;
+    for(i=0;i<N;i++)for(j=0;j<N;j++){
+      x0=-R+2*R*i/N; x1=-R+2*R*(i+1)/N;
+      y0=-R+2*R*j/N; y1=-R+2*R*(j+1)/N;
+      p=[proj(x0,y0,Z(x0,y0)),proj(x1,y0,Z(x1,y0)),proj(x1,y1,Z(x1,y1)),proj(x0,y1,Z(x0,y1))];
+      zc=(Z(x0,y0)+Z(x1,y1))/2;
+      d=(p[0][2]+p[1][2]+p[2][2]+p[3][2])/4;
+      q.push({p:p,z:zc,d:d});
+    }
+    q.sort(function(a,b){return a.d-b.d;});
+    for(i=0;i<q.length;i++){
+      var t=Math.max(-1,Math.min(1,q[i].z/2));
+      var col=t>=0?mix('#eef7fc','#2b93c9',t):mix('#fdf4e6','#d18b23',-t);
+      path(q[i].p,true);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=0.6; ctx.stroke();
+    }
+    var k,pts;
+    pts=[]; for(k=0;k<=60;k++){ var x=-R+2*R*k/60; pts.push(proj(x,0,Z(x,0))); }
+    path(pts,false); ctx.strokeStyle='#1C6FA5'; ctx.lineWidth=2.6; ctx.stroke();
+    pts=[]; for(k=0;k<=60;k++){ var y=-R+2*R*k/60; pts.push(proj(0,y,Z(0,y))); }
+    path(pts,false); ctx.strokeStyle='#b06f12'; ctx.lineWidth=2.6; ctx.stroke();
+    var o=proj(0,0,0);
+    ctx.beginPath(); ctx.arc(o[0],o[1],7,0,6.284);
+    ctx.fillStyle='#c0392b'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2.4; ctx.stroke();
+    function label(txt,x,y,col,size){
+      ctx.font='700 '+size+'px Cambria,Georgia,serif';
+      ctx.textAlign='center';
+      ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.92)'; ctx.lineJoin='round';
+      ctx.strokeText(txt,x,y);
+      ctx.fillStyle=col; ctx.fillText(txt,x,y);
+    }
+    label('saddle (0, 0)', o[0]+4, o[1]-16, '#a3352c', 15);
+
+  }
+  var drag=false,lx=0,ly=0;
+  function down(e){ drag=true; var t=e.touches?e.touches[0]:e; lx=t.clientX; ly=t.clientY; cv.style.cursor='grabbing'; }
+  function move(e){
+    if(!drag) return;
+    var t=e.touches?e.touches[0]:e;
+    yaw+=(t.clientX-lx)*0.011; pitch+=(t.clientY-ly)*0.008;
+    pitch=Math.max(-0.15,Math.min(1.25,pitch));
+    lx=t.clientX; ly=t.clientY; draw();
+    if(e.cancelable) e.preventDefault();
+  }
+  function up(){ drag=false; cv.style.cursor='grab'; }
+  cv.style.cursor='grab';
+  cv.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  cv.addEventListener('touchstart',down,{passive:true}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
+  draw();
+})();
+</script>
+
+
+
+
+
+</body></html>

@@ -1764,10 +1764,6 @@ a { color: var(--gold-deep); }
         <span class="pick__dot" aria-hidden="true"></span>
         <span>All courses</span>
       </button>
-      <button class="pick__chip" type="button" data-pick="General" style="--c:#A8791F">
-        <span class="pick__dot" aria-hidden="true"></span>
-        <span>General</span>
-      </button>
       <button class="pick__chip" type="button" data-pick="AP Macro" style="--c:#24507E">
         <span class="pick__dot" aria-hidden="true"></span>
         <span>AP Macro</span>
@@ -1780,6 +1776,10 @@ a { color: var(--gold-deep); }
         <span class="pick__dot" aria-hidden="true"></span>
         <span>IGCSE Econ</span>
       </button>
+      <button class="pick__chip" type="button" data-pick="Advanced" style="--c:#A8791F">
+        <span class="pick__dot" aria-hidden="true"></span>
+        <span>Advanced</span>
+      </button>
       <button class="pick__chip pick__rev" type="button" data-reverse aria-pressed="false">
         <span class="pick__dot" aria-hidden="true"></span>
         <span>Reverse order</span>
@@ -1788,37 +1788,6 @@ a { color: var(--gold-deep); }
 
   <!-- ===================== 分类卷册 ===================== -->
   <main class="volumes">
-
-    <section class="volume" data-course="General" style="--vol:#A8791F">
-      <div class="vol-head" data-reveal data-reveal-delay="140">
-        <span class="vol-mark" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-            <path d="M4 5.6c2.8-.8 5.2-.4 8 1.1 2.8-1.5 5.2-1.9 8-1.1v12.8c-2.8-.8-5.2-.4-8 1.1-2.8-1.5-5.2-1.9-8-1.1V5.6z"
-                  stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round" opacity=".65"/>
-            <path d="M12 6.7v12.8" stroke="var(--gold-bright)" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="vol-title">
-          <h2>General</h2>
-          <span class="count">Beyond the curriculum</span>
-        </span>
-      </div>
-
-      <ul class="entries">
-        <li>
-          <a class="entry" href="general/The%20Method%20of%20Economics.html">
-            <span class="name">The Method of Economics &middot; Unit 1 &middot; Lesson 5</span>
-            <span class="meta"><span class="no">2.2</span><span class="date">Updated 2026-09-04</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="entry" href="general/Linear%20Regression%20Principles.html">
-            <span class="name">Linear Regression &middot; Fitting a Line to Noisy Data</span>
-            <span class="meta"><span class="no">G2</span><span class="date">Updated 2026-12-11</span></span>
-          </a>
-        </li>
-      </ul>
-    </section>
 
     <section class="volume" data-course="AP Macro" style="--vol:#24507E">
       <div class="vol-head" data-reveal data-reveal-delay="200">
@@ -1964,6 +1933,12 @@ a { color: var(--gold-deep); }
           </a>
         </li>
 
+        <li>
+          <a class="entry" href="AP%20Macro/AP%20Macro%206.1%20The%20Balance%20of%20Payments.html">
+            <span class="name">The Balance of Payments</span>
+            <span class="meta"><span class="no">6.1</span><span class="date">Updated 2026-12-15</span></span>
+          </a>
+        </li>
       </ul>
     </section>
 
@@ -2031,6 +2006,18 @@ a { color: var(--gold-deep); }
           <a class="entry" href="AP%20Micro/AP%20Micro%203.5%20Market%20equilibrium.html">
             <span class="name">Market Equilibrium</span>
             <span class="meta"><span class="no">3.5</span><span class="date">Updated 2026-10-24</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="AP%20Micro/AP%20Micro%203.2%20Short-Run%20Production%20Costs.html">
+            <span class="name">Short-Run Production Costs</span>
+            <span class="meta"><span class="no">3.2</span><span class="date">Updated 2026-12-15</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="AP%20Micro/AP%20Micro%203.3%20Long-Run%20Production%20Costs.html">
+            <span class="name">Long-Run Production Costs</span>
+            <span class="meta"><span class="no">3.3</span><span class="date">Updated 2026-12-15</span></span>
           </a>
         </li>
         <li>
@@ -2241,7 +2228,50 @@ a { color: var(--gold-deep); }
           </a>
         </li>
 
+        <li>
+          <a class="entry" href="IG%20Econ/PRE-DP%2010-1%208-mark%20Discuss%20%E8%AE%B2%E7%BB%83.html">
+            <span class="name">8-mark Discuss &middot; Practice</span>
+            <span class="meta"><span class="no">10.1</span><span class="date">Updated 2026-12-15</span><span class="stamp">New</span></span>
+          </a>
+        </li>
 </ul>
+    </section>
+
+    <section class="volume" data-course="Advanced" style="--vol:#A8791F">
+      <div class="vol-head" data-reveal data-reveal-delay="140">
+        <span class="vol-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+            <path d="M4 5.6c2.8-.8 5.2-.4 8 1.1 2.8-1.5 5.2-1.9 8-1.1v12.8c-2.8-.8-5.2-.4-8 1.1-2.8-1.5-5.2-1.9-8-1.1V5.6z"
+                  stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round" opacity=".65"/>
+            <path d="M12 6.7v12.8" stroke="var(--gold-bright)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="vol-title">
+          <h2>Advanced</h2>
+          <span class="count">Beyond the curriculum</span>
+        </span>
+      </div>
+
+      <ul class="entries">
+        <li>
+          <a class="entry" href="advanced/The%20Method%20of%20Economics.html">
+            <span class="name">The Method of Economics</span>
+            <span class="meta"><span class="no">A1</span><span class="date">Updated 2026-12-15</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="advanced/Linear%20Regression%20Principles.html">
+            <span class="name">Linear Regression &middot; Fitting a Line to Noisy Data</span>
+            <span class="meta"><span class="no">A2</span><span class="date">Updated 2026-12-15</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="advanced/Optimization%20-%20From%20marginal%20thinking%20to%20Lagrange.html">
+            <span class="name">Optimization &middot; From marginal thinking to Lagrange</span>
+            <span class="meta"><span class="no">A3</span><span class="date">Updated 2026-12-15</span></span>
+          </a>
+        </li>
+      </ul>
     </section>
 
   </main>
@@ -2249,7 +2279,7 @@ a { color: var(--gold-deep); }
   <div class="tally" data-reveal data-reveal-delay="470">
     <span class="lbl">Projector-ready lesson decks</span>
     <span class="sep" aria-hidden="true"></span>
-    <span class="lbl">General &middot; AP Micro &middot; AP Macro &middot; IGCSE</span>
+    <span class="lbl">AP Micro &middot; AP Macro &middot; IGCSE &middot; Advanced</span>
     <span class="sep" aria-hidden="true"></span>
     <span class="lbl">Single screen per page</span>
   </div>

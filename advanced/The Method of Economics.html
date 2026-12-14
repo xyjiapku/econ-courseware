@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economics · Enrichment — The Method of Economics</title>
+<style>
+  :root{
+    --accent:#1CADE4; --accent-dark:#0e7fae; --accent-light:#e3f4fb;
+    --ink:#1f2d3d; --sub:#5b7288; --bg:#f4f8fc; --card:#ffffff;
+    --line:#cfe0ee; --red:#d9534f; --red-light:#fdeaea; --green:#2e9e6b; --green-light:#e8f6ef;
+    --amber:#e6a23c; --amber-light:#fdf3e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  .progress{position:fixed;top:0;left:0;height:6px;background:var(--accent);width:0;z-index:99;transition:width .35s;}
+  main{flex:1;min-height:0;position:relative;}
+  .slide{
+    position:absolute;inset:0;padding:3.2vh 3.2vw 2.4vh;
+    display:none;flex-direction:column;
+    opacity:0;transform:translateX(28px);transition:opacity .4s,transform .4s;
+  }
+  .slide.active{display:flex;opacity:1;transform:none;}
+  .tag{font-size:clamp(22px,2.1vh,26px);font-weight:700;color:var(--accent-dark);letter-spacing:.5px;margin-bottom:.6vh;}
+  h1{font-size:clamp(32px,3.6vh,46px);color:var(--ink);line-height:1.25;margin-bottom:1vh;}
+  h2{font-size:clamp(28px,3.1vh,38px);color:var(--ink);line-height:1.3;margin-bottom:1vh;}
+  p{font-size:clamp(23px,2.4vh,28px);line-height:1.55;margin-bottom:1vh;}
+  ul,ol{margin-left:1.6em;margin-bottom:1vh;}
+  li{font-size:clamp(23px,2.4vh,28px);line-height:1.5;margin-bottom:.6vh;}
+  b{color:var(--ink);}
+  .accent{color:var(--accent-dark);}
+  .cards{display:flex;gap:1.2vw;flex-wrap:wrap;}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.6vh 1.4vw;flex:1 1 0;min-width:20%;}
+  .card h3{font-size:clamp(24px,2.5vh,30px);color:var(--accent-dark);margin-bottom:.8vh;}
+  .card p{font-size:clamp(22px,2.3vh,27px);}
+  .card .big{font-size:clamp(26px,2.8vh,33px);font-weight:700;color:var(--ink);}
+  .card.win{background:var(--green-light);border-color:var(--green);}
+  .card.warn{background:var(--amber-light);border-color:var(--amber);}
+  .card.lose{background:var(--red-light);border-color:var(--red);}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;
+    font-size:clamp(22px,2.4vh,26px);font-weight:700;padding:1.1vh 1.6vw;cursor:pointer;
+    transition:background .2s,transform .1s;user-select:none;font-family:inherit;
+  }
+  .btn:hover{background:var(--accent-dark);}
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:#fff;color:var(--accent-dark);border:2px solid var(--accent);}
+  .btn.green{background:var(--green);}
+  .btn.red{background:var(--red);}
+  .btn:disabled{background:#b9c9d6;cursor:not-allowed;}
+  .btnrow{display:flex;gap:1vw;align-items:center;margin-top:1.2vh;flex-wrap:wrap;}
+  .btnrow.side{position:absolute;right:1.4vw;top:50%;transform:translateY(-50%);flex-direction:column;align-items:stretch;margin:0;z-index:30;}
+  .btnrow.side .btn{white-space:normal;max-width:11vw;text-align:center;box-shadow:0 4px 14px rgba(14,127,174,.25);}
+  .s-foot{margin-top:auto;padding-top:1.4vh;}
+  .hl{
+    background:var(--accent-light);border-left:6px solid var(--accent);
+    padding:1.2vh 1.2vw;border-radius:0 10px 10px 0;
+    font-size:clamp(23px,2.4vh,28px);font-weight:700;color:var(--ink);
+  }
+  .hl.green{background:var(--green-light);border-color:var(--green);}
+  .hl.amber{background:var(--amber-light);border-color:var(--amber);}
+  .hl.red{background:var(--red-light);border-color:var(--red);}
+  .cap{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;line-height:1.35;}
+  .cover{justify-content:center;align-items:center;gap:2.4vh;text-align:center;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;}
+  .cover h1{font-size:clamp(58px,8vh,102px);line-height:1.15;color:#fff;}
+  .cover .tag{color:#fff;background:rgba(255,255,255,.18);}
+  .cover .q{font-size:clamp(32px,4vh,50px);color:#fff;font-weight:700;max-width:88%;}
+  .cover p{font-size:clamp(26px,3vh,36px);color:#fff;}
+  .cover .meta{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:clamp(22px,2.3vh,27px);color:rgba(255,255,255,.85);}
+  .cover .accent{color:#fff;background:rgba(255,255,255,.15);padding:.1em .5em;border-radius:6px;}
+  .cover .stage{background:transparent;border:0;box-shadow:none;margin:0;}
+  .cover .stage p{color:#fff;}
+  .stage{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1.8vh 1.4vw;margin:1vh 0;flex:1;min-height:0;overflow-y:auto;}
+  .qtext{font-size:clamp(24px,2.6vh,30px);font-weight:700;color:var(--accent-dark);margin-bottom:1vh;}
+  /* ── 实验室通用 ── */
+  .lab{
+    background:var(--card);border:3px solid var(--accent);border-radius:14px;
+    padding:1.6vh 1.4vw;flex:1;min-height:0;display:flex;flex-direction:column;
+  }
+  .lab-head{display:flex;justify-content:space-between;align-items:center;gap:1vw;flex-wrap:wrap;margin-bottom:1vh;}
+  .lab-title{font-size:clamp(24px,2.6vh,30px);font-weight:800;color:var(--accent-dark);}
+  .lab-desc{background:var(--accent-light);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:1vh 1vw;font-size:clamp(22px,2.3vh,26px);margin-bottom:1vh;line-height:1.5;}
+  .verdict{margin-top:1vh;font-weight:700;font-size:clamp(22px,2.3vh,27px);padding:1vh 1.2vw;border-radius:10px;}
+  .verdict.good{background:var(--green-light);color:var(--green);}
+  .verdict.bad{background:var(--red-light);color:var(--red);}
+  .verdict.warn{background:var(--amber-light);color:var(--amber);}
+  /* ── 内生/外生分类 ── */
+  .chip{display:inline-block;background:var(--accent-light);color:var(--accent-dark);border-radius:999px;
+    padding:.7vh 1.4vw;font-size:clamp(22px,2.3vh,26px);font-weight:700;margin:.4vh .3vw;cursor:pointer;
+    border:2px solid transparent;transition:all .2s;}
+  .chip.sel{border-color:var(--accent-dark);background:#fff;}
+  .chip.ok-endo{background:var(--accent);color:#fff;}
+  .chip.ok-exo{background:var(--amber);color:#fff;}
+  .game-fb{margin-top:1vh;font-weight:700;font-size:clamp(22px,2.3vh,27px);padding:1vh 1.2vw;border-radius:10px;min-height:3vh;}
+  .game-fb.good{background:var(--green-light);color:var(--green);}
+  .game-fb.bad{background:var(--red-light);color:var(--red);}
+  /* ── 冲击演示 ── */
+  .shock-el{opacity:0;transition:opacity .8s;}
+  .shock-el.on{opacity:1;}
+  /* ── 流程步骤 ── */
+  .flow{display:flex;gap:.8vw;flex-wrap:wrap;align-items:stretch;}
+  .step{flex:1;min-width:150px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:1.2vh .8vw;text-align:center;}
+  .step .n{font-size:clamp(26px,2.8vh,33px);font-weight:800;color:var(--accent);}
+  .step .t{font-size:clamp(22px,2.3vh,26px);font-weight:800;color:var(--ink);}
+  .step .d{font-size:clamp(22px,2.3vh,26px);color:var(--sub);}
+  .step.dim{opacity:.35;}
+  /* ── Summary 填空 ── */
+  .fill{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent-dark);color:var(--accent-dark);font-weight:800;text-align:center;}
+  .fill.done{color:var(--green);border-color:var(--green);}
+
+  /* R26: 表格加边框 */
+  #hkTable,#spTable{border-collapse:collapse;border:2px solid #343a40;border-radius:8px;overflow:hidden;}
+  #hkTable th,#spTable th{background:#e9ecef;border-bottom:2px solid #343a40;padding:.5vh .4vw;}
+  #hkTable td,#spTable td{border-bottom:1px solid #dee2e6;padding:.3vh .4vw;}
+  #hkTable tr:last-child td,#spTable tr:last-child td{border-bottom:none;}
+  /* R26: 6步文字下移+行距 */
+  #hkBox .hl,#spBox .hl{margin-top:auto;margin-bottom:.8vh;}
+  /* R26: plan 五行 */
+  .plan-row{display:flex;align-items:center;gap:1.2vw;padding:1.5vh 1.4vw;background:#fff;border-left:5px solid var(--accent);border-radius:0 10px 10px 0;font-size:clamp(28px,3.2vh,38px);font-weight:700;color:var(--ink);flex:1;}
+  .plan-row .num{font-size:clamp(34px,3.8vh,46px);color:var(--accent);min-width:1.8em;text-align:center;}
+  .plan-row .desc{font-weight:400;font-size:clamp(25px,2.9vh,33px);color:#495057;margin-left:auto;text-align:right;}
+  .hlq{color:var(--sub);font-style:italic;font-weight:400;background:var(--accent-light);}
+  /* R25: 6-step reveal — table cells fade independently */
+  #hkTable td,#spTable td{transition:opacity .35s;}
+  #hkTable td.iv,#spTable td.iv{font-weight:700;}
+  .hlq.done{color:var(--green);font-style:normal;font-weight:700;background:var(--green-light);}
+  .hlq.pending{color:var(--sub);font-style:italic;font-weight:400;background:var(--accent-light);}
+  .stepfade{transition:opacity .35s;}
+  /* stage tag on the six-step recipe */
+  .stg{display:inline-block;background:var(--accent-dark);color:#fff;border-radius:999px;
+    padding:0 .7em;font-size:clamp(20px,2vh,23px);font-weight:800;vertical-align:middle;line-height:1.5;}
+  .stg.g{background:var(--green);}
+  .fx{background:var(--accent-light);border-left:5px solid var(--accent);border-radius:0 8px 8px 0;
+    padding:.9vh 1.2vw;font-size:clamp(23px,2.6vh,30px);line-height:1.45;}
+  .fx b{color:var(--accent-dark);}
+  /* the ceteris-paribus page has room for larger type */
+  #cpBox .hl{font-size:clamp(28px,3.2vh,38px);padding:1.6vh 1.4vw;}
+
+  /* ── 导航 ── */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.2vh 2vw;background:#fff;border-top:2px solid var(--line);
+  }
+  .navbtn{
+    background:var(--accent);color:#fff;border:none;border-radius:9px;
+    font-size:clamp(22px,2.3vh,26px);font-weight:700;padding:.9vh 1.6vw;cursor:pointer;
+  }
+  .navbtn:disabled{background:#b9c9d6;cursor:not-allowed;}
+  .dots{display:flex;gap:.5vw;align-items:center;}
+  .dot{width:14px;height:14px;border-radius:50%;background:#c4d6e4;cursor:pointer;transition:background .2s,transform .2s;}
+  .dot.active{background:var(--accent);transform:scale(1.25);}
+  .pageinfo{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;}
+  .copy{font-size:clamp(22px,2.3vh,26px);color:var(--sub);font-weight:600;margin-left:1.2vw;white-space:nowrap;}
+  @media (max-width:900px){
+    .cards{flex-direction:column;}
+    .card{min-width:auto;}
+    .flow{flex-direction:column;}
+  }
+
+  .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1vw;flex:1;min-height:0;}
+  .demo-panel{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8vh 1vw;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+  .demo-panel h3{margin:0 0 .4vh;font-size:clamp(22px,2.4vh,28px);color:var(--accent-dark);text-align:center;}
+  .demo-panel svg{width:100%;height:auto;max-height:100%;flex:1;min-height:0;}
+  .demo-controls{display:flex;gap:1.5vw;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:1vh 1.2vw;flex:0 0 auto;}
+  .demo-controls label{font-size:clamp(22px,2.4vh,27px);font-weight:700;white-space:nowrap;}
+  .demo-controls input[type=range]{flex:1;min-width:12vw;accent-color:var(--accent);}
+  .demo-val{font-size:clamp(22px,2.4vh,27px);color:var(--accent-dark);font-weight:800;min-width:5.5em;text-align:right;}
+  .demo-note{font-size:clamp(20px,2.2vh,25px);color:var(--sub);line-height:1.4;margin:.3vh 0 0 0;}
+</style>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<style>.katex{font-size:1.05em;} .card .katex{font-size:1.18em;} .fx .katex-display{margin:.4em 0;} .card .katex-display{margin:.3em 0;}</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main><section class="slide cover active" id="s0">
+  <div class="tag">Economics · Enrichment</div>
+  <h1>The Method<br>of Economics</h1>
+  <div class="q">How economists <span class="accent">think</span></div>
+  <p>Models · assumptions · testing — how economic knowledge gets built</p>
+  <div class="meta">Dr. Jia · © 2026</div>
+</section>
+<section class="slide" id="s1">
+  <div class="tag">How a law is born · A physics example</div>
+  <h2>Hooke's Law — from data to a law</h2>
+  <div class="stage" style="overflow:hidden;display:flex;flex-direction:column;">
+    <div class="hl" style="margin-bottom:0.5vh;padding:0.8vh 1vw;font-size:clamp(22px,2.3vh,27px);flex:0 0 auto;">1660s, Robert Hooke: <b>"Ut tensio, sic vis"</b> — force ∝ stretch. How did he work it out? <b>Six steps</b> — each tagged with the stage of the scientific method it belongs to.</div>
+    <div style="display:flex;gap:1vw;align-items:stretch;flex:1;min-height:0;">
+      <div style="flex:0 0 33%;display:flex;flex-direction:column;gap:0.5vh;min-width:0;">
+        <div id="hkBox" style="display:flex;flex-direction:column;gap:0.5vh;"></div>
+        <div style="margin-top:auto;padding-top:0.4vh;">
+          <div style="color:var(--sub);font-style:italic;font-size:clamp(22px,2.2vh,26px);text-align:center;">↓ Text, table and graph move <b>together</b></div>
+          <div class="btnrow" style="margin-top:0.3vh;justify-content:center;">
+            <button class="btn" id="hkBtn" onclick="nextHk()">Reveal next step</button>
+            <button class="btn ghost" onclick="resetHk()">Reset</button>
+          </div>
+        </div>
+      </div>
+      <div style="flex:0 0 23%;display:flex;align-items:center;justify-content:center;min-width:0;">
+<table id="hkTable" style="font-size:clamp(22px,2.4vh,27px);margin:0;width:100%;border-collapse:collapse;">
+  <tr><th id="hkTh1" class="stepfade" style="opacity:0">F (N)</th><th id="hkTh2" class="stepfade" style="opacity:0">x (cm)</th></tr>
+  <tr><td class="iv" id="hkR1iv" style="opacity:0"></td><td id="hkR1dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="hkR2iv" style="opacity:0"></td><td id="hkR2dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="hkR3iv" style="opacity:0"></td><td id="hkR3dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="hkR4iv" style="opacity:0"></td><td id="hkR4dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="hkR5iv" style="opacity:0"></td><td id="hkR5dv" class="hlq pending" style="opacity:0"></td></tr>
+</table>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.4vh;">
+        <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0.4vh 0.4vw;">
+<svg viewBox="0 0 360 238" style="width:100%;height:100%;max-height:100%;">
+  <g id="hkAxes" class="stepfade" style="opacity:0">
+    <line x1="55" y1="210" x2="55" y2="25" stroke="#343a40" stroke-width="2.5"/>
+    <line x1="55" y1="210" x2="335" y2="210" stroke="#343a40" stroke-width="2.5"/>
+    <text x="20" y="38" font-size="18" font-weight="bold" fill="#343a40">F (N)</text>
+    <text x="200" y="229" font-size="17" font-weight="bold" fill="#343a40" text-anchor="middle">x (cm)</text>
+    <text x="47" y="223" font-size="15" fill="#5b7288" text-anchor="end">0</text>
+  </g>
+  <g id="hkD0" class="stepfade" style="opacity:0"><circle cx="55" cy="210" r="5" fill="#adb5bd"/></g>
+  <g id="hkD1" class="stepfade" style="opacity:0"><circle cx="106" cy="176" r="7" fill="#1CADE4" stroke="#fff" stroke-width="2"/><text x="106" y="156" font-size="15" fill="#5b7288" text-anchor="middle">(2, 1)</text></g>
+  <g id="hkD2" class="stepfade" style="opacity:0"><circle cx="157" cy="143" r="7" fill="#1CADE4" stroke="#fff" stroke-width="2"/><text x="157" y="123" font-size="15" fill="#5b7288" text-anchor="middle">(4, 2)</text></g>
+  <g id="hkD3" class="stepfade" style="opacity:0"><circle cx="208" cy="109" r="7" fill="#1CADE4" stroke="#fff" stroke-width="2"/><text x="208" y="89" font-size="15" fill="#5b7288" text-anchor="middle">(6, 3)</text></g>
+  <g id="hkD4" class="stepfade" style="opacity:0"><circle cx="259" cy="76" r="7" fill="#1CADE4" stroke="#fff" stroke-width="2"/><text x="259" y="56" font-size="15" fill="#5b7288" text-anchor="middle">(8, 4)</text></g>
+  <line x1="55" y1="210" x2="259" y2="76" stroke="#1CADE4" stroke-width="4" id="hkFit" class="stepfade" style="opacity:0"/>
+  <text x="225" y="150" font-size="17" font-weight="bold" fill="#0e7fae" id="hkFitLabel" class="stepfade" style="opacity:0">F = kx</text>
+  <line x1="259" y1="76" x2="309" y2="42" stroke="#1CADE4" stroke-width="4" stroke-dasharray="7 5" id="hkExt" class="stepfade" style="opacity:0"/>
+  <g id="hkPred" class="stepfade" style="opacity:0">
+    <circle cx="309" cy="42" r="11" fill="none" stroke="#1CADE4" stroke-width="2.5" opacity="0.45"/>
+    <circle cx="309" cy="42" r="7" fill="#0e7fae" stroke="#fff" stroke-width="2"/>
+    <text x="309" y="24" font-size="15" font-weight="bold" fill="#0e7fae" text-anchor="middle">10.0</text>
+  </g>
+</svg>
+        </div>
+        <div class="cap" style="text-align:center;margin:0;">F rises linearly with x → <b>F = kx</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s2">
+  <div class="tag">How a law is born · The economics twin</div>
+  <h2>The Law of Supply — same recipe, different variables</h2>
+  <div class="stage" style="overflow:hidden;display:flex;flex-direction:column;">
+    <div class="hl" style="margin-bottom:0.5vh;padding:0.8vh 1vw;font-size:clamp(22px,2.3vh,27px);flex:0 0 auto;">Now run the <b>same six steps</b> on the canteen's milk tea. Before each reveal, <b>predict the next step yourself</b>.</div>
+    <div style="display:flex;gap:1vw;align-items:stretch;flex:1;min-height:0;">
+      <div style="flex:0 0 33%;display:flex;flex-direction:column;gap:0.5vh;min-width:0;">
+        <div id="spBox" style="display:flex;flex-direction:column;gap:0.5vh;"></div>
+        <div style="margin-top:auto;padding-top:0.4vh;">
+          <div style="color:var(--sub);font-style:italic;font-size:clamp(22px,2.2vh,26px);text-align:center;">↓ Text, table and graph move <b>together</b></div>
+          <div class="btnrow" style="margin-top:0.3vh;justify-content:center;">
+            <button class="btn" id="spBtn" onclick="nextSp()">Reveal next step</button>
+            <button class="btn ghost" onclick="resetSp()">Reset</button>
+          </div>
+        </div>
+      </div>
+      <div style="flex:0 0 23%;display:flex;align-items:center;justify-content:center;min-width:0;">
+<table id="spTable" style="font-size:clamp(22px,2.4vh,27px);margin:0;width:100%;border-collapse:collapse;">
+  <tr><th id="spTh1" class="stepfade" style="opacity:0">P (¥)</th><th id="spTh2" class="stepfade" style="opacity:0">Qs (cups)</th></tr>
+  <tr><td class="iv" id="spR1iv" style="opacity:0"></td><td id="spR1dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="spR2iv" style="opacity:0"></td><td id="spR2dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="spR3iv" style="opacity:0"></td><td id="spR3dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="spR4iv" style="opacity:0"></td><td id="spR4dv" style="opacity:0"></td></tr>
+  <tr><td class="iv" id="spR5iv" style="opacity:0"></td><td id="spR5dv" class="hlq pending" style="opacity:0"></td></tr>
+</table>
+      </div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.4vh;">
+        <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0.4vh 0.4vw;">
+<svg viewBox="0 0 360 238" style="width:100%;height:100%;max-height:100%;">
+  <g id="spAxes" class="stepfade" style="opacity:0">
+    <line x1="55" y1="210" x2="55" y2="25" stroke="#343a40" stroke-width="2.5"/>
+    <line x1="55" y1="210" x2="335" y2="210" stroke="#343a40" stroke-width="2.5"/>
+    <text x="20" y="38" font-size="18" font-weight="bold" fill="#343a40">P (¥)</text>
+    <text x="200" y="229" font-size="17" font-weight="bold" fill="#343a40" text-anchor="middle">Qs (cups)</text>
+    <text x="47" y="223" font-size="15" fill="#5b7288" text-anchor="end">0</text>
+  </g>
+  <g id="spD0" class="stepfade" style="opacity:0"><circle cx="55" cy="210" r="5" fill="#adb5bd"/></g>
+  <g id="spD1" class="stepfade" style="opacity:0"><circle cx="106" cy="175" r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2"/><text x="106" y="155" font-size="15" fill="#5b7288" text-anchor="middle">(10, 8)</text></g>
+  <g id="spD2" class="stepfade" style="opacity:0"><circle cx="157" cy="140" r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2"/><text x="157" y="120" font-size="15" fill="#5b7288" text-anchor="middle">(20, 10)</text></g>
+  <g id="spD3" class="stepfade" style="opacity:0"><circle cx="208" cy="104" r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2"/><text x="208" y="84" font-size="15" fill="#5b7288" text-anchor="middle">(30, 12)</text></g>
+  <g id="spD4" class="stepfade" style="opacity:0"><circle cx="259" cy="69" r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2"/><text x="259" y="49" font-size="15" fill="#5b7288" text-anchor="middle">(40, 14)</text></g>
+  <line x1="55" y1="210" x2="259" y2="69" stroke="#2e9e6b" stroke-width="4" id="spFit" class="stepfade" style="opacity:0"/>
+  <text x="200" y="175" font-size="17" font-weight="bold" fill="#1f7a4d" id="spFitLabel" class="stepfade" style="opacity:0">Qs = 5P − 30</text>
+  <line x1="259" y1="69" x2="310" y2="34" stroke="#2e9e6b" stroke-width="4" stroke-dasharray="7 5" id="spExt" class="stepfade" style="opacity:0"/>
+  <g id="spPred" class="stepfade" style="opacity:0">
+    <circle cx="310" cy="34" r="11" fill="none" stroke="#2e9e6b" stroke-width="2.5" opacity="0.45"/>
+    <circle cx="310" cy="34" r="7" fill="#1f7a4d" stroke="#fff" stroke-width="2"/>
+    <text x="310" y="24" font-size="15" font-weight="bold" fill="#1f7a4d" text-anchor="middle">50</text>
+  </g>
+</svg>
+        </div>
+        <div class="cap" style="text-align:center;margin:0;">Qs rises as P rises → <b>$Q_s=5P-30$</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s3">
+  <div class="tag">How a law is born · Two laws, one logic</div>
+  <h2>Side by side — physics and economics</h2>
+  <div class="stage" style="overflow:hidden;">
+    <div class="hl" style="margin-bottom:1.2vh;padding:1.2vh 1.2vw;flex:0 0 auto;font-size:clamp(24px,2.8vh,31px);">Two different sciences. One <b>identical recipe</b>. That's why the lines and the predictions look the same.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;flex:1;min-height:0;align-content:stretch;align-items:stretch;">
+      <div style="background:#fff;border:3px solid #1CADE4;border-radius:14px;padding:2.2vh 1.8vw;display:flex;flex-direction:column;justify-content:center;gap:1.6vh;">
+        <p style="margin:0 0 0.4vh 0;font-weight:800;color:#0e7fae;font-size:clamp(28px,3.2vh,38px);">🔬 Hooke's Law</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>① Control:</b> same spring</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>② Change:</b> force F</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>③ Record:</b> stretch x</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>④ Fit:</b> $F=kx$ · slope = <b>k</b> (stiffness)</p>
+        <p style="margin:1.2vh 0 0 0;font-size:clamp(22px,2.6vh,29px);color:var(--sub);font-style:italic;">Same shape, every time you stretch a spring.</p>
+      </div>
+      <div style="background:#fff;border:3px solid #2e9e6b;border-radius:14px;padding:2.2vh 1.8vw;display:flex;flex-direction:column;justify-content:center;gap:1.6vh;">
+        <p style="margin:0 0 0.4vh 0;font-weight:800;color:#1f7a4d;font-size:clamp(28px,3.2vh,38px);">📈 Law of Supply</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>① Control:</b> ceteris paribus</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>② Change:</b> price P</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>③ Record:</b> quantity Qs</p>
+        <p style="margin:0;font-size:clamp(24px,2.9vh,32px);line-height:1.7;"><b>④ Fit:</b> $Q_s=5P-30$ · slope = <b>5</b> (sensitivity)</p>
+        <p style="margin:1.2vh 0 0 0;font-size:clamp(22px,2.6vh,29px);color:var(--sub);font-style:italic;">Same shape, every time the canteen raises a price.</p>
+      </div>
+    </div>
+    <div class="hl amber" style="margin-top:1vh;padding:1.1vh 1.2vw;flex:0 0 auto;font-size:clamp(24px,2.8vh,31px);">Different science, <b>same logic</b>. From <b>clean data</b> to a <b>straight line</b> to a <b>law</b> — this is how knowledge is built.</div>
+  </div>
+</section>
+<section class="slide" id="s4">
+  <div class="tag">Scientific method · Five steps</div>
+  <h2>Economics as a social science</h2>
+  <div class="stage" style="overflow-x:hidden;overflow-y:auto;">
+    <p class="qtext">You just ran the full cycle on the canteen's milk tea: change price → record quantity supplied → plot points → fit a line → predict → test. Every step you took belongs to one of <b>five stages</b>. Press Next to light them up:</p>
+    <div class="flow">
+      <div class="step dim" id="st0" style="cursor:pointer;"><div class="n">1</div><div class="t">Observe</div><div class="d">a higher price, more cups offered</div></div>
+      <div class="step dim" id="st1" style="cursor:pointer;"><div class="n">2</div><div class="t">Hypothesize</div><div class="d">a guess about the cause</div></div>
+      <div class="step dim" id="st2" style="cursor:pointer;"><div class="n">3</div><div class="t">Assume</div><div class="d">simplify: ceteris paribus</div></div>
+      <div class="step dim" id="st3" style="cursor:pointer;"><div class="n">4</div><div class="t">Test</div><div class="d">compare with evidence</div></div>
+      <div class="step dim" id="st4" style="cursor:pointer;"><div class="n">5</div><div class="t">Refine</div><div class="d">accept, reject, or refine</div></div>
+    </div>
+    <div id="smBox" style="margin-top:1vh;display:flex;flex-direction:column;justify-content:center;flex:1 1 auto;min-height:0;">
+      <div class="cap" style="text-align:center;">Each stage below is the milk-tea example in the language of the scientific method.</div>
+    </div>
+  </div>
+  <div class="btnrow side">
+    <button class="btn" id="smBtn" onclick="nextSm()">Next step</button>
+    <button class="btn ghost" onclick="resetSm()">Reset</button>
+  </div>
+</section>
+<section class="slide" id="s5">
+  <div class="tag">Scientific method · Hypothesis, evidence &amp; P vs N</div>
+  <h2>Hypotheses must be testable — and tested by evidence</h2>
+  <div class="stage" style="overflow:hidden;display:flex;flex-direction:column;gap:1vh;">
+    <div class="hl" style="padding:.8vh 1vw;font-size:clamp(23px,2.5vh,29px);">
+      A hypothesis is an <b>if…then… prediction</b>. It must be <b>falsifiable</b> — data can prove it wrong.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card win" style="padding:1.5vh 1.2vw;">
+        <p style="margin:0;font-size:clamp(24px,2.7vh,32px);font-weight:800;color:var(--accent-dark);">✓ Testable hypothesis</p>
+        <p style="margin:.5vh 0 0 0;font-size:clamp(22px,2.5vh,28px);line-height:1.6;">"<b>If the price of milk tea rises, then the canteen offers more cups.</b>"<br/>→ Check the receipts. Data can confirm or refute it.</p>
+      </div>
+      <div class="card lose" style="padding:1.5vh 1.2vw;">
+        <p style="margin:0;font-size:clamp(24px,2.7vh,32px);font-weight:800;color:#c00;">✗ Not testable</p>
+        <p style="margin:.5vh 0 0 0;font-size:clamp(22px,2.5vh,28px);line-height:1.6;">"<b>The government should cut taxes.</b>"<br/>→ No data can test a value judgment.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card win">
+        <h3>Positive — what IS</h3>
+        <p>"Unemployment is 5%." · "Sales doubled after BOGO."</p>
+      </div>
+      <div class="card warn">
+        <h3>Normative — what SHOULD BE</h3>
+        <p>"Govt SHOULD cut taxes." · "Canteen SHOULD keep deal."</p>
+      </div>
+    </div>
+    <div class="hl green">Evidence decides: if the data match the prediction we <b>accept it for now</b>; if they don't, we <b>reject or refine</b> it.</div>
+  </div>
+</section>
+<section class="slide" id="s6">
+  <div class="tag">Scientific method · Test the claim</div>
+  <h2>Can data prove it wrong?</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.2vh;overflow:hidden;">
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);padding:.9vh 1.2vw;">A claim is <b>falsifiable</b> when you can say what evidence would prove it wrong. Vague words and "<b>should</b>" fail this test. Decide for each claim:</div>
+    <div id="fbQ" class="qtext" style="font-size:clamp(28px,3.2vh,36px);padding:1.6vh 1.4vw;background:var(--accent-light);border-radius:10px;"></div>
+    <div class="btnrow" id="fbBtns" style="justify-content:flex-start;gap:1.2vw;">
+      <button class="btn green" onclick="fbAnswer(1)">✓ Falsifiable</button>
+      <button class="btn red" onclick="fbAnswer(0)">✗ Not testable / vague</button>
+    </div>
+    <div class="game-fb" id="fbFb" style="min-height:7vh;font-size:clamp(24px,2.6vh,30px);"></div>
+    <div class="btnrow" style="margin-top:auto;">
+      <button class="btn" id="fbNextBtn" onclick="fbNext()" style="display:none;">Next claim →</button>
+      <button class="btn ghost" onclick="fbRestart()">Restart</button>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s7">
+  <div class="tag">Models · What a model is</div>
+  <h2>A model is a map, not the territory</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.4vh;justify-content:center;">
+    <div class="hl" style="font-size:clamp(26px,2.9vh,34px);padding:1.2vh 1.4vw;">A model is a <b>simplified representation</b> of reality. It leaves detail out on purpose, so the relationship you care about stands out.</div>
+    <div class="cards" style="gap:1.4vw;">
+      <div class="card" style="padding:2.4vh 1.5vw;"><h3>Like a map</h3><p>A simplified representation — it omits detail to show what matters.</p></div>
+      <div class="card" style="padding:2.4vh 1.5vw;"><h3>Its form</h3><p>Relationships between variables — shown as <b>diagrams or equations</b>.</p></div>
+      <div class="card" style="padding:2.4vh 1.5vw;"><h3>An example</h3><p>The <b>supply-demand model</b> — our map of the milk-tea market.</p></div>
+    </div>
+    <div class="hl amber" style="font-size:clamp(25px,2.8vh,32px);padding:1.2vh 1.4vw;">A good model is <b>simple enough to use</b>, yet rich enough to <b>predict</b>.</div>
+    <div class="hl amber" style="font-size:clamp(24px,2.7vh,31px);text-align:center;padding:1.2vh 1.4vw;margin-top:auto;">
+      "All models are <b>wrong</b>, but some are <b>useful</b>."
+      <span style="display:block;margin-top:.3vh;font-size:clamp(22px,2.4vh,27px);color:var(--sub);font-style:italic;">— George E. P. Box, statistician (1976)</span>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s8">
+  <div class="tag">Models · Purpose and precision</div>
+  <h2>Models describe, explain and predict — at three levels of claim</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1vh;justify-content:center;">
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);padding:.9vh 1.3vw;">Ask <b>what a model is for</b>, then ask <b>how strongly its claims are tested</b>.</div>
+    <div class="cards" style="gap:1.2vw;">
+      <div class="card" style="padding:1.8vh 1.4vw;">
+        <h3>Descriptive models</h3>
+        <p><b>Job:</b> show connections without explaining why — the PPC, the circular flow diagram.</p>
+        <p><b>Cannot:</b> say what happens when one variable changes.</p>
+      </div>
+      <div class="card" style="padding:1.8vh 1.4vw;">
+        <h3>Theoretical models</h3>
+        <p><b>Job:</b> explain and predict — supply and demand under ceteris paribus.</p>
+        <p><b>Cannot:</b> escape its assumptions; change them and the answer may change.</p>
+      </div>
+    </div>
+    <div class="hl" style="font-size:clamp(23px,2.6vh,30px);padding:.8vh 1.3vw;">Claims come in three strengths — <b>not synonyms</b>:</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;">
+      <div class="card warn" style="padding:1.6vh 1.2vw;"><h3>1 · Hypothesis</h3><p>An educated guess about <b>one</b> cause-effect link.</p></div>
+      <div class="card warn" style="padding:1.6vh 1.2vw;"><h3>2 · Theory</h3><p>A general explanation built from <b>several tested hypotheses</b>.</p></div>
+      <div class="card warn" style="padding:1.6vh 1.2vw;"><h3>3 · Law</h3><p>A concise, widely valid relationship — the <b>law of demand</b>.</p></div>
+    </div>
+    <div class="hl amber" style="font-size:clamp(23px,2.6vh,30px);padding:.8vh 1.3vw;">Same economy, different purpose: a road map is not a weather forecast.</div>
+  </div>
+</section>
+<section class="slide" id="s9" style="padding:.6vh .8vw .4vh;">
+  <div class="stage" style="display:flex;flex-direction:column;gap:.6vh;overflow:hidden;margin:0;">
+    <div class="cap" style="text-align:center;font-size:clamp(21px,2.3vh,26px);padding:.3vh 1vw;">With $U=xy$ and budget $Px+y=I$: drag price and income, watch the optimum move, and see each price–quantity pair build the <b>downward</b> demand curve.</div>
+    <div class="demo-grid">
+      <div class="demo-panel">
+        <h3>Normal good · budget line and chosen bundle</h3>
+        <svg id="aEq" viewBox="0 0 500 340"></svg>
+      </div>
+      <div class="demo-panel">
+        <h3>Derived demand curve</h3>
+        <svg id="aD" viewBox="0 0 500 340"></svg>
+      </div>
+    </div>
+    <div class="demo-controls">
+      <label for="aP">Price P</label>
+      <input type="range" id="aP" min="1.5" max="8" step="0.1" value="5">
+      <span class="demo-val" id="aPv">¥5.0</span>
+      <label for="aI">Income I</label>
+      <input type="range" id="aI" min="70" max="180" step="5" value="100">
+      <span class="demo-val" id="aIv">¥100</span>
+      <button class="btn ghost" onclick="demoReset('a')">Reset</button>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s10" style="padding:.6vh .8vw .4vh;">
+  <div class="stage" style="display:flex;flex-direction:column;gap:.6vh;overflow:hidden;margin:0;">
+    <div class="cap" style="text-align:center;font-size:clamp(21px,2.3vh,26px);padding:.3vh 1vw;">Now $U=(x+0.14y-16)^{0.2}y^{0.8}$ and the staple sits in the <b>inferior</b> region: the income effect beats the substitution effect, so higher price can mean <b>more</b> of it.</div>
+    <div class="demo-grid">
+      <div class="demo-panel">
+        <h3>Giffen staple · budget line and chosen bundle</h3>
+        <svg id="bEq" viewBox="0 0 500 340"></svg>
+      </div>
+      <div class="demo-panel">
+        <h3>Derived demand curve</h3>
+        <svg id="bD" viewBox="0 0 500 340"></svg>
+      </div>
+    </div>
+    <div class="demo-controls">
+      <label for="bP">Price P</label>
+      <input type="range" id="bP" min="4" max="5.5" step="0.05" value="4.5">
+      <span class="demo-val" id="bPv">¥4.5</span>
+      <label for="bI">Income I</label>
+      <input type="range" id="bI" min="95" max="105" step="1" value="100">
+      <span class="demo-val" id="bIv">¥100</span>
+      <button class="btn ghost" onclick="demoReset('b')">Reset</button>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s11">
+  <div class="tag">Models · Bold assumptions</div>
+  <h2>Krugman's interstellar trade: serious logic, absurd question</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.2vh;">
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);padding:.9vh 1.2vw;">A "ridiculous" question, answered with serious logic: near light speed, <b>whose clock discounts goods in transit</b>?</div>
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:1.2vw;flex:1;min-height:0;">
+      <div class="card" style="padding:2vh 1.5vw;display:flex;flex-direction:column;justify-content:center;">
+        <h3>Setup in symbols</h3>
+        <div class="fx">$$\beta=\frac{v}{c},\qquad \gamma=\frac{1}{\sqrt{1-\beta^2}},\qquad t=\frac{L}{v},\qquad t_{\rm ship}=\frac{t}{\gamma}$$</div>
+        <p><b>Assumptions.</b>
+    <p class="demo-note">L is the one-way distance; the ship records less time than the planets by the factor γ.</p> Two planets in one inertial frame; ships at a sizeable fraction of $c$; free competition; general relativity set aside.</p>
+        <div class="fx">$$\text{value at destination}\ \geq\ \text{initial cost}\,(1+r)^{t}$$</div>
+        <p class="cap" style="font-size:clamp(20px,2.2vh,25px);margin:0;">The exponent uses planetary time $t$, not ship time $t_{\rm ship}$.</p>
+      </div>
+      <div class="card" style="padding:2vh 1.5vw;display:flex;flex-direction:column;justify-content:center;">
+        <h3>What falls out</h3>
+        <p style="font-size:clamp(24px,2.7vh,31px);line-height:1.6;"><b>1 · Interest clock.</b> Interest on goods in transit is charged using clocks in the <b>common planetary frame</b>.</p>
+        <p style="font-size:clamp(24px,2.7vh,31px);line-height:1.6;"><b>2 · Interest rates.</b> With assets held on both planets, competition forces $r_{\rm Earth}=r_{\rm planet}$.</p>
+        <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);padding:1vh 1.2vw;margin-top:auto;">Krugman called these "two useless but true theorems". Change the world, keep the logic, see which results survive.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s12">
+  <div class="tag">Models · A fresh example</div>
+  <h2>New paper: faster travel can reduce welfare</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.4vh;">
+    <div class="hl" style="font-size:clamp(23px,2.6vh,30px);padding:.6vh 1.1vw;">Gernot Sieg (2027), <b>"The economics of reunion: When faster travel reduces welfare"</b>, <i>Economics Letters</i> 271: 113385.</div>
+    <div class="fx">$$\beta=\frac{v}{c},\quad \gamma=\frac{1}{\sqrt{1-\beta^2}},\quad t_E=\frac{D}{\beta c},\quad t_S=\frac{t_E}{\gamma}$$</div>
+    <p class="demo-note">$D$ is round-trip distance; $\gamma$ makes ship time shorter than Earth time &mdash; faster ship, bigger clock gap.</p>
+    <div class="fx">$$\Delta=t_E-t_S,\qquad R=T-t_E,\qquad U(R,\Delta)=R-\frac{\Delta}{\theta}$$</div>
+    <p class="demo-note">$\Delta$ = age gap at reunion, $R$ = time left together. Utility likes $R$, dislikes $\Delta$; $\theta$ is tolerated age gap per extra year together.</p>
+    <div class="fx">$$\frac{dR}{d\Delta}=\frac{1}{\gamma-1}=\frac{1}{\theta}\ \Longrightarrow\ \gamma^*=1+\theta,\qquad \beta^*=\sqrt{1-\frac{1}{(1+\theta)^2}}$$</div>
+    <p class="demo-note">Low speed: one more year of $\Delta$ buys years of $R$. Near $c$ it buys little; below $\theta$, slowing down is better.</p>
+    <table style="border-collapse:collapse;border:2px solid #343a40;margin:0 auto;font-size:clamp(20px,2.2vh,25px);">
+      <tr style="background:#e9ecef;"><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">$\theta$</th><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">$v/c$</th><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">Earth</th><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">Ship</th><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">Gap</th><th style="padding:.2vh .6vw;border-bottom:2px solid #343a40;">Together</th></tr>
+      <tr><td style="padding:.2vh .6vw;">0.25</td><td style="padding:.2vh .6vw;">0.600</td><td style="padding:.2vh .6vw;">13.33</td><td style="padding:.2vh .6vw;">10.67</td><td style="padding:.2vh .6vw;">2.67</td><td style="padding:.2vh .6vw;">6.67</td></tr>
+      <tr><td style="padding:.2vh .6vw;">1.00</td><td style="padding:.2vh .6vw;">0.866</td><td style="padding:.2vh .6vw;">9.24</td><td style="padding:.2vh .6vw;">4.62</td><td style="padding:.2vh .6vw;">4.62</td><td style="padding:.2vh .6vw;">10.76</td></tr>
+      <tr><td style="padding:.2vh .6vw;">4.00</td><td style="padding:.2vh .6vw;">0.980</td><td style="padding:.2vh .6vw;">8.16</td><td style="padding:.2vh .6vw;">1.63</td><td style="padding:.2vh .6vw;">6.53</td><td style="padding:.2vh .6vw;">11.84</td></tr>
+    </table>
+    <div class="cap" style="text-align:center;font-size:clamp(20px,2.2vh,25px);">Example: $D=8$ light-years, $T=20$ years. Small $\theta$ &rarr; slower optimal ship; large $\theta$ &rarr; faster.</div>
+    <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);padding:.6vh 1.1vw;">One change &rarr; two consequences &rarr; one choice. <b>Adding</b> a fast option beats replacing the slow one.</div>
+  </div>
+</section>
+<section class="slide" id="s13">
+  <div class="tag">Models · Borrowing structure from physics</div>
+  <h2>The gravity model of trade borrows Newton's equation</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:.8vh;">
+    <div class="fx">$$F=G\frac{M_1M_2}{d^2}\quad\longrightarrow\quad X_{ij}=A\,\frac{Y_iY_j}{t_{ij}}$$</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;">
+      <div class="card" style="padding:1.4vh 1.2vw;"><h3>Borrow the form</h3><p><b>Mass &rarr; economic size</b> $Y_i$, <b>distance &rarr; trade cost</b> $t_{ij}$, <b>force &rarr; trade flow</b> $X_{ij}$. Bigger economies trade more; farther apart, less.</p></div>
+      <div class="card" style="padding:1.4vh 1.2vw;"><h3>Estimable version</h3><div class="fx">$$\ln X_{ij}=b_0+b_1\ln Y_i+b_2\ln Y_j+b_3\ln t_{ij}$$</div><p class="cap" style="font-size:clamp(20px,2.2vh,25px);margin:0;">Signs predicted: $b_1,b_2>0$, $b_3<0$.</p></div>
+    </div>
+    <table style="border-collapse:collapse;border:2px solid #343a40;margin:0 auto;font-size:clamp(20px,2.2vh,25px);">
+      <tr style="background:#e9ecef;"><th style="padding:.25vh .7vw;border-bottom:2px solid #343a40;">Empirical check</th><th style="padding:.25vh .7vw;border-bottom:2px solid #343a40;">Result</th></tr>
+      <tr><td style="padding:.25vh .7vw;">Tinbergen (1962), P&ouml;yh&ouml;nen (1963)</td><td style="padding:.25vh .7vw;">Signs as predicted: GDP up &rarr; trade up; distance up &rarr; trade down.</td></tr>
+      <tr><td style="padding:.25vh .7vw;">Kazakhstan bilateral-trade study</td><td style="padding:.25vh .7vw;">GDP elasticity $\approx 0.7$ &mdash; a 1% GDP rise is associated with about 0.7% more trade.</td></tr>
+      <tr><td style="padding:.25vh .7vw;">Anderson &amp; van Wincoop (2003)</td><td style="padding:.25vh .7vw;">Rigorous theoretical foundation; "multilateral resistance" added.</td></tr>
+      <tr><td style="padding:.25vh .7vw;">Klaassen &amp; Teulings (2017)</td><td style="padding:.25vh .7vw;">Real-gravity equation explains <b>64&ndash;70%</b> of third-country effects (18 OECD countries, 1965&ndash;2011).</td></tr>
+    </table>
+    <div class="hl amber" style="font-size:clamp(22px,2.5vh,29px);padding:.8vh 1.1vw;margin-top:auto;">Later versions add common language, borders and currency. The analogy is only a start: write the relation, test it, refine it.</div>
+  </div>
+</section>
+<section class="slide" id="s14">
+  <div class="tag">Models · The takeaway</div>
+  <h2>Modelling is rigorous logic expressed in mathematics</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1.2vh;">
+    <div class="hl" style="font-size:clamp(25px,2.8vh,32px);padding:1vh 1.2vw;">A model is not a diagram to memorise. It is a <b>machine for reasoning</b>: if the assumptions hold, the conclusion must follow.</div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><div class="t">Ask</div><div class="d">choose the question</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Assume</div><div class="d">state what is held fixed</div></div>
+      <div class="step"><div class="n">3</div><div class="t">Deduce</div><div class="d">math makes the logic exact</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Compare</div><div class="d">data may force a revision</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1vw;flex:1;">
+      <div class="card" style="padding:2vh 1.4vw;"><h3>Be bold in the questions</h3><p>A spring, a canteen, Newton's gravity, relativity, science fiction &mdash; all became economic models here. The source of an idea does not matter; the logic does.</p></div>
+      <div class="card" style="padding:2vh 1.4vw;"><h3>Be strict in the reasoning</h3><p>Mathematics is the tool that makes an argument precise and checkable. Be humble before the data: the Giffen case revised the model rather than ending it.</p></div>
+    </div>
+    <div class="hl amber" style="font-size:clamp(24px,2.7vh,31px);text-align:center;padding:1vh 1.2vw;">Bold in assumptions. Strict in logic. Humble before data.</div>
+    <div class="cap" style="text-align:center;font-size:clamp(20px,2.2vh,25px);">Sources: Krugman (1978); Tinbergen (1962), P&ouml;yh&ouml;nen (1963), Anderson &amp; van Wincoop (2003); Jensen &amp; Miller (2008); Sieg (2027).</div>
+  </div>
+</section>
+<section class="slide" id="s15">
+  <div class="tag">Models · Live model · Interactive lab</div>
+  <h2>Endogenous or exogenous?</h2>
+  <div class="lab" style="display:flex;flex-direction:row;gap:1vw;align-items:stretch;min-height:0;overflow:hidden;">
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;"><div class="lab-head">
+      <div class="lab-title">Variable Classifier</div>
+      <span style="font-weight:700;color:var(--sub);font-size:clamp(22px,2.3vh,26px);">Solved <span id="eeScore" style="color:var(--accent-dark);font-weight:800;">0</span> / 8</span>
+    </div>
+    <div class="lab-desc">
+      In the <b>supply-demand model</b>: <b>endogenous</b> variables are determined <b>inside</b> the model — the model explains them. <b>Exogenous</b> variables come from <b>outside</b> — taken as given. Click a variable, then classify it!
+    </div>
+    <div id="eeChips"></div>
+    <div class="btnrow" style="margin-top:1vh;">
+      <button class="btn" onclick="eeAnswer('endo')">⬤ Endogenous</button>
+      <button class="btn ghost" onclick="eeAnswer('exo')">◌ Exogenous</button>
+      <button class="btn ghost" onclick="eeRestart()">Restart</button>
+    </div>
+    <div class="game-fb" id="eeFb"></div></div>
+    <div style="flex:0 0 33%;min-width:0;display:flex;flex-direction:column;gap:0.7vh;">
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0.6vh 0.5vw;overflow:hidden;">
+<svg viewBox="0 0 300 220" style="width:100%;height:auto;max-height:100%;">
+  <rect x="0" y="0" width="300" height="220" fill="#f8f9fa" rx="8"/>
+  <line x1="45" y1="20" x2="45" y2="190" stroke="#343a40" stroke-width="2.5"/>
+  <line x1="45" y1="190" x2="280" y2="190" stroke="#343a40" stroke-width="2.5"/>
+  <text x="18" y="35" font-size="17" font-weight="bold" fill="#343a40">P</text>
+  <text x="260" y="210" font-size="17" font-weight="bold" fill="#343a40">Q</text>
+  <line x1="65" y1="50" x2="250" y2="170" stroke="#1CADE4" stroke-width="4"/>
+  <text x="85" y="72" font-size="18" font-weight="bold" fill="#1CADE4">D</text>
+  <line x1="65" y1="170" x2="250" y2="50" stroke="#2e9e6b" stroke-width="4"/>
+  <text x="225" y="68" font-size="18" font-weight="bold" fill="#2e9e6b">S</text>
+  <circle cx="157" cy="110" r="7" fill="#d9534f"/>
+  <text x="172" y="118" font-size="17" font-weight="bold" fill="#d9534f">E</text>
+</svg>
+      </div>
+      <div style="font-size:clamp(22px,2.3vh,26px);line-height:1.45;">
+        <div><span style="color:#d9534f;font-weight:800;">Endogenous</span> — solved <b>inside</b>: <b>P*, Q*</b></div>
+        <div><span style="color:#2e9e6b;font-weight:800;">Exogenous</span> — given from <b>outside</b>: <b>income, weather</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s16">
+  <div class="tag">Models · Real-world complexity</div>
+  <h2>Real-world models can be very complex</h2>
+  <div class="stage">
+    <div class="hl">Our canteen model has <b>two curves</b>. A central bank's model runs <b>hundreds of equations</b> — but it is still a <b>map</b>, not the economy itself.</div>
+    <div class="cards">
+      <div class="card"><h3>🧩 Hundreds of variables</h3><p>GDP, inflation, unemployment, exchange rates, interest rates, house prices…</p></div>
+      <div class="card"><h3>🔁 Feedback loops</h3><p>Wages → spending → demand → jobs → wages — every link loops back.</p></div>
+      <div class="card"><h3>🌐 Open economy</h3><p>Exports, imports and capital flows respond to every policy change.</p></div>
+      <div class="card"><h3>💻 Solved by supercomputers</h3><p>DSGE models (dynamic stochastic general equilibrium) run thousands of "what-if" scenarios — the next page opens one up.</p></div>
+    </div>
+    <div class="s-foot">
+      <div class="hl amber">Why learn simple models first? <b>Simple models build intuition; complex models make predictions.</b> You need the map before the territory.</div>
+    </div>
+  </div>
+</section>
+<section class="slide" id="s17">
+  <div class="tag">Models · DSGE, in plain English</div>
+  <h2>DSGE: a whole-economy model in motion</h2>
+  <div class="stage" style="display:flex;flex-direction:column;gap:1vh;">
+    <div class="hl" style="font-size:clamp(24px,2.7vh,31px);padding:.9vh 1.2vw;"><b>Dynamic · Stochastic · General Equilibrium</b> — central banks link hundreds of equations to forecast the whole economy and test policy.</div>
+    <div class="cards" style="gap:.9vw;">
+      <div class="card" style="padding:1.6vh 1.2vw;"><h3>Dynamic</h3><p>Time matters. Today's choices change tomorrow's capital, debt and jobs — the model runs forward period by period.</p></div>
+      <div class="card" style="padding:1.6vh 1.2vw;"><h3>Stochastic</h3><p>Random shocks hit the system: a new technology, an oil-price jump, a pandemic, a surprise policy move.</p></div>
+      <div class="card" style="padding:1.6vh 1.2vw;"><h3>General</h3><p>All markets are linked and solved together — goods, labour, money and bonds. A change in one reaches the others.</p></div>
+      <div class="card" style="padding:1.6vh 1.2vw;"><h3>Equilibrium</h3><p>Households and firms optimise given prices; prices adjust until everyone's plans are consistent.</p></div>
+    </div>
+    <div class="flow" style="margin-top:.4vh;">
+      <div class="step"><div class="n">1</div><div class="t">Agents</div><div class="d">households, firms, banks, central bank</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Equations</div><div class="d">tastes, technology, budgets, policy rules</div></div>
+      <div class="step"><div class="n">3</div><div class="t">Shocks</div><div class="d">random events hit the system</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Solve</div><div class="d">find consistent prices and quantities</div></div>
+      <div class="step"><div class="n">5</div><div class="t">Simulate</div><div class="d">"what if" rates or taxes changed?</div></div>
+    </div>
+    <div class="hl amber" style="font-size:clamp(23px,2.6vh,30px);padding:1vh 1.2vw;margin-top:auto;">Why it is hard: hundreds of variables and feedback loops, expectations about the future, and assumptions such as <b>rational expectations</b> and a <b>representative agent</b>. Results depend on calibration — it is still a <b>map, not the territory</b>.</div>
+  </div>
+</section>
+<section class="slide cover" id="s18">
+  <div class="tag">To be continued</div>
+  <h1>Next lesson</h1>
+  <div class="stage" style="max-width:80%;margin:2vh auto 0;background:rgba(255,255,255,.96);border-radius:14px;padding:2.2vh 2vw;box-shadow:0 6px 20px rgba(0,0,0,.18);">
+    <p style="color:var(--accent-dark);font-size:clamp(26px,3vh,36px);font-weight:800;margin:0 0 .8vh 0;">How economists analyse real data</p>
+    <p style="color:#343a40;font-size:clamp(23px,2.5vh,29px);margin:0;line-height:1.5;">GDP, inflation and unemployment — what the numbers mean, how they are measured, and where they can mislead. We built the models; next we learn to <b>read the data</b>.</p>
+  </div>
+  <div class="q" style="margin-top:3vh;">From models to measurement.</div>
+  <div class="meta" style="position:static;text-align:center;margin-top:2vh;color:rgba(255,255,255,.85);">Thank you! · Dr. Jia · © 2026</div>
+</section></main>
+
+<!-- ═══════════ 底部导航 ═══════════ -->
+<nav>
+  <button class="navbtn" id="prevBtn" onclick="gotoSlide(cur-1)" disabled>&larr; Prev</button>
+  <div class="dots" id="dots"></div>
+  <div class="pageinfo" id="pageinfo">1 / 19</div>
+  <div class="copy">© 2026 Dr. Jia</div>
+  <button class="navbtn" id="nextBtn" onclick="gotoSlide(cur+1)">Next &rarr;</button>
+</nav>
+
+<script>
+/* ═══════════ 翻页 ═══════════ */
+const slides = document.querySelectorAll(".slide");
+const TOTAL = slides.length;
+let cur = 0;
+function gotoSlide(i){
+  if(i < 0 || i >= TOTAL) return;
+  slides[cur].classList.remove("active");
+  cur = i;
+  slides[cur].classList.add("active");
+  document.getElementById("progress").style.width = ((cur+1)/TOTAL*100) + "%";
+  document.getElementById("prevBtn").disabled = (cur === 0);
+  document.getElementById("nextBtn").disabled = (cur === TOTAL-1);
+  document.getElementById("pageinfo").textContent = (cur+1) + " / " + TOTAL;
+  document.querySelectorAll(".dot").forEach((d,di)=>d.classList.toggle("active", di===cur));
+  location.hash = cur;
+}
+const dotsBox = document.getElementById("dots");
+for(let i=0;i<TOTAL;i++){
+  const d = document.createElement("div");
+  d.className = "dot" + (i===0?" active":"");
+  d.onclick = ()=>gotoSlide(i);
+  dotsBox.appendChild(d);
+}
+
+/* ═══════════ 通用分步工具 ═══════════ */
+function makeStepper(btnId, boxId, items, replace){
+  let idx = -1;
+  const btn = document.getElementById(btnId), box = document.getElementById(boxId);
+  function next(){
+    idx++;
+    if(idx >= items.length){ btn.disabled = true; btn.textContent = "All shown ✓"; return; }
+    if(replace) box.innerHTML = "";
+    const d = document.createElement("div");
+    d.innerHTML = items[idx];
+    box.appendChild(d);
+    if(idx === items.length-1){ btn.disabled = true; btn.textContent = "All shown ✓"; }
+  }
+  function reset(){
+    idx = -1; box.innerHTML = "";
+    btn.disabled = false; btn.textContent = btn.dataset.label;
+  }
+  btn.dataset.label = btn.textContent;
+  return { next, reset };
+}
+/* ceteris paribus stepper moved to "The Method of Economics - Set Aside.html" */
+
+/* ═══════════ P6 科学方法分步（逐条替换） ═══════════ */
+const SM = [
+  { h: `<div class="hl" style="padding:1.4vh 1.4vw;font-size:clamp(28px,3.2vh,38px);"><b>① Observe</b> — at ¥8 the canteen offered 10 cups; at ¥14, it offered 40. <b>Why?</b></div>` },
+  { h: `<div class="hl" style="padding:1.4vh 1.4vw;font-size:clamp(28px,3.2vh,38px);"><b>② Hypothesize</b> — a guess: "when the price is higher, the canteen offers <b>more</b> cups."</div>` },
+  { h: `<div class="hl" style="padding:1.4vh 1.4vw;font-size:clamp(28px,3.2vh,38px);"><b>③ Assume</b> — ceteris paribus: the price of tea leaves, the weather and rival shops all stay unchanged.</div>` },
+  { h: `<div class="hl" style="padding:1.4vh 1.4vw;font-size:clamp(28px,3.2vh,38px);"><b>④ Test</b> — check the receipts: at ¥16, did the canteen really offer <b>50 cups</b>?</div>` },
+  { h: `<div class="hl green" style="padding:1.4vh 1.4vw;font-size:clamp(28px,3.2vh,38px);"><b>⑤ Refine</b> — the data fit? Keep the guess; if not, revise it. Tested relationships like this are what the <b>demand &amp; supply model</b> is built from.</div>` }
+];
+let smI = -1;
+function smApply(){
+  for(let i=0;i<5;i++) document.getElementById("st" + i).classList.toggle("dim", i > smI);
+  document.getElementById("smBox").innerHTML = smI < 0
+    ? '<div class="cap" style="text-align:center;">Each stage below is the milk-tea example in the language of the scientific method.</div>'
+    : SM[smI].h;
+  const btn = document.getElementById("smBtn");
+  btn.disabled = (smI >= SM.length - 1);
+  btn.textContent = (smI >= SM.length - 1) ? "All shown ✓" : "Next step";
+}
+function nextSm(){
+  if(smI >= SM.length - 1) return;
+  smI++;
+  smApply();
+}
+function resetSm(){
+  smI = -1;
+  smApply();
+}
+function smJump(i){
+  smI = i - 1;
+  smApply();
+}
+for(let i=0;i<5;i++) document.getElementById("st" + i).onclick = ()=>smJump(i);
+
+/* ═══════════ Falsifiability practice ═══════════ */
+const FALS = [
+  { q: "If the canteen raises milk-tea prices by ¥2, cups sold will fall by 20%.", a: 1, why: "A precise prediction — receipts before and after can refute it." },
+  { q: "The government should cut taxes.", a: 0, why: "\"Should\" is a value judgment. No observation can make it false." },
+  { q: "Unemployment is 5% this year.", a: 1, why: "A factual claim you can check against statistics. Testable — but descriptive, not causal." },
+  { q: "There are too many cars on the roads.", a: 0, why: "\"Too many\" is vague. Set a threshold first, e.g. over 10,000 cars an hour." },
+  { q: "An extra hour of revision each week raises exam scores.", a: 1, why: "A clear cause-effect prediction that grades can contradict." },
+  { q: "Life was better before smartphones.", a: 0, why: "\"Better\" is a value judgment with no measurable definition." }
+];
+let fbI = -1, fbScore = 0, fbDone = false;
+function fbShow(){
+  const q = FALS[fbI];
+  document.getElementById("fbQ").textContent = "Claim " + (fbI+1) + " / " + FALS.length + " · " + q.q;
+  const fb = document.getElementById("fbFb");
+  fb.textContent = ""; fb.className = "game-fb";
+  document.getElementById("fbNextBtn").style.display = "none";
+  document.getElementById("fbNextBtn").textContent = "Next claim →";
+  Array.from(document.getElementById("fbBtns").children).forEach(b=>{ b.disabled = false; b.style.outline = ""; });
+  fbDone = false;
+}
+function fbAnswer(pick){
+  if(fbDone) return;
+  fbDone = true;
+  const q = FALS[fbI], fb = document.getElementById("fbFb");
+  Array.from(document.getElementById("fbBtns").children).forEach(b=>{
+    b.disabled = true;
+    if((b.textContent.indexOf("Falsifiable") >= 0) === !!q.a) b.style.outline = "4px solid var(--green)";
+    else if((pick === 1) === (b.textContent.indexOf("Falsifiable") >= 0)) b.style.outline = "4px solid var(--red)";
+  });
+  if(pick === q.a){
+    fbScore++;
+    fb.className = "game-fb good";
+    fb.innerHTML = "✓ Falsifiable — " + q.why;
+  } else {
+    fb.className = "game-fb bad";
+    fb.innerHTML = "✗ It is " + (q.a ? "falsifiable" : "not testable as written") + " — " + q.why;
+  }
+  const nxt = document.getElementById("fbNextBtn");
+  nxt.style.display = "inline-block";
+  if(fbI === FALS.length - 1) nxt.textContent = "See result";
+}
+function fbNext(){
+  fbI++;
+  if(fbI >= FALS.length){
+    const fb = document.getElementById("fbFb");
+    fb.className = "game-fb good";
+    fb.innerHTML = "🏆 Final score: <b>" + fbScore + " / " + FALS.length + "</b>" + (fbScore === FALS.length ? " — perfect!" : " — restart and try again?");
+    document.getElementById("fbQ").textContent = "Check yourself — done!";
+    document.getElementById("fbBtns").style.display = "none";
+    document.getElementById("fbNextBtn").style.display = "none";
+    return;
+  }
+  fbShow();
+}
+function fbRestart(){
+  fbI = -1; fbScore = 0;
+  document.getElementById("fbBtns").style.display = "flex";
+  fbNext();
+}
+
+/* ═══════════ Summary 填空 ═══════════ */
+let fillIdx = 0;
+const fillEls = Array.from(document.querySelectorAll(".fill"));
+function fillNext(){
+  if(fillIdx >= fillEls.length) return;
+  fillEls[fillIdx].textContent = fillEls[fillIdx].dataset.a;
+  fillEls[fillIdx].classList.add("done");
+  fillIdx++;
+}
+function fillReset(){
+  fillIdx = 0;
+  fillEls.forEach(f=>{ f.classList.remove("done"); f.textContent = "____"; });
+}
+fillReset();
+
+/* ═══════════ Check yourself 测验 ═══════════ */
+const QZ = [
+  { q: "Which statement is NORMATIVE?", opts: ["The government should cut taxes.", "The unemployment rate is 5%.", "A tax cut increases GDP."], a: 0, why: "\"Should\" = a value judgment — no data can test it." },
+  { q: "\"If the price of milk tea rises, then the canteen offers more cups\" is…", opts: ["a normative claim", "an exogenous variable", "a falsifiable hypothesis"], a: 2, why: "It makes a prediction that receipts can check — falsifiable." },
+  { q: "Ceteris paribus lets economists…", opts: ["skip the data", "isolate one variable's effect", "ignore all evidence"], a: 1, why: "Holding everything else constant traces one cause-effect link." },
+  { q: "In the supply-demand model, which variable is ENDOGENOUS?", opts: ["consumer income", "the weather", "P* and Q*"], a: 2, why: "P* and Q* are solved inside the model; income and weather are given." },
+  { q: "Why does a demand curve derived from utility and a budget line slope downward?", opts: ["A price fall pivots the budget line out, so re-optimisation chooses more", "Income always rises when price falls", "Utility stops diminishing"], a: 0, why: "The price change alters the feasible set; the new optimum has a larger quantity." },
+  { q: "A Giffen good appears when…", opts: ["the good is a luxury", "the income effect outweighs the substitution effect", "the budget line does not move"], a: 1, why: "For a very poor household, a staple price rise can force more of it to be bought." },
+  { q: "Which is built from several tested hypotheses?", opts: ["An exogenous variable", "A single observation", "A theory"], a: 2, why: "A theory is a general explanation built from several tested hypotheses." }
+];
+let qzI = -1, qzScore = 0, qzDone = false;
+function qzShow(){
+  const q = QZ[qzI];
+  document.getElementById("qzQ").textContent = "Q" + (qzI + 1) + " / " + QZ.length + "  ·  " + q.q;
+  const btns = document.getElementById("qzBtns");
+  btns.innerHTML = "";
+  q.opts.forEach((o, i)=>{
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = o;
+    b.onclick = ()=>qzAnswer(i);
+    btns.appendChild(b);
+  });
+  const fb = document.getElementById("qzFb");
+  fb.textContent = ""; fb.className = "game-fb";
+  document.getElementById("qzNextBtn").style.display = "none";
+  qzDone = false;
+}
+function qzAnswer(pick){
+  if(qzDone) return;
+  const q = QZ[qzI], fb = document.getElementById("qzFb");
+  qzDone = true;
+  const btns = document.getElementById("qzBtns");
+  Array.from(btns.children).forEach((b, i)=>{
+    b.disabled = true;
+    if(i === q.a) b.style.outline = "4px solid var(--green)";
+    else if(i === pick) b.style.outline = "4px solid var(--red)";
+  });
+  if(pick === q.a){
+    qzScore++;
+    fb.className = "game-fb good";
+    fb.innerHTML = "✓ Correct — " + q.why;
+  } else {
+    fb.className = "game-fb bad";
+    fb.innerHTML = "✗ Correct: <b>" + q.opts[q.a] + "</b> — " + q.why;
+  }
+  const nxt = document.getElementById("qzNextBtn");
+  if(qzI < QZ.length - 1){ nxt.style.display = "inline-block"; }
+  else { nxt.style.display = "inline-block"; nxt.textContent = "See result"; }
+}
+function qzNext(){
+  qzI++;
+  if(qzI >= QZ.length){
+    const fb = document.getElementById("qzFb");
+    fb.className = "game-fb good";
+    fb.innerHTML = "🏆 Final score: <b>" + qzScore + " / " + QZ.length + "</b>" + (qzScore === QZ.length ? " — perfect!" : " — restart and try again?");
+    document.getElementById("qzQ").textContent = "Check yourself — done!";
+    document.getElementById("qzBtns").innerHTML = "";
+    document.getElementById("qzNextBtn").style.display = "none";
+    return;
+  }
+  qzShow();
+}
+function qzRestart(){
+  qzI = -1; qzScore = 0;
+  qzNext();
+}
+
+/* ═══════════════════════════════════════════════
+   P9 内生/外生变量分类游戏
+   ═══════════════════════════════════════════════ */
+/* Order is shuffled so the endogenous items are spread through the list */
+const EE = [
+  { name: "Consumer income", a: "exo", why: "Comes from outside the S&D model — shifts D, but isn't explained by it." },
+  { name: "P* — market price", a: "endo", why: "Determined where Qd = Qs — the model solves for it." },
+  { name: "Taxes on producers", a: "exo", why: "Set by government — outside the model." },
+  { name: "Weather / technology", a: "exo", why: "External to the market model — shifts S." },
+  { name: "Q* — equilibrium quantity", a: "endo", why: "Also solved inside the model at the intersection." },
+  { name: "Tastes & preferences", a: "exo", why: "Given from outside — a D shifter." },
+  { name: "Input costs", a: "exo", why: "Determined in other markets — taken as given here." },
+  { name: "Number of buyers", a: "exo", why: "Population is external to the model — shifts D." }
+];
+let eeSel = -1, eeScore = 0, eeDone = new Set();
+function eeRender(){
+  const box = document.getElementById("eeChips");
+  box.innerHTML = "";
+  EE.forEach((it, i)=>{
+    const s = document.createElement("span");
+    s.className = "chip" + (i === eeSel ? " sel" : "") + (eeDone.has(i) ? (it.a === "endo" ? " ok-endo" : " ok-exo") : "");
+    s.textContent = it.name;
+    s.onclick = ()=>{
+      if(eeDone.has(i)) return;
+      eeSel = i;
+      eeRender();
+      document.getElementById("eeFb").textContent = "Classify it: endogenous or exogenous?";
+      document.getElementById("eeFb").className = "game-fb";
+    };
+    box.appendChild(s);
+  });
+  document.getElementById("eeScore").textContent = eeScore;
+}
+function eeAnswer(pick){
+  if(eeSel < 0 || eeDone.has(eeSel)){
+    document.getElementById("eeFb").textContent = "Pick a variable first!";
+    document.getElementById("eeFb").className = "game-fb";
+    return;
+  }
+  const it = EE[eeSel], fb = document.getElementById("eeFb");
+  if(pick === it.a){
+    eeScore++;
+    fb.className = "game-fb good";
+    fb.innerHTML = "✓ Correct — " + it.why;
+  } else {
+    fb.className = "game-fb bad";
+    fb.innerHTML = "✗ It's <b>" + (it.a === "endo" ? "ENDOGENOUS" : "EXOGENOUS") + "</b> — " + it.why;
+  }
+  eeDone.add(eeSel);
+  eeSel = -1;
+  eeRender();
+  if(eeScore === EE.length){
+    setTimeout(()=>{
+      fb.className = "game-fb good";
+      fb.innerHTML = "🏆 8 / 8 — you can now read any model's plumbing!";
+    }, 1500);
+  }
+}
+function eeRestart(){
+  eeSel = -1; eeScore = 0; eeDone = new Set();
+  document.getElementById("eeFb").textContent = "";
+  document.getElementById("eeFb").className = "game-fb";
+  eeRender();
+}
+eeRender();
+
+/* ═══════════════════════════════════════════════
+   P9 冲击模拟器（SVG 显隐动画）
+   ═══════════════════════════════════════════════ */
+
+
+/* ── side controls: pad content away from right-edge buttons ── */
+document.querySelectorAll(".slide").forEach(sl=>{
+  if(sl.querySelector(".btnrow.side")){
+    const st = sl.querySelector(".stage") || sl.querySelector(".lab");
+    if(st) st.style.paddingRight = "14vw";
+  }
+});
+
+/* ═══════════ s2 Hooke's Law 5 步流程（动态：点逐步出现→拟合线最后浮现） ═══════════ */
+const HK = [
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Assume</span> <b>① Control</b> — one spring only.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Observe</span> <b>② Change F</b> — hang 1, 2, 3, 4 N.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Observe</span> <b>③ Record x</b> — 2, 4, 6, 8 cm.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Hypothesize</span> <b>④ Fit</b> — one line through all: <b>F = kx</b>.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Predict</span> <b>⑤ Extrapolate</b> — F = 5 N → x = <b>10 cm?</b></div>`,
+  `<div class="hl green" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg g">Test</span> <b>⑥ Test</b> — hang 5 N → <b>10.0 cm</b> ✓</div>`
+];
+const SP = [
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Assume</span> <b>① Control</b> — one canteen; ceteris paribus.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Observe</span> <b>② Change P</b> — set ¥8, 10, 12, 14.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Observe</span> <b>③ Record Qs</b> — 10, 20, 30, 40 cups.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Hypothesize</span> <b>④ Fit</b> — one line through all: <b>$Q_s=5P-30$</b>.</div>`,
+  `<div class="hl" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg">Predict</span> <b>⑤ Extrapolate</b> — P = ¥16 → Qs = <b>50?</b></div>`,
+  `<div class="hl green" style="padding:0.7vh 1vw;font-size:clamp(22px,2.3vh,26px);"><span class="stg g">Test</span> <b>⑥ Test</b> — charge ¥16 → <b>50 cups</b> ✓</div>`
+];
+const HK_IV = ["1","2","3","4"], HK_DV = ["2.0","4.0","6.0","8.0"];
+const SP_IV = ["8","10","12","14"], SP_DV = ["10","20","30","40"];
+
+function stepCell(id, on, txt){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.style.opacity = on ? 1 : 0;
+  if(txt !== undefined) el.textContent = txt;
+}
+function stepShow(pfx, s, IV, DV, predDv){
+  const g=(id,on)=>{const el=document.getElementById(id); if(el) el.style.opacity = on?1:0;};
+  /* ① 坐标轴 + 表头 */
+  g(pfx+"Axes", s>=0);
+  g(pfx+"Th1", s>=0); g(pfx+"Th2", s>=0);
+  /* ② 表格出现自变量 */
+  for(let i=1;i<=4;i++) stepCell(pfx+"R"+i+"iv", s>=1, IV[i-1]);
+  /* ③ 表格出现因变量 + 图中出现点（预测行仍隐藏） */
+  for(let i=1;i<=4;i++) stepCell(pfx+"R"+i+"dv", s>=1, s>=2 ? DV[i-1] : "\u2014");
+  g(pfx+"D0", s>=2);
+  for(let i=1;i<=4;i++) g(pfx+"D"+i, s>=2);
+  /* ④ 拟合线（不外推） */
+  g(pfx+"Fit", s>=3); g(pfx+"FitLabel", s>=3);
+  /* ⑤ 线向外延长 + 预测行提出问号 */
+  g(pfx+"Ext", s>=4);
+  stepCell(pfx+"R5iv", s>=4, IV[4] !== undefined ? IV[4] : "");
+  const pd = document.getElementById(pfx+"R5dv");
+  stepCell(pfx+"R5dv", s>=4, s>=5 ? predDv : "?");
+  if(pd){ pd.classList.toggle("done", s>=5); pd.classList.toggle("pending", s<5); }
+  /* ⑥ 图中出现预测点 */
+  g(pfx+"Pred", s>=5);
+}
+let hkI = -1;
+function hkShow(){ stepShow("hk", hkI, HK_IV.concat(["5"]), HK_DV, "10.0"); }
+function nextHk(){
+  const btn = document.getElementById("hkBtn");
+  hkI++;
+  if(hkI >= HK.length){ btn.disabled = true; btn.textContent = "All shown ✓"; return; }
+  document.getElementById("hkBox").insertAdjacentHTML("beforeend", HK[hkI]);
+  hkShow();
+  if(hkI === HK.length-1){ btn.disabled = true; btn.textContent = "All shown ✓"; }
+}
+function resetHk(){
+  hkI = -1;
+  document.getElementById("hkBox").innerHTML = "";
+  const btn = document.getElementById("hkBtn");
+  btn.disabled = false; btn.textContent = "Reveal next step";
+  hkShow();
+}
+let spI = -1;
+function spShow(){ stepShow("sp", spI, SP_IV.concat(["16"]), SP_DV, "50"); }
+function nextSp(){
+  const btn = document.getElementById("spBtn");
+  spI++;
+  if(spI >= SP.length){ btn.disabled = true; btn.textContent = "All shown ✓"; return; }
+  document.getElementById("spBox").insertAdjacentHTML("beforeend", SP[spI]);
+  spShow();
+  if(spI === SP.length-1){ btn.disabled = true; btn.textContent = "All shown ✓"; }
+}
+function resetSp(){
+  spI = -1;
+  document.getElementById("spBox").innerHTML = "";
+  const btn = document.getElementById("spBtn");
+  btn.disabled = false; btn.textContent = "Reveal next step";
+  spShow();
+}
+
+/* R25: 6 步演示初始化为全隐藏 */
+if(typeof hkShow === "function") hkShow();
+if(typeof spShow === "function") spShow();
+
+/* ═══════════ R27: 初始化（必须在所有声明之后）═══════════ */
+try{
+  if(typeof eeRender === "function") eeRender();
+  /* quiz and summary pages were removed from this deck */
+  if(typeof fbRestart === "function") fbRestart();
+  if(typeof renderMathInElement === "function"){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+}catch(e){ document.title = "INIT_ERR:" + e.message; }
+
+/* hash 初始化放最后 */
+const hashInit = parseInt(location.hash.slice(1)||"0",10);
+if(!isNaN(hashInit) && hashInit < TOTAL) gotoSlide(hashInit); else gotoSlide(0);
+</script>
+
+<script>
+(function(){
+  function qx(P,I,mode){
+    if(mode==='normal') return I/(2*P);
+    // Maximise U=(x+0.14y-16)^0.2 y^0.8 subject to Px+y=I.
+    var best=0, bu=-1;
+    for(var i=0;i<=600;i++){
+      var x=(I/P)*i/600, y=I-P*x, z=x+0.14*y-16;
+      if(z<=0 || y<=0) continue;
+      var u=Math.pow(z,0.2)*Math.pow(y,0.8);
+      if(u>bu){ bu=u; best=x; }
+    }
+    return best;
+  }
+  var CFG={
+    a:{mode:'normal',P:5,I:100},
+    b:{mode:'giffen',P:4.5,I:100}
+  };
+  var N=(v)=>Number(v.toFixed(2));
+  function draw(prefix){
+    var c=CFG[prefix], P=c.P, I=c.I, mode=c.mode;
+    var x=qx(P,I,mode), y=I-P*x;
+    document.getElementById(prefix+'Pv').textContent='¥'+P.toFixed(1);
+    document.getElementById(prefix+'Iv').textContent='¥'+I;
+    // left: budget line + chosen point (+ indifference curve for normal good)
+    var xMax=(mode==='normal')?I*0.7:I*0.35, yMax=Math.max(120,I*1.15);
+    var X=v=>60+v/xMax*410, Y=v=>290-v/yMax*255;
+    var eq='<rect x="0" y="0" width="500" height="340" fill="#fff" rx="8"/>'+
+      '<line x1="60" y1="290" x2="470" y2="290" stroke="#343a40" stroke-width="2.5"/>'+
+      '<line x1="60" y1="290" x2="60" y2="20" stroke="#343a40" stroke-width="2.5"/>'+
+      '<text x="16" y="30" font-size="19" fill="#343a40">y (¥)</text>'+
+      '<text x="410" y="325" font-size="19" fill="#343a40">x (cups)</text>'+
+      '<line x1="60" y1="'+Y(I)+'" x2="'+X(I/P)+'" y2="290" stroke="#1CADE4" stroke-width="3.5"/>'+
+      '<text x="'+(X(I/P)-95)+'" y="'+(Y(I)+25)+'" font-size="18" fill="#0e7fae">P='+P.toFixed(1)+'</text>';
+    if(mode==='normal'){
+      var U=x*y, pts=[];
+      for(var t=x*0.25;t<=Math.min(xMax,x*2.4);t+=Math.max(.25,x/28)){
+        var yy=U/t; if(yy<=yMax) pts.push(X(t)+','+Y(yy));
+      }
+      eq+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#2e9e6b" stroke-width="3"/>';
+    } else {
+      var U0=Math.pow(x+0.14*y-16,0.2)*Math.pow(y,0.8), ic=[];
+      for(var xx=0.5;xx<xMax;xx+=0.6){
+        var lo=0, hi=yMax;
+        for(var k=0;k<28;k++){
+          var mid=(lo+hi)/2, zz=xx+0.14*mid-16;
+          if(zz<=0){ lo=mid; continue; }
+          var uu=Math.pow(zz,0.2)*Math.pow(mid,0.8);
+          if(uu<U0) lo=mid; else hi=mid;
+        }
+        var yy=(lo+hi)/2;
+        if(yy<yMax && xx+0.14*yy-16>0) ic.push(X(xx)+','+Y(yy));
+      }
+      if(ic.length>1) eq+='<polyline points="'+ic.join(' ')+'" fill="none" stroke="#2e9e6b" stroke-width="3"/>';
+      eq+='<text x="70" y="60" font-size="18" fill="#d9534f">income effect &gt; substitution</text>';
+    }
+    eq+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="8" fill="#d9534f" stroke="#fff" stroke-width="2"/>'+
+      '<text x="'+(X(x)+14)+'" y="'+(Y(y)-12)+'" font-size="20" font-weight="bold" fill="#d9534f">x='+x.toFixed(1)+'</text>';
+    document.getElementById(prefix+'Eq').innerHTML=eq;
+    // right: demand curve and current price
+    var pMin=(mode==='normal')?1.5:4.0, pMax=(mode==='normal')?8:5.7;
+    var qMin=(mode==='normal')?0:6, qMax=(mode==='normal')?80:16;
+    var PX=p=>60+(p-pMin)/(pMax-pMin)*255, QX=q=>60+(q-qMin)/(qMax-qMin)*400, PY=p=>290-(p-pMin)/(pMax-pMin)*255;
+    var ptsD=[];
+    for(var pp=pMin;pp<=pMax;pp+=0.12) ptsD.push(QX(qx(pp,I,mode))+','+PY(pp));
+    var d='<rect x="0" y="0" width="500" height="340" fill="#fff" rx="8"/>'+
+      '<line x1="60" y1="290" x2="470" y2="290" stroke="#343a40" stroke-width="2.5"/>'+
+      '<line x1="60" y1="290" x2="60" y2="20" stroke="#343a40" stroke-width="2.5"/>'+
+      '<text x="16" y="30" font-size="19" fill="#343a40">P (¥)</text>'+
+      '<text x="405" y="325" font-size="19" fill="#343a40">Q</text>'+
+      '<polyline points="'+ptsD.join(' ')+'" fill="none" stroke="'+(mode==='normal'?'#1CADE4':'#d9534f')+'" stroke-width="4"/>';
+    if(mode==='normal'){
+      var ref=[]; for(var p2=pMin;p2<=pMax;p2+=0.12) ref.push(QX(100/(2*p2))+','+PY(p2));
+      d+='<polyline points="'+ref.join(' ')+'" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="7 5"/>'+
+         '<text x="250" y="45" font-size="18" fill="#adb5bd">I = ¥100</text>';
+    }
+    if(mode==='giffen'){
+      var ref=[]; for(var p2=pMin;p2<=pMax;p2+=0.12) ref.push(QX(I/(2*p2))+','+PY(p2));
+      d+='<polyline points="'+ref.join(' ')+'" fill="none" stroke="#adb5bd" stroke-width="3" stroke-dasharray="7 5"/>'+
+         '<text x="150" y="38" font-size="18" fill="#adb5bd">if normal</text>';
+    }
+    d+='<circle cx="'+QX(x)+'" cy="'+PY(P)+'" r="8" fill="#d9534f" stroke="#fff" stroke-width="2"/>'+
+      '<text x="'+(QX(x)+14)+'" y="'+(PY(P)-12)+'" font-size="19" font-weight="bold" fill="#d9534f">('+N(x)+', '+P.toFixed(1)+')</text>';
+    document.getElementById(prefix+'D').innerHTML=d;
+  }
+  function demoReset(prefix){
+    CFG[prefix].P=(prefix==='a'?5:4.5); CFG[prefix].I=100;
+    document.getElementById(prefix+'P').value=CFG[prefix].P;
+    document.getElementById(prefix+'I').value=CFG[prefix].I;
+    draw(prefix);
+  }
+  window.demoReset=demoReset;
+  Object.keys(CFG).forEach(function(k){
+    var P=document.getElementById(k+'P'), I=document.getElementById(k+'I');
+    P.addEventListener('input',function(){CFG[k].P=parseFloat(P.value);draw(k);});
+    I.addEventListener('input',function(){CFG[k].I=parseFloat(I.value);draw(k);});
+    draw(k);
+  });
+})();
+</script>
+</body>
+</html>
