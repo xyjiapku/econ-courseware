@@ -1425,6 +1425,38 @@ a { color: var(--gold-deep); }
 }
 .pick__chip.is-on .pick__n { color: var(--ink); }
 
+/* 工具按钮：方形虚线，和学科分类的圆形胶囊明确区分 */
+.pick__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--bg-vellum) 58%, transparent);
+  border: 1px dashed var(--line-gold);
+  border-radius: 8px;
+  padding: 11px 16px 10px;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out);
+}
+.pick__tool:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-vellum) 75%, var(--gold) 25%);
+}
+.pick__tool:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pick__tool.is-on {
+  border-style: solid;
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--bg-vellum) 70%, var(--gold) 30%);
+  box-shadow: inset 0 0 0 1px var(--line-gold);
+}
+.pick__rev::before { content: "\21C5"; font-size: 1.05em; line-height: 1; }
+.pick__link::before { content: "\25B6"; font-size: .85em; line-height: 1; }
+
 /* ---------- 卷册（课程分组）：上下相邻，每册自己一张网格 ----------
    试过让三部共用一张网格（display:contents 把 section/ul 抽掉），
    省下的是"每册最后一行没排满"那几格，却要在网格自动排布上跟浏览器
@@ -1780,10 +1812,12 @@ a { color: var(--gold-deep); }
         <span class="pick__dot" aria-hidden="true"></span>
         <span>Advanced</span>
       </button>
-      <button class="pick__chip pick__rev" type="button" data-reverse aria-pressed="false">
-        <span class="pick__dot" aria-hidden="true"></span>
+      <button class="pick__tool pick__rev" type="button" data-reverse aria-pressed="false">
         <span>Reverse order</span>
       </button>
+      <a class="pick__tool pick__link" href="https://workbuddy.link/p/2j6pUvp9XhJdeSdBEtWpcl">
+        <span>Videos</span>
+      </a>
   </nav>
 
   <!-- ===================== 分类卷册 ===================== -->
@@ -2218,19 +2252,19 @@ a { color: var(--gold-deep); }
         <li>
           <a class="entry" href="IG%20Econ/PRE-DP%209-1%20Firms%20-%20types%20%26%20mergers.html">
             <span class="name">Firms: types &amp; mergers</span>
-            <span class="meta"><span class="no">9.1</span><span class="date">Updated 2026-12-03</span><span class="stamp">New</span></span>
+            <span class="meta"><span class="no">9.1</span><span class="date">Updated 2026-12-03</span></span>
           </a>
         </li>
         <li>
           <a class="entry" href="IG%20Econ/PRE-DP%209-2%20Production%20and%20cost.html">
             <span class="name">Production and cost</span>
-            <span class="meta"><span class="no">9.2</span><span class="date">Updated 2026-12-03</span><span class="stamp">New</span></span>
+            <span class="meta"><span class="no">9.2</span><span class="date">Updated 2026-12-03</span></span>
           </a>
         </li>
         <li>
           <a class="entry" href="IG%20Econ/PRE-DP%209-3%20Economies%20of%20Scale.html">
             <span class="name">Economies of scale</span>
-            <span class="meta"><span class="no">9.3</span><span class="date">Updated 2026-12-06</span><span class="stamp">New</span></span>
+            <span class="meta"><span class="no">9.3</span><span class="date">Updated 2026-12-06</span></span>
           </a>
         </li>
 
@@ -2238,7 +2272,7 @@ a { color: var(--gold-deep); }
         <li>
           <a class="entry" href="IG%20Econ/PRE-DP%2010%20Market%20structures.html">
             <span class="name">Market structures</span>
-            <span class="meta"><span class="no">10.2</span><span class="date">Updated 2026-12-06</span><span class="stamp">New</span></span>
+            <span class="meta"><span class="no">10.2</span><span class="date">Updated 2026-12-06</span></span>
           </a>
         </li>
         <li>
