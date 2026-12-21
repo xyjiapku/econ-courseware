@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IGCSE 0455 · 8-mark Discuss 范文成分标注（五篇）</title>
+<title>8mark sample answers annotated</title>
 <style>
   :root{
     --ink:#1f2937; --muted:#6b7280; --line:#e2e8f0; --bg:#f6f8fb; --card:#ffffff;
@@ -85,18 +85,46 @@
     .legend{page-break-after:avoid}
     .link,.role{-webkit-print-color-adjust:exact; print-color-adjust:exact}
   }
+
+  /* —— 范文切换卡片 —— */
+  .switcher{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px}
+  .switch{
+    display:flex; flex-direction:column; gap:4px; text-align:left; cursor:pointer;
+    background:#f8fafc; border:1px solid var(--line); border-left:5px solid #cbd5e1;
+    border-radius:12px; padding:16px 20px; font:inherit; color:var(--ink); line-height:1.5;
+  }
+  .switch:hover{background:#f0f9ff}
+  .switch.active{border-left-color:#1cade4; background:#f0f9ff; box-shadow:0 2px 10px rgba(28,173,228,.12)}
+  .switch .kicker{font-size:13px; color:var(--muted); letter-spacing:.3px}
+  .switch strong{font-size:19px}
+  .switch .sub{font-size:14px; color:var(--muted)}
+  .sample-head{margin-bottom:20px}
+  .sample[hidden]{display:none !important}
+  @media (max-width:640px){
+    .switcher{grid-template-columns:1fr}
+    .switch{padding:14px 16px}
+    .switch strong{font-size:17px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <h1>IGCSE 0455 · 8-mark Discuss 范文成分标注（五篇）</h1>
-    <p class="sub">同题五篇：Conditions × 3 · Time × 1 · Policy modification × 1（按 MS 重写）</p>
-    <div class="question">
-      <small>Question [8] · 2023 Oct/Nov P23 Q3(d)</small>
-      Discuss whether or not a ban on cars in a city will benefit the city’s households and firms.
-    </div>
+    <h1>8mark sample answers annotated</h1>
+    <p class="sub">IGCSE 0455 &middot; 8-mark Discuss &middot; two annotated sample sets</p>
+    <nav class="switcher" aria-label="Choose a sample essay set">
+      <button class="switch active" type="button" data-target="car" aria-pressed="true">
+        <span class="kicker">2023 Oct/Nov P23 Q3(d)</span>
+        <strong>Car ban in a city</strong>
+        <span class="sub">5 versions &middot; Conditions / Time / Policy modification</span>
+      </button>
+      <button class="switch" type="button" data-target="market" aria-pressed="false">
+        <span class="kicker">2022 Oct/Nov P23 Q2(d)</span>
+        <strong>Competitive market</strong>
+        <span class="sub">4 versions &middot; Conditions / Time / Policy modification</span>
+      </button>
+    </nav>
   </header>
 
   <section class="legend">
@@ -113,7 +141,12 @@
     </div>
   </section>
 
-  <article class="essay">
+  <section class="sample" data-sample="car">
+    <div class="sample-head"><div class="question">
+      <small>Question [8] · 2023 Oct/Nov P23 Q3(d)</small>
+      Discuss whether or not a ban on cars in a city will benefit the city’s households and firms.
+    </div></div>
+    <article class="essay">
     <h2>版本 1A · ① Conditions — 公共交通质量</h2>
     <div class="meta">词数 <b>244</b> · 5 段 · 评价角度：whether the ban benefits … depends on the quality of public transport</div>
     <p class="body">
@@ -137,8 +170,7 @@
 <span class="ev">Overall, whether the ban benefits households and firms depends on the quality of public transport.</span> <span class="ev">If reliable, affordable</span> <span class="ev eg">buses and trains</span> <span class="ev">serve the city, households can reach work and firms can keep customers,</span> <span class="ev co">so the gains from cleaner air may outweigh the costs.</span> <span class="ev">Otherwise, longer journeys and lower labour mobility may leave both worse off.</span>
 </p>
   </article>
-
-  <article class="essay">
+    <article class="essay">
     <h2>版本 1B · ① Conditions — 禁令设计</h2>
     <div class="meta">词数 <b>245</b> · 5 段 · 评价角度：whether the ban benefits … depends on how it is designed</div>
     <p class="body">
@@ -162,8 +194,7 @@
 <span class="ev">On balance, whether the ban benefits households and firms depends on how it is designed.</span> <span class="ev">If it applies only to the city centre at peak times and allows</span> <span class="ev eg">delivery vehicles and disabled residents</span> <span class="ev">to enter, accidents and pollution fall while households and firms keep essential access.</span> <span class="ev co">A total ban across the whole city is more likely to bring costs that outweigh the benefits.</span>
 </p>
   </article>
-
-  <article class="essay">
+    <article class="essay">
     <h2>版本 1C · ① Conditions — 城市发展程度</h2>
     <div class="meta">词数 <b>231</b> · 5 段 · 评价角度：whether the ban benefits … depends on the city's level of development</div>
     <p class="body">
@@ -187,8 +218,7 @@
 <span class="ev">In conclusion, whether the ban benefits households and firms depends on the city's level of development.</span> <span class="ev">In a developing city where growth and jobs are the priority,</span> <span class="ev co">lower house prices and job losses in car sales firms may outweigh the environmental gains.</span> <span class="ev">In a developed city where environmental quality matters more,</span> <span class="ev co">the cleaner air and higher quality of life are likely to outweigh the costs.</span>
 </p>
   </article>
-
-  <article class="essay">
+    <article class="essay">
     <h2>版本 2 · ② Time — 短期 vs 长期</h2>
     <div class="meta">词数 <b>228</b> · 5 段 · 评价角度：the costs dominate in the short run, whereas the benefits grow over time</div>
     <p class="body">
@@ -212,8 +242,7 @@
 <span class="ev">Overall, the costs are likely to dominate in the short run, whereas the benefits grow over time.</span> <span class="ev">In the long run, if the government invests in extra bus and rail capacity, households and firms should enjoy cleaner air and easier journeys.</span> <span class="ev co">Until then, a ban may leave them worse off.</span>
 </p>
   </article>
-
-  <article class="essay">
+    <article class="essay">
     <h2>版本 3 · ③ Policy modification — 拥堵费</h2>
     <div class="meta">词数 <b>203</b> · 5 段 · 评价角度：a congestion fee instead; a better solution is to improve public transport first</div>
     <p class="body">
@@ -237,8 +266,132 @@
 <span class="ev">On balance, a complete ban is too extreme.</span> <span class="ev">If the government charges a congestion fee instead, drivers pay for the external costs they create and still make essential journeys.</span> <span class="ev">A better solution is to improve public transport first and restrict cars only in the city centre at peak times,</span> <span class="ev co">so households and firms gain without losing mobility.</span>
 </p>
   </article>
+  </section>
 
-  <footer>IGCSE Economics 0455 · 8-mark Discuss · Dr. Jia</footer>
+  <section class="sample" data-sample="market" hidden>
+    <div class="sample-head"><div class="question">
+      <small>Question [8] · 2022 Oct/Nov P23 Q2(d)</small>
+      Discuss whether or not consumers benefit from a competitive market.
+    </div></div>
+    <article class="essay">
+    <h2>版本 1A · ① Conditions — 产品类型</h2>
+    <div class="meta">词数 <b>200</b> · 5 段 · 评价角度：whether consumers benefit depends on the type of product</div>
+    <p class="body">
+<span class="role">¶1 · 正方 1</span>
+<span class="point">Competition can raise the quality of goods and services.</span> <span class="why">Because a firm that offers better quality can attract more customers,</span> <span class="res">rival firms are forced to improve their own products,</span> <span class="link">so consumers enjoy higher quality.</span>
+</p>
+    <p class="body">
+<span class="role">¶2 · 正方 2</span>
+<span class="point">What is more, competitive markets make goods readily available.</span> <span class="why">Since many firms sell the product and new firms can enter easily,</span> <span class="res">supply is usually sufficient</span> <span class="link">and consumers can buy the goods when they need them.</span>
+</p>
+    <p class="body">
+<span class="role">¶3 · 反方 1</span>
+<span class="point">On the other hand, firms in a competitive market may be too small to benefit from economies of scale.</span> <span class="why">As each firm produces a small quantity,</span> <span class="res">its average cost is high,</span> <span class="link">so consumers may pay higher prices than if a large firm supplied the whole market.</span>
+</p>
+    <p class="body">
+<span class="role">¶4 · 反方 2</span>
+<span class="point">Moreover, low profits may reduce spending on research and development.</span> <span class="why">Because competition keeps profits low,</span> <span class="res">firms may have little money to improve their products,</span> <span class="link">so the quality of goods may improve more slowly.</span>
+</p>
+    <p class="body">
+<span class="role">¶5 · 评价</span>
+<span class="ev">On balance, whether consumers benefit depends on the type of product.</span> <span class="ev">For products where variety and quality matter, such as</span> <span class="ev eg">clothes and restaurant meals</span><span class="ev">, competition brings clear benefits.</span> <span class="ev">For products where large-scale production lowers costs, such as</span> <span class="ev eg">water or electricity</span><span class="ev co">, a market with a single large supplier may give consumers lower prices.</span>
+</p>
+  </article>
+    <article class="essay">
+    <h2>版本 1B · ① Conditions — 消费者收入水平</h2>
+    <div class="meta">词数 <b>202</b> · 5 段 · 评价角度：whether consumers benefit depends on their income level</div>
+    <p class="body">
+<span class="role">¶1 · 正方 1</span>
+<span class="point">Competition lowers prices, which benefits consumers most when their incomes are low.</span> <span class="why">Because rival firms cut prices to attract buyers,</span> <span class="res">households spend less on each item and can afford more goods and services,</span> <span class="link">so their living standards rise.</span>
+</p>
+    <p class="body">
+<span class="role">¶2 · 正方 2</span>
+<span class="point">Furthermore, competition increases choice.</span> <span class="why">Because firms try to win customers by offering different versions of a product,</span> <span class="res">consumers can select the quality and features they prefer,</span> <span class="link">so they gain more options.</span>
+</p>
+    <p class="body">
+<span class="role">¶3 · 反方 1</span>
+<span class="point">By contrast, consumers may lose out because competition reduces firms' profits and spending on research and development.</span> <span class="why">If firms cannot afford to improve their products,</span> <span class="res">the quality of goods may rise slowly,</span> <span class="link">so consumers in richer countries may benefit less.</span>
+</p>
+    <p class="body">
+<span class="role">¶4 · 反方 2</span>
+<span class="point">What is more, too much choice can be a problem.</span> <span class="why">When many firms sell similar products,</span> <span class="res">consumers may spend a lot of time comparing them and may even choose the wrong product.</span> <span class="link">This cost reduces the benefit of competition.</span>
+</p>
+    <p class="body">
+<span class="role">¶5 · 评价</span>
+<span class="ev">In conclusion, whether consumers benefit depends on their income level.</span> <span class="ev co">In a low-income country, lower prices from competition are likely to raise real incomes and living standards.</span> <span class="ev">In a high-income country, where consumers can afford to pay more for quality,</span> <span class="ev co">competition may deliver fewer benefits if small firms cannot invest in research and development.</span>
+</p>
+  </article>
+    <article class="essay">
+    <h2>版本 2 · ② Time — 短期 vs 长期</h2>
+    <div class="meta">词数 <b>180</b> · 5 段 · 评价角度：whether consumers benefit depends on the time period</div>
+    <p class="body">
+<span class="role">¶1 · 正方 1（短期）</span>
+<span class="point">In the short run, competition lowers prices.</span> <span class="why">Because each firm needs to keep its customers,</span> <span class="res">it may cut its price below that of its rivals,</span> <span class="link">so consumers can buy the same products more cheaply and benefit immediately.</span>
+</p>
+    <p class="body">
+<span class="role">¶2 · 正方 2</span>
+<span class="point">In addition, competition increases choice straight away.</span> <span class="why">As new firms enter the market and offer different versions of the product,</span> <span class="link">consumers benefit from a wider range of options.</span>
+</p>
+    <p class="body">
+<span class="role">¶3 · 反方 1</span>
+<span class="point">However, competition may involve wasteful advertising and duplication.</span> <span class="why">Because rival firms spend heavily on advertising and build their own facilities,</span> <span class="link">these costs may be passed on to consumers as higher prices.</span>
+</p>
+    <p class="body">
+<span class="role">¶4 · 反方 2（长期）</span>
+<span class="point">Moreover, in the long run, low profits may reduce research and development.</span> <span class="why">Since competitive firms earn only small profits,</span> <span class="res">they may invest little in new and better products,</span> <span class="link">so consumers may see slower improvements in quality.</span>
+</p>
+    <p class="body">
+<span class="role">¶5 · 评价</span>
+<span class="ev">Overall, whether consumers benefit depends on the time period.</span> <span class="ev co">In the short run, if many firms enter quickly, consumers gain lower prices and more choice.</span> <span class="ev co">In the long run, low profits may lead to less research and development, so consumers may lose out through slower improvements in quality.</span>
+</p>
+  </article>
+    <article class="essay">
+    <h2>版本 3 · ③ Policy modification — 竞争政策</h2>
+    <div class="meta">词数 <b>185</b> · 5 段 · 评价角度：whether consumers benefit depends on how the government manages competition</div>
+    <p class="body">
+<span class="role">¶1 · 正方 1</span>
+<span class="point">Competition gives consumers power and lower prices.</span> <span class="why">Because firms must compete for sales,</span> <span class="res">they keep prices low and respond to what consumers want,</span> <span class="link">so consumers benefit from cheaper goods.</span>
+</p>
+    <p class="body">
+<span class="role">¶2 · 正方 2</span>
+<span class="point">Moreover, competition raises quality.</span> <span class="why">Because a firm can win market share by improving its product,</span> <span class="res">rival firms compete on quality,</span> <span class="link">so consumers receive better goods and services.</span>
+</p>
+    <p class="body">
+<span class="role">¶3 · 反方 1</span>
+<span class="point">On the other hand, competition may leave firms too small to take advantage of economies of scale.</span> <span class="why">In a market with many small firms,</span> <span class="res">average costs may be high,</span> <span class="link">so consumers may pay higher prices than if a few large firms supplied the product.</span>
+</p>
+    <p class="body">
+<span class="role">¶4 · 反方 2</span>
+<span class="point">Furthermore, firms may spend heavily on advertising to win customers.</span> <span class="res">This uses resources that could be used to produce goods,</span> <span class="link">and the cost may be passed on to consumers.</span>
+</p>
+    <p class="body">
+<span class="role">¶5 · 评价</span>
+<span class="ev">On balance, whether consumers benefit depends on how the government manages competition.</span> <span class="ev co">If the government removes barriers to entry and enforces competition law, consumers are likely to gain lower prices and better quality.</span> <span class="ev">However, where large-scale production is important,</span> <span class="ev co">a better solution may be to allow a few large firms to compete while regulating their prices.</span>
+</p>
+  </article>
+  </section>
+
+  <footer>IGCSE Economics 0455 &middot; 8-mark Discuss &middot; Dr. Jia</footer>
 </div>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.switch'));
+  var panels = [].slice.call(document.querySelectorAll('.sample'));
+  cards.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = btn.getAttribute('data-target');
+      cards.forEach(function(b){
+        var on = (b === btn);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      panels.forEach(function(p){ p.hidden = (p.getAttribute('data-sample') !== target); });
+      if (window.scrollTo) window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
