@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Economics · Unit 4 · Lesson 28 — Price level</title>
+
+<style>
+:root{--blue:#1E88E5;--darkblue:#2E4A6B;--ink:#333;--green:#2E7D32;--red:#C62828;
+      --amber:#F0B429;--teal:#00838F;--gold:#a57d12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:#F2F6FB;
+     color:var(--ink);overflow:hidden;}
+.view{width:100vw;height:100vh;position:relative;overflow:hidden;background:#fff;}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;padding:clamp(22px,2.6vh,40px) clamp(56px,6.5vw,104px) 76px;
+  opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;}
+.slide.active{opacity:1;pointer-events:auto;}
+.content{width:100%;max-width:clamp(620px,88vw,1180px);display:flex;flex-direction:column;flex:1;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;
+     background:linear-gradient(90deg,var(--blue),#64B5F6);display:flex;align-items:center;
+     justify-content:space-between;padding:0 22px;z-index:100;}
+.nav .page{color:#fff;font-size:22px;font-weight:600;}
+.nav .copy{color:rgba(255,255,255,.72);font-size:22px;letter-spacing:.5px;}
+.nav button{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;
+  font-size:clamp(22px,2.2vw,28px);font-weight:700;padding:2px 16px;border-radius:8px;
+  cursor:pointer;transition:.12s;min-width:56px;}
+.nav button:hover{background:rgba(255,255,255,.4);}
+.nav button:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.2s;cursor:pointer;}
+.dots span.on{background:#fff;transform:scale(1.35);}
+
+.cover{justify-content:center;align-items:center;text-align:center;padding-top:0;}
+.cover .course-tag{font-size:clamp(22px,2.4vw,30px);color:#888;margin-bottom:14px;}
+.cover h1{font-size:clamp(42px,6vw,72px);color:#222;font-weight:400;margin-bottom:12px;}
+.cover .sep{width:clamp(60px,8vw,100px);height:2px;background:#ccc;margin:0 auto 22px;}
+.cover .author{font-size:clamp(22px,2.1vw,26px);color:var(--darkblue);letter-spacing:2px;font-weight:700;}
+.cover .botbar{position:absolute;bottom:58px;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--blue),#1A73E8);}
+
+h1{font-size:clamp(27px,3.3vw,42px);color:var(--darkblue);margin-bottom:2px;font-weight:700;width:100%;}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--darkblue);font-weight:700;}
+.sub{font-size:clamp(22px,2.1vw,27px);color:#5b6b7b;margin-bottom:6px;width:100%;line-height:1.4;}
+.tag{font-size:clamp(22px,1.6vw,22px);color:var(--blue);font-weight:700;letter-spacing:.5px;width:100%;}
+hr{height:2px;background:#e0e8f0;border:none;margin:6px 0 10px;width:100%;}
+.txt{font-size:clamp(22px,2.1vw,28px);line-height:1.5;width:100%;}
+.txt p{margin-bottom:clamp(6px,.7vh,12px);}
+.b{font-weight:700;}
+.blue{color:var(--blue);}.db{color:var(--darkblue);}.dr{color:var(--red);}
+.green{color:var(--green);}.teal{color:var(--teal);}.gray{color:#5b6b7b;}
+.gold{color:var(--gold);}
+
+.row{display:flex;gap:clamp(22px,1.4vw,20px);width:100%;align-items:stretch;}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.grow2{flex:2;}.grow1{flex:1;}
+
+.note{border-radius:0 10px 10px 0;padding:8px 14px;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;background:#EAF4FF;border-left:6px solid var(--blue);}
+.note.g{background:#E8F5E9;border-left-color:var(--green);}
+.note.r{background:#FDECEA;border-left-color:var(--red);}
+.note.a{background:#FFF7E0;border-left-color:var(--amber);}
+.note p{margin:0;}
+
+.card{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:10px 15px;}
+.card.g{border-color:var(--green);}.card.r{border-color:var(--red);}
+.card.t{border-color:var(--teal);}.card.a{border-color:var(--amber);}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:4px;}
+.card p{font-size:clamp(22px,1.9vw,25px);line-height:1.38;color:#445;margin-top:3px;}
+
+.panel{background:#F8FBFF;border:2px solid #e6eef7;border-radius:10px;padding:8px 12px;}
+.ends{display:flex;justify-content:space-between;font-size:22px;color:#5b6b7b;margin-top:-2px;}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;cursor:pointer;}
+.slider-lbl{font-size:clamp(22px,1.7vw,22px);font-weight:700;color:var(--darkblue);margin-bottom:2px;}
+.readout{font-size:clamp(22px,1.9vw,25px);font-weight:700;color:#1a3a5c;min-height:30px;}
+
+.big-btn{padding:8px 20px;border:none;background:var(--blue);color:#fff;border-radius:12px;
+  font-size:clamp(22px,2vw,26px);font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,58,92,.3);transition:.15s;}
+.big-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.big-btn.ghost{background:#fff;color:#1a3a5c;border:2.5px solid rgba(42,90,140,.35);box-shadow:none;}
+.big-btn.ghost:hover{background:#eaf2fb;}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+
+/* ── 拖拽分类 ── */
+.dc-pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;width:100%;
+  background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;padding:10px;}
+
+
+/* ── 四象限分类（可带图片） ── */
+.game{display:flex;gap:14px;width:100%;flex:1 0 auto;}
+.growcol{flex:1 0 auto;display:flex;flex-direction:column;}
+.game .pool{width:33%;min-width:0;background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;}
+.game .pool .ph{font-size:22px;font-weight:800;color:#94a3b3;text-align:center;margin-bottom:2px;}
+.quad-wrap{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;}
+.quad{border:3px dashed #cfdff0;border-radius:12px;padding:6px 8px;background:#FBFDFF;
+  display:flex;flex-direction:column;gap:5px;overflow:auto;transition:.15s;}
+.quad.hot{border-color:var(--blue);background:#EAF4FF;}
+.quad .qt{font-size:22px;font-weight:800;color:#5b6b7b;text-align:center;letter-spacing:.4px;}
+.quad .qd{font-size:22px;color:#94a3b3;text-align:center;margin-top:-3px;}
+.quad .body{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+/* ── 测验 ── */
+.qstem{font-size:clamp(22px,2.2vw,29px);font-weight:700;color:var(--darkblue);
+  line-height:1.35;margin-bottom:12px;width:100%;}
+.qopts{display:flex;flex-direction:column;gap:9px;width:100%;}
+.qopt{text-align:left;padding:9px 16px;border-radius:12px;border:3px solid #d5e3f2;
+  background:#fff;font-size:clamp(22px,2vw,26px);color:var(--darkblue);font-weight:600;
+  cursor:pointer;transition:.12s;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:#EAF4FF;}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qopt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.qfb{font-size:clamp(22px,1.8vw,24px);line-height:1.4;margin-top:10px;color:#445;width:100%;}
+.qmeta{font-size:22px;color:#94a3b3;margin-top:8px;letter-spacing:.5px;}
+.result{text-align:center;padding:16px;}
+.result .big{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--blue);margin:8px 0;}
+
+.grow{flex:1;}
+.center{text-align:center;width:100%;}
+.mt{margin-top:12px;}
+
+/* ── 数据表 ── */
+.data-table{border-collapse:collapse;width:100%;font-size:clamp(22px,1.9vw,25px);}
+.data-table th,.data-table td{border:2px solid #d5e3f2;padding:6px 12px;text-align:center;}
+.data-table th{background:#E3F0FC;color:#1a3a5c;font-weight:800;}
+.data-table td:first-child{font-weight:700;color:var(--darkblue);}
+.data-table tr.hit td{background:#E8F5E9;color:#1b5e20;font-weight:800;}
+.svgbox{background:#fff;border:2px solid #e6eef7;border-radius:12px;padding:6px;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;}
+.row.fill{flex:1 0 auto;align-items:stretch;}
+.row.fill .svgbox svg{max-height:58vh;}
+.row.fill .grow1{display:flex;flex-direction:column;}
+.row.fill .grow1 .panel{flex:0 0 auto;}
+.row.fill .grow1 .note{flex:0 0 auto;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+
+/* ── 统一收尾：填空小结 ── */
+.bl{display:inline-block;min-width:150px;border-bottom:3px solid var(--blue);
+  color:transparent;font-weight:800;text-align:center;padding:0 6px;transition:.2s;}
+.bl.on{color:var(--blue);border-bottom-color:var(--blue);}
+
+.step{display:none}
+
+
+:root{--gap:14px;--ink:#33424f;--line:#dce8f3}
+.content{display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:grid;gap:var(--gap)}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.fill{flex:1 0 auto}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px;
+font-size:26px;line-height:1.55;color:var(--ink);
+display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+.card h3{margin:0;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:#1E88E5}
+.card.blue{border-color:#1E88E5;background:#F4FAFF}
+.card.green{border-color:#2E7D32;background:#F3FAF5}
+.card.amber{border-color:#8a6b12;background:#FFFAF0}
+.card.red{border-color:#C62828;background:#FFF7F6}
+.note{margin-top:auto;background:#EAF4FF;border-left:7px solid #1E88E5;border-radius:0 10px 10px 0;
+padding:12px 16px;font-size:23px;color:#12507e}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;line-height:1.5}
+.tbl th{font-size:20px;text-align:left;color:#7b8b9b;font-weight:700;
+border-bottom:2px solid var(--line);padding:12px 10px}
+.tbl td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.def{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:0 12px 12px 0;padding:14px 20px;
+font-size:29px;line-height:1.45;color:#12507e}
+.bl{display:inline-block;min-width:110px;border-bottom:2px solid #1E88E5;text-align:center;
+color:#1E88E5;font-weight:700;cursor:pointer}
+.ans{display:inline-block;min-width:140px;padding:5px 12px;border-radius:8px;background:#EAF4FF;
+color:#1E88E5;font-weight:800;text-align:center;cursor:pointer;font-size:21px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:12px;display:block}
+.big-btn{font-size:21px;padding:12px 22px;border-radius:10px;border:2px solid #1E88E5;
+background:#1E88E5;color:#fff;font-weight:800;cursor:pointer}
+.slider{width:100%;height:10px;accent-color:#1E88E5;cursor:pointer}
+.readout{font-size:25px;font-weight:900;color:#15334f}
+
+.hl{background:#FFF7E2;border:2px solid #EAD39B;border-left:8px solid #C99A16;border-radius:12px;
+padding:12px 16px;font-size:24px;font-weight:700;color:#5b4708}
+.mega{font-size:34px;font-weight:900;color:#1E88E5;line-height:1.2}
+.kick{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1E88E5;color:#fff;
+font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-right:9px;flex:none}
+.card b{color:#0d4670}
+.bullets{margin:0;padding-left:26px;font-size:23px}
+.bullets li{margin:8px 0}
+
+.tbl th.g{color:#2E7D32;background:#E8F6EC}
+.tbl th.c{color:#C62828;background:#FDECEA}
+.tbl td.gain{background:#F4FAF5;color:#216B39}
+.tbl td.cost{background:#FFF5F4;color:#9B2C2C}
+
+
+.content h1{font-size:40px;color:#15334f;position:relative;padding-bottom:8px}
+.content h1:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;
+  border-radius:3px;background:#1E88E5}
+.slide.cover .content h1:after{display:none}
+.sub{font-size:24px;color:#5b6b7b;margin-top:2px}
+.bigquote{font-size:28px;line-height:1.22;color:#243b53;padding:6px 10px;
+  border-left:8px solid #1E88E5;border-radius:12px;background:#F1F8FF}
+.tiles{display:grid;gap:12px;flex:1 0 auto}
+.tiles.c2{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.tiles.c3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.tile{--accent:#1E88E5;position:relative;overflow:hidden;border:2px solid var(--line);
+  border-radius:16px;padding:10px 14px;background:#F7FBFF;
+  display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tile:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--accent)}
+.tile.blue{--accent:#1E88E5;background:#F7FBFF}
+.tile.green{--accent:#2E7D32;background:#F7FCF8}
+.tile.amber{--accent:#a57d12;background:#FFFCF5}
+.tile.red{--accent:#C62828;background:#FFF8F7}
+.tile h3{font-size:24px;color:#15334f;margin:0;font-weight:700}
+.tile div,.tile p{font-size:24px;line-height:1.28;color:#3d4d5c;margin:0;font-weight:400}
+.cmp{width:100%;border-collapse:collapse;font-size:24px;line-height:1.28}
+.cmp th{text-align:left;font-size:24px;color:#fff;background:#15334f;padding:8px 12px;font-weight:700}
+.cmp td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.cmp td.rowlab{font-weight:800;color:#12507e;background:#EAF2FA;width:22%}
+.cmp tr:last-child td{border-bottom:none}
+.note{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #1E88E5;
+  border-radius:10px;background:#F7FBFF;color:#3d4d5c;font-weight:400}
+.hl{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #2E7D32;
+  border-radius:10px;background:#F3FAF5;color:#1B5E20;font-weight:800}
+.bl{display:inline-block;min-width:110px;text-align:center;font-weight:800;
+  border-bottom:2px solid #cfdbe8;color:#5b6b7b}
+.big-btn{font-size:22px;padding:8px 16px;border-radius:10px;border:none;background:#1E88E5;
+  color:#fff;font-weight:800;cursor:pointer}
+.diag{width:100%;max-height:430px}
+.formula{font-size:28px;font-weight:800;color:#12507e;text-align:center;padding:6px}
+.twocol{display:grid;grid-template-columns:0.95fr 1.05fr;gap:18px;flex:1 0 auto;align-items:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1 0 auto;align-items:center}
+.trio svg{max-height:330px}
+.copy .bigquote{font-size:24px;line-height:1.3}
+.copyul{font-size:24px;line-height:1.35;padding-left:24px;color:#3d4d5c}
+.copyul li{margin:8px 0}
+.stage{flex:1 0 auto;min-height:44vh;overflow-x:hidden;overflow-y:auto}
+.ma,.eqbox,.mcell,.mas{font-family:'Times New Roman',serif}
+.costbox{background:#FFF8E1;border-left:8px solid #C62828;border-radius:12px;padding:14px 18px;font-size:26px;font-weight:800;line-height:1.3;color:#15334f;margin-top:8px;flex:none}
+.twopanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none;align-items:start}
+.panel{background:#F7FBFF;border:2px solid #dce6f0;border-radius:14px;padding:6px}
+.panel-title{font-size:26px;font-weight:900;padding:5px 10px;border-radius:8px;margin-bottom:6px}
+.panel-title.blue{background:#EAF4FF;color:#15334f;border-left:6px solid #1E88E5}
+.panel-title.amber{background:#FFF8E1;color:#15334f;border-left:6px solid #a57d12}
+.miss-row{background:#fff;border:2px solid #dce6f0;border-radius:10px;padding:4px 8px;margin-bottom:2px;font-size:24px;line-height:1.15;color:#15334f}
+.miss-row b{display:block;font-size:26px;margin-bottom:3px}
+
+/* ---------- 矮屏（≤820px 高，如 1366×768）压缩：只收紧间距与字号，不改内容 ---------- */
+@media (max-height: 820px){
+  .slide{padding-top:12px; padding-bottom:70px}
+  .content{gap:4px}
+  .tile{padding:6px 12px}
+  .fact{line-height:1.18}
+  .panel{padding:4px}
+  .miss-row{padding:2px 8px}
+  .row{gap:10px}
+  .card{padding:8px 14px; font-size:23px; gap:6px}
+  .note{font-size:22px; padding:6px 12px; margin-top:6px}
+  .def{font-size:24px; padding:8px 14px}
+  .tbl{font-size:22px; line-height:1.35}
+  .tbl td{padding:8px 8px}
+  .tbl th{padding:7px 8px}
+  h1{font-size:clamp(23px,3vw,32px)}
+  .sub{font-size:22px; margin-bottom:2px}
+  .diag{max-height:300px}
+  .twocol svg{max-height:270px}
+  .fact{padding:6px 10px}
+  .flowband{padding:5px 14px}
+  .factband{gap:8px; margin-top:6px}
+  .twopanel{gap:8px}
+  .panel-title{font-size:24px; margin-bottom:4px}
+  .miss-row{line-height:1.12;margin-bottom:0}
+  .bigquote{font-size:25px; padding:4px 10px}
+  .twocol{gap:12px}
+  [style*="font-size:42px"]{font-size:34px !important}
+}
+
+/* ---------- 自适应：留白较多的页整体等比放大（由脚本按可用高度计算） ---------- */
+/* ── unified visual system ── */
+.headwrap{flex:none}
+.body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.body > .twocol,.body > .vsplit,.body > .tgrid,.body > .cmp{width:100%}
+
+
+.bigquote{font-size:28px;line-height:1.25;padding:16px 20px;border-left:10px solid #1E88E5;background:linear-gradient(90deg,#EAF4FF,#F8FCFF);border-radius:14px;box-shadow:0 4px 16px rgba(31,72,110,.06)}
+.note,.hl{font-size:24px;line-height:1.3;padding:12px 16px;border-radius:12px;margin-top:0}
+.formula{font-size:30px;padding:12px 18px;border-radius:12px;background:#F4FAFF;border:2px solid #dce6f0}
+
+/* tables */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:24px;line-height:1.3;border:2px solid #dce6f0;border-radius:14px;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.cmp th{font-size:24px;color:#fff;background:#15334f;padding:12px 16px;font-weight:800}
+.cmp td{padding:12px 16px;border-bottom:1px solid #e6eef7;vertical-align:middle}
+.cmp tbody tr:nth-child(even) td{background:#F8FBFF}
+.cmp tbody tr:last-child td{border-bottom:none}
+.cmp th:first-child{border-radius:12px 0 0 0}
+.cmp th:last-child{border-radius:0 12px 0 0}
+.cmp td:first-child{font-weight:800;color:#12507e;background:#EAF2FA}
+.cmp tbody tr:nth-child(even) td:first-child{background:#E7F0F9}
+
+/* cards */
+.tgrid{display:grid;gap:16px;flex:0 0 auto;align-content:center;min-height:0}
+.tgrid.c1{grid-template-columns:1fr}
+.tgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbox{--accent:#1E88E5;position:relative;overflow:visible;border:2px solid #dce6f0;border-radius:16px;padding:18px 18px 16px;background:#F7FBFF;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;min-height:0;box-shadow:0 5px 18px rgba(31,72,110,.07)}
+.tbox:before{content:"";position:absolute;left:0;top:0;right:0;height:7px;background:var(--accent);border-radius:12px 12px 0 0}
+.tbox.blue{--accent:#1E88E5;background:#F7FBFF}
+.tbox.green{--accent:#2E7D32;background:#F7FCF8}
+.tbox.amber{--accent:#a57d12;background:#FFFCF5}
+.tbox.red{--accent:#C62828;background:#FFF8F7}
+.tbox h3{font-size:26px;line-height:1.2;margin:0;font-weight:800;color:#15334f}
+.tbox div,.tbox p{font-size:24px;line-height:1.3;margin:0;font-weight:400;color:#3d4d5c}
+
+/* split and figure */
+.vsplit{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1 0 auto;align-items:center;min-height:0}
+.figure{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:10px;box-shadow:0 6px 22px rgba(31,72,110,.08);display:flex;align-items:center;justify-content:center;min-height:0}
+.figure svg{max-height:430px}
+.shotbox{text-align:center;background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:12px;min-height:0;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.caseimg{width:100%;max-height:350px;object-fit:contain;border-radius:10px;display:block}
+.zoomable{cursor:zoom-in;transition:transform .15s ease,filter .15s ease;max-width:100%}
+.zoomable:hover{filter:brightness(1.04)}
+.zoomable.zoomed{position:fixed;left:3vw;top:3vh;transform:none;width:94vw;height:94vh;max-width:94vw;max-height:94vh;object-fit:contain;z-index:9999;box-shadow:0 12px 48px rgba(0,0,0,.45);cursor:zoom-out}
+#zoomOverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:9998}
+#zoomOverlay.on{display:block}
+
+/* definition hero */
+.keydis{background:linear-gradient(135deg,#EAF4FF,#F8FCFF);border:3px solid #1E88E5;border-left:10px solid #C62828;border-radius:18px;padding:20px 22px;font-size:31px;line-height:1.25;color:#12507e;font-weight:700;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.keydis b{font-size:36px;color:#15334f}
+
+/* dynamic steps */
+.dyn{display:flex;flex-direction:column;gap:10px;flex:1 0 auto;min-height:0;background:#F7FBFF;border:2px solid #dce6f0;border-radius:18px;padding:16px}
+.cstep{display:none;align-items:flex-start;gap:12px;border-left:6px solid #1E88E5;background:#fff;border:1px solid #dce6f0;border-radius:12px;padding:14px 16px;font-size:25px;line-height:1.28;box-shadow:0 3px 10px rgba(31,72,110,.05)}
+.cstep.on{display:flex}
+.cstep.current{box-shadow:0 0 0 3px rgba(30,136,229,.24);background:#EAF4FF}
+.cstep .k{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#1E88E5;color:#fff;font-size:24px;font-weight:900;align-items:center;justify-content:center;flex:none}
+.dynbar{display:flex;gap:12px;align-items:center;justify-content:center;flex:none;margin-top:4px;flex-wrap:nowrap}
+.dynbtn{font:inherit;font-size:22px;font-weight:800;padding:9px 22px;border:0;border-radius:999px;color:#fff;background:linear-gradient(135deg,#1E88E5,#2E7D32);box-shadow:0 3px 8px rgba(0,0,0,.16);cursor:pointer;white-space:nowrap}
+.dynbtn.secondary{background:#7b8b9b}
+.dynbtn:disabled{opacity:.55;cursor:default}
+.dynlab{font-size:22px;font-weight:800;color:#5b6b7b;white-space:nowrap}
+
+/* stat cards */
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:18px;text-align:center;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.stat .num{font-size:48px;line-height:1;font-weight:900;color:#1E88E5}
+.stat.green .num{color:#2E7D32}.stat.amber .num{color:#a57d12}.stat.red .num{color:#C62828}
+.stat .lbl{font-size:24px;line-height:1.3;color:#3d4d5c;margin-top:10px}
+
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr;gap:5px}
+.sumitem{background:#F8FBFF;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:7px 12px;font-size:24px;line-height:1.2}
+.sumitem b{display:inline-block;min-width:34px;color:#1E88E5}
+.bl{display:inline-block;min-width:110px;text-align:center;font-weight:800;border-bottom:2px solid #cfdbe8;color:#5b6b7b}
+.result-panel{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:18px;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.rp-title{font-size:26px;font-weight:900;color:#15334f;margin-bottom:10px;text-align:center}
+.rp-answer{font-size:30px;font-weight:900;color:#1E88E5;text-align:center;margin-top:12px;padding:10px;border-radius:12px;background:#EAF4FF}
+.panel{background:#F8FBFF;border:2px solid #dce6f0;border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(31,72,110,.07)}
+.panel-title{font-size:27px;padding:8px 12px;margin-bottom:10px}
+.miss-row{font-size:24px;line-height:1.28;padding:12px 14px;margin-bottom:8px}
+.defstrip{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:12px;padding:12px 16px;font-size:24px;line-height:1.3;color:#15334f;font-weight:700}
+.defstrip b{font-size:26px;color:#12507e}
+.gallery{display:grid;grid-template-columns:1.5fr 0.9fr;gap:16px;align-items:center;flex:1 0 auto;min-height:0}
+.gallery-stage{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:10px;box-shadow:0 6px 22px rgba(31,72,110,.08);text-align:center}
+.gallery-img{max-height:47vh;width:100%;object-fit:contain;border-radius:10px;display:block}
+.gallery-cap{font-size:24px;line-height:1.3;color:#15334f;font-weight:800;margin-top:8px}
+.gallery-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.gallery-nav button{font:inherit;font-size:24px;font-weight:800;padding:8px 18px;border:0;border-radius:999px;background:#1E88E5;color:#fff;cursor:pointer}
+.gallery-nav button:disabled{opacity:.45;cursor:default}
+.gallery-count{font-size:24px;font-weight:800;color:#5b6b7b}
+.gallery-dots,.gdots{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gallery-dots span,.gdots span{width:14px;height:14px;border-radius:50%;background:#cfdbe8;cursor:pointer}
+.gallery-dots span.on,.gdots span.on{background:#1E88E5;transform:scale(1.2)}
+.calc td:not(:first-child),.calc th:not(:first-child){text-align:center}
+.calc td.num{font-variant-numeric:tabular-nums}
+
+@media (max-height: 820px){
+  h1{font-size:34px}
+  .bigquote{font-size:25px;padding:12px 16px}
+  .cmp,.cmp th,.tbox h3,.tbox div,.tbox p,.cstep,.sumitem{font-size:21px}
+  .cmp th,.cmp td{padding:8px 10px}
+  .tbox{padding:12px 14px;gap:4px}
+  .figure svg{max-height:300px}
+  .caseimg{max-height:240px}
+  .stat .num{font-size:38px}
+  .dyn{padding:10px}.cstep{padding:10px 12px}.cstep .k{width:38px;height:38px;font-size:22px}
+}
+@media (max-width:1500px) and (max-height:940px){
+  .result-panel{padding:12px}
+  .rp-title{font-size:24px;margin-bottom:6px}
+  .rp-answer{font-size:26px;margin-top:8px;padding:8px}
+  .cmp th,.cmp td{padding:8px 10px}
+}
+@media (max-height:820px){
+  h1{font-size:28px}
+  .body{gap:6px}
+  .bigquote{font-size:22px;padding:8px 12px}
+  .note,.hl{font-size:20px;padding:6px 10px}
+  .cmp,.cmp th,.tbox h3,.tbox div,.tbox p,.cstep,.sumitem,.miss-row{font-size:20px}
+  .cmp th,.cmp td{padding:6px 8px}
+  .tbox{padding:8px 10px;gap:2px}
+  .figure svg{max-height:240px}
+  .caseimg{max-height:200px}
+  .stat{padding:8px}
+  .stat .num{font-size:30px}
+  .stat .lbl{font-size:20px;margin-top:6px}
+  .dyn{padding:8px}.cstep{padding:8px 10px}.cstep .k{width:32px;height:32px;font-size:22px}
+  .dynbtn{font-size:20px;padding:6px 14px}.dynlab{font-size:22px}
+  .result-panel{padding:10px}.rp-title{font-size:22px}.rp-answer{font-size:22px;margin-top:6px;padding:6px}
+  .keydis{font-size:24px;padding:10px}.keydis b{font-size:28px}
+  .panel{padding:8px}.panel-title{font-size:22px;padding:5px 8px;margin-bottom:6px}
+  .miss-row{padding:6px 8px;margin-bottom:4px}
+  .sumgrid{gap:6px}.sumitem{padding:7px 9px}.bl{min-width:70px}
+}
+@media (max-height:820px){
+  .slide[data-i="4"] .result-panel,.slide[data-i="5"] .result-panel{padding:6px}
+  .slide[data-i="4"] .rp-answer,.slide[data-i="5"] .rp-answer{font-size:20px;margin-top:3px;padding:3px}
+  .slide[data-i="4"] .rp-title,.slide[data-i="5"] .rp-title{font-size:20px;margin-bottom:3px}
+  .slide[data-i="4"] .cmp th,.slide[data-i="4"] .cmp td,.slide[data-i="5"] .cmp th,.slide[data-i="5"] .cmp td{padding:3px 6px}
+  .slide[data-i="4"] .bigquote,.slide[data-i="5"] .bigquote{padding:4px 10px}
+  .slide[data-i="4"] .note,.slide[data-i="5"] .note{padding:3px 8px}
+  .slide[data-i="14"] .sumgrid{gap:3px}
+  .slide[data-i="14"] .sumitem{padding:3px 7px;font-size:19px;line-height:1.1}
+  .slide[data-i="14"] .bl{min-width:56px}
+  .slide[data-i="14"] h1{font-size:26px}
+}
+.slide .content .bigquote{font-size:28px !important}
+.slide .content .tbox h3,.slide .content .panel-title,.slide .content .rp-title{font-size:26px !important}
+.slide .content .formula{font-size:26px !important}
+.slide .content .stat .num{font-size:44px !important}
+.slide .content .stat .lbl{font-size:24px !important}
+.slide .content .big-btn,.slide .content .rp-answer{font-size:24px !important}
+.slide .content .cstep .k{font-size:22px !important}
+.slide .content{zoom:1 !important}
+@media (max-height:820px){
+  .body{gap:4px}
+  .bigquote,.note,.hl,.defstrip{padding:5px 10px;line-height:1.12}
+  .cmp th,.cmp td{padding:4px 8px;line-height:1.1}
+  .tgrid{gap:6px}
+  .tbox{padding:7px 10px;gap:2px}
+  .figure svg{max-height:210px}
+  .caseimg{max-height:175px}
+   .gallery-cap{margin-top:3px}
+  .gallery-nav,.gallery-dots,.gdots{margin-top:3px;gap:6px}
+  .gallery-dots span,.gdots span{width:10px;height:10px}
+  .stat{padding:5px}.stat .num{font-size:34px}
+  .dyn{padding:6px;gap:4px}.cstep{padding:5px 8px}.cstep .k{width:28px;height:28px}
+  .result-panel{padding:6px}.rp-title{margin-bottom:3px}.rp-answer{margin-top:3px;padding:3px}
+  .panel{padding:6px}.panel-title{margin-bottom:3px;padding:4px 8px}
+  .miss-row{padding:5px 8px;margin-bottom:3px}
+  .sumgrid{gap:4px}.sumitem{padding:4px 8px}.bl{min-width:60px}
+  .slide[data-i="6"] .figure svg,.slide[data-i="7"] .figure svg{max-height:160px}
+  .slide[data-i="8"] .caseimg,.slide[data-i="9"] .caseimg{max-height:150px}
+   .slide[data-i="2"] .keydis{font-size:24px;padding:5px 10px}
+  .slide[data-i="2"] .keydis b{font-size:26px}
+  .slide[data-i="8"] .caseimg,.slide[data-i="9"] .caseimg{max-height:130px}
+  .slide[data-i="8"] .shotbox,.slide[data-i="9"] .shotbox{padding:4px}
+  .slide[data-i="8"] .tbox,.slide[data-i="9"] .tbox{padding:4px 8px;gap:0}
+  .slide[data-i="8"] .bigquote,.slide[data-i="9"] .bigquote{padding:4px 10px}
+}
+
+/* p4–p6 step pages: 821–940px height (e.g. 1600×900) 时收紧，避免展开到末步后溢出版面 */
+@media (min-height:821px) and (max-height:940px){
+  .cstep{padding:8px 12px;line-height:1.15}
+  .cstep .k{width:32px;height:32px}
+  .dyn{padding:8px;gap:6px}
+  .dynbtn{padding:6px 14px}
+  .dynbar{margin-top:0}
+  .slide[data-i="4"] .cstep{padding:6px 12px}
+  .slide[data-i="4"] .dyn{padding:6px;gap:4px}
+  .slide[data-i="4"] .bigquote{padding:5px 12px}
+}
+@media (max-height:820px){
+  .slide[data-i="4"] .cstep{padding:3px 8px}
+  .slide[data-i="4"] .dyn{gap:2px;padding:4px}
+  .slide[data-i="4"] .formula.eqbox{padding:2px 8px;line-height:1.15}
+  .slide[data-i="4"] .bigquote{padding:3px 10px;line-height:1.2}
+}
+
+/* ── font iron law floor: body text >=24px; badges may be 22px ── */
+.slide .content .sub,.slide .content .tag,.slide .content .note,.slide .content .hl,
+.slide .content .cmp,.slide .content .cmp th,.slide .content .cmp td,
+.slide .content .tbox div,.slide .content .tbox p,.slide .content .miss-row,
+.slide .content .cstep,.slide .content .dynbtn,.slide .content .dynlab,
+.slide .content .gallery-cap,.slide .content .gallery-nav button,.slide .content .gallery-count,.slide .content .gcount,
+.slide .content .sumitem,.slide .content .bl,.slide .content .defstrip,
+.slide.cover .author,.slide.cover .course-tag,.slide.cover .sub,.slide .content .author{font-size:24px !important}
+.slide .content .bigquote{font-size:28px !important}
+.slide .content .tbox h3,.slide .content .panel-title,.slide .content .rp-title{font-size:26px !important}
+.slide .content .formula{font-size:26px !important}
+.slide .content .stat .num{font-size:44px !important}
+.slide .content .stat .lbl{font-size:24px !important}
+.slide .content .big-btn,.slide .content .rp-answer{font-size:24px !important}
+.slide .content .cstep .k{font-size:22px !important}
+.slide .content{zoom:1 !important}
+
+/* p3: sample table columns appear with the steps */
+.slide[data-i="3"] .cmp{display:none}
+.slide[data-i="3"][data-step="2"] .cmp,
+.slide[data-i="3"][data-step="3"] .cmp,
+.slide[data-i="3"][data-step="4"] .cmp,
+.slide[data-i="3"][data-step="5"] .cmp{display:table}
+.slide[data-i="3"][data-step="2"] .cmp .c-qty,
+.slide[data-i="3"][data-step="2"] .cmp .c-p1,
+.slide[data-i="3"][data-step="2"] .cmp .c-p2,
+.slide[data-i="3"][data-step="3"] .cmp .c-p1,
+.slide[data-i="3"][data-step="3"] .cmp .c-p2{display:none}
+
+/* p12: 表头 22px，五列留出间隙 */
+.slide[data-i="12"] .cmp th{font-size:22px !important;padding-left:6px;padding-right:6px}
+
+/* ── p14 summary: single-column checklist, roomier ── */
+.slide[data-i="14"] .body{gap:10px}
+.slide[data-i="14"] .sumgrid{display:flex;flex-direction:column;gap:6px}
+.slide[data-i="14"] .sumitem{display:flex;align-items:flex-start;gap:10px;background:#F8FBFF;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:7px 14px;font-size:24px;line-height:1.24}
+.slide[data-i="14"] .sumitem .sn{flex:none;display:inline-flex;width:32px;height:32px;border-radius:50%;background:#1E88E5;color:#fff;font-size:22px;font-weight:900;align-items:center;justify-content:center;margin-top:1px}
+.slide[data-i="14"] .sumitem b{color:#1E88E5}
+.slide[data-i="14"] .sumitem .stext{flex:1;min-width:0}
+.slide[data-i="14"] .bl{min-width:96px}
+@media (max-height:820px){
+  .slide[data-i="14"] .body{gap:3px}
+  .slide[data-i="14"] .sumgrid{gap:5px}
+  .slide[data-i="14"] .sumitem{padding:6px 12px;line-height:1.18}
+  .slide[data-i="14"] .sumitem .sn{width:30px;height:30px}
+  .slide[data-i="14"] .bl{min-width:56px}
+}
+</style></head>
+<body>
+<div class="view stage"><div class="slide cover active" data-i="1"><div class="course-tag">IGCSE Economics · Section 4</div><h1>Price level</h1><div class="sep"></div><div class="sub" style="margin-top:10px">Consumer price index (CPI) calculation · inflation causes</div><div class="author">DR. JIA · © 2026</div><div class="botbar"></div></div>
+<div class="slide" data-i="2"><div class="content"><div class="headwrap"><h1>Price level, inflation and deflation</h1></div><div class="body"><div class="vsplit"><div><div class="keydis"><b>Price level</b><br>The average level of prices in the whole economy.</div><div class="tgrid c3" style="margin-top:10px"><div class="tbox green"><h3>Inflation</h3><div>A sustained rise in the general price level.</div></div><div class="tbox amber"><h3>Disinflation</h3><div>Inflation rate falls: 10% → 7%. Prices still rise.</div></div><div class="tbox red"><h3>Deflation</h3><div>A fall in the general price level.</div></div></div><div class="hl" style="margin-top:10px">Disinflation ≠ deflation. Falling inflation does not mean prices are falling.</div></div><div class="shotbox"><img class="zoomable" src="photos/news_house_price.png" alt="Chinese news report on housing prices" style="max-height:360px;width:100%;object-fit:contain;border-radius:8px"></div></div></div></div></div>
+<div class="slide" data-i="3"><div class="content"><div class="headwrap"><h1>Building a price index: steps and sample data</h1></div><div class="body"><div class="vsplit"><div class="dyn" data-tag="build"><div class="cstep on current" data-step="1"><span class="k">1</span><div><b>Base year</b><br>Choose a normal year and set its index to 100.</div></div><div class="cstep" data-step="2"><span class="k">2</span><div><b>Spending survey</b><br>Find out what households buy and how much they spend.</div></div><div class="cstep" data-step="3"><span class="k">3</span><div><b>Weights</b><br>Weights reflect the proportion spent on each item.</div></div><div class="cstep" data-step="4"><span class="k">4</span><div><b>Collect prices</b><br>Collect prices for the same items from many outlets.</div></div><div class="cstep" data-step="5"><span class="k">5</span><div><b>Weighted index</b><br>Combine weights and price changes into one index.</div></div><div class="dynbar"><button class="dynbtn" type="button" data-act="next">▶ Next step</button><button class="dynbtn secondary" type="button" data-act="reset">↺ Reset</button><span class="dynlab">Step 1 / 5 · ○●○○○</span></div></div><div><table class="cmp calc"><thead><tr><th class="c-cat">Category</th><th class="c-qty">Qty</th><th class="c-p1">Base price</th><th class="c-p2">New price</th></tr></thead><tbody><tr><td class="c-cat">Food</td><td class="c-qty">40</td><td class="c-p1">$1.00</td><td class="c-p2">$1.10</td></tr><tr><td class="c-cat">Housing</td><td class="c-qty">10</td><td class="c-p1">$1.00</td><td class="c-p2">$0.95</td></tr><tr><td class="c-cat">Transport</td><td class="c-qty">25</td><td class="c-p1">$1.00</td><td class="c-p2">$1.00</td></tr><tr><td class="c-cat">Entertainment</td><td class="c-qty">25</td><td class="c-p1">$1.00</td><td class="c-p2">$1.08</td></tr></tbody></table><div class="note">The same data will be used in both calculation methods.</div></div></div></div></div></div>
+<div class="slide" data-i="4"><div class="content"><div class="headwrap"><h1>A · Basket value method</h1></div><div class="body"><div class="bigquote">Hold the basket fixed. Count what the <b>same basket</b> costs now.</div>
+<div class="formula eqbox" style="font-size:26px">Inflation rate = (CPI this year &#8722; CPI previous year) &#247; CPI previous year &#215; 100</div><div class="vsplit"><div><div class="dyn" data-tag="basket"><div class="cstep on current" data-step="1"><span class="k">1</span><div><b>Fix the quantities</b><br>40 food, 10 housing, 25 transport, 25 entertainment.</div></div><div class="cstep" data-step="2"><span class="k">2</span><div><b>Base basket cost</b><br>40×$1 + 10×$1 + 25×$1 + 25×$1 = <b>$100</b>.</div></div><div class="cstep" data-step="3"><span class="k">3</span><div><b>New basket cost</b><br>40×$1.10 + 10×$0.95 + 25×$1 + 25×$1.08 = <b>$105.50</b>.</div></div><div class="cstep" data-step="4"><span class="k">4</span><div><b>CPI</b><br>105.50 ÷ 100 × 100 = <b>105.5</b>.</div></div><div class="cstep" data-step="5"><span class="k">5</span><div><b>Inflation rate</b><br>(105.5 − 100) ÷ 100 × 100 = <b>5.5%</b>.</div></div><div class="dynbar"><button class="dynbtn" type="button" data-act="next">▶ Next step</button><button class="dynbtn secondary" type="button" data-act="reset">↺ Reset</button><span class="dynlab">Step 1 / 5 · ○●○○○</span></div></div></div><div class="result-panel"><div class="rp-title">Same basket · two dates</div><table class="cmp calc"><thead><tr><th>Category</th><th>Base cost</th><th>New cost</th></tr></thead><tbody><tr><td>Food</td><td>$40</td><td>$44</td></tr><tr><td>Housing</td><td>$10</td><td>$9.50</td></tr><tr><td>Transport</td><td>$25</td><td>$25</td></tr><tr><td>Entertainment</td><td>$25</td><td>$27</td></tr><tr><td><b>Total</b></td><td><b>$100</b></td><td><b>$105.50</b></td></tr></tbody></table><div class="rp-answer">CPI 105.5 · inflation 5.5%</div></div></div><div class="note g">This route follows the idea of a fixed basket directly.</div></div></div></div>
+<div class="slide" data-i="5"><div class="content"><div class="headwrap"><h1>B · Weight method</h1></div><div class="body"><div class="bigquote">Textbook route: weight each <b>price relative</b> by its share of spending.</div><div class="vsplit"><div><div class="dyn" data-tag="weight"><div class="cstep on current" data-step="1"><span class="k">1</span><div><b>Weights from base spending</b><br>Food 40/100 = 0.40; housing 0.10; transport 0.25; entertainment 0.25.</div></div><div class="cstep" data-step="2"><span class="k">2</span><div><b>Price relatives</b><br>+10% → 110; −5% → 95; 0% → 100; +8% → 108.</div></div><div class="cstep" data-step="3"><span class="k">3</span><div><b>Weight × price relative</b><br>0.40×110 = 44.0; 0.10×95 = 9.5; 0.25×100 = 25.0; 0.25×108 = 27.0.</div></div><div class="cstep" data-step="4"><span class="k">4</span><div><b>Add and convert</b><br>44.0 + 9.5 + 25.0 + 27.0 = 105.5. Inflation = 105.5 − 100 = <b>5.5%</b>.</div></div><div class="dynbar"><button class="dynbtn" type="button" data-act="next">▶ Next step</button><button class="dynbtn secondary" type="button" data-act="reset">↺ Reset</button><span class="dynlab">Step 1 / 4 · ○●○○</span></div></div></div><div class="result-panel"><div class="rp-title">Weights × price relatives</div><table class="cmp calc"><thead><tr><th>Category</th><th>Weight</th><th>Relative</th><th>Contribution</th></tr></thead><tbody><tr><td>Food</td><td>0.40</td><td>110</td><td>44.0</td></tr><tr><td>Housing</td><td>0.10</td><td>95</td><td>9.5</td></tr><tr><td>Transport</td><td>0.25</td><td>100</td><td>25.0</td></tr><tr><td>Entertainment</td><td>0.25</td><td>108</td><td>27.0</td></tr><tr><td><b>Total</b></td><td><b>1.00</b></td><td><b>—</b></td><td><b>105.5</b></td></tr></tbody></table><div class="rp-answer">CPI 105.5 · inflation 5.5%</div></div></div><div class="note g">This is Table 28.2 in the textbook.</div></div></div></div>
+<div class="slide" data-i="6"><div class="content"><div class="headwrap"><h1>Demand-pull inflation</h1></div><div class="body"><div class="bigquote">Demand-pull inflation occurs when the price level is <b>pulled up by excess demand</b>.</div><div class="vsplit"><div class="figure"><svg class="diag" viewBox="0 0 420 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Demand-pull inflation: AD shifts right</title>
+<defs><marker id="mDP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1E88E5" stroke-width="1.7" stroke-linecap="round"/></marker></defs>
+<line x1="45" y1="270" x2="390" y2="270" stroke="#7b8b9b" stroke-width="2"/>
+<line x1="45" y1="270" x2="45" y2="40" stroke="#7b8b9b" stroke-width="2"/>
+<text x="220" y="305" text-anchor="middle" font-size="26" fill="#15334f">Real GDP</text>
+<text x="95" y="175" text-anchor="middle" font-size="26" fill="#15334f" transform="rotate(-90 27 155)">Price level</text>
+<path d="M45 230 H245 C285 230 315 215 335 175 C345 145 335 100 335 50" fill="none" stroke="#2E7D32" stroke-width="3"/>
+<line x1="65" y1="20" x2="365" y2="170" stroke="#7b8b9b" stroke-width="2.6"/>
+<line x1="115" y1="20" x2="415" y2="170" stroke="#1E88E5" stroke-width="3"/>
+<line x1="230" y1="100" x2="270" y2="100" stroke="#1E88E5" stroke-width="3" marker-end="url(#mDP)"/>
+<text x="75" y="42" font-size="26" font-weight="800" fill="#7b8b9b">AD₀</text>
+<text x="195" y="42" font-size="26" font-weight="800" fill="#1E88E5">AD₁</text>
+<text x="342" y="70" font-size="26" font-weight="800" fill="#2E7D32">AS</text>
+</svg></div><div class="tgrid c1"><div class="tbox blue"><h3>Where AD rises</h3><div>Higher C, I, G or (X − M) raises AD.</div></div><div class="tbox amber"><h3>Spare capacity</h3><div>AD right → output ↑; the price level ~ unchanged.</div></div><div class="tbox red"><h3>Full employment</h3><div>AD right → mainly price level ↑; no more output.</div></div></div></div><div class="note g"><b>Monetary inflation</b>: money supply grows faster than output — a demand-pull form.</div></div></div></div>
+<div class="slide" data-i="7"><div class="content"><div class="headwrap"><h1>Cost-push inflation</h1></div><div class="body"><div class="bigquote">Cost-push inflation occurs when the price level is <b>pushed up by higher production costs</b>.</div><div class="vsplit"><div class="figure"><svg class="diag" viewBox="0 0 420 330" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Cost-push inflation: AS shifts left</title>
+<defs><marker id="mCP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2E7D32" stroke-width="1.7" stroke-linecap="round"/></marker></defs>
+<line x1="45" y1="270" x2="390" y2="270" stroke="#7b8b9b" stroke-width="2"/>
+<line x1="45" y1="270" x2="45" y2="40" stroke="#7b8b9b" stroke-width="2"/>
+<text x="220" y="305" text-anchor="middle" font-size="26" fill="#15334f">Real GDP</text>
+<text x="95" y="175" text-anchor="middle" font-size="26" fill="#15334f" transform="rotate(-90 27 155)">Price level</text>
+<path d="M80 230 H270 C310 230 340 215 360 175 C370 145 360 100 360 50" fill="none" stroke="#7b8b9b" stroke-width="2.6"/>
+<path d="M45 210 H230 C270 210 300 195 320 155 C330 125 320 80 320 50" fill="none" stroke="#2E7D32" stroke-width="3"/>
+<line x1="65" y1="20" x2="365" y2="170" stroke="#1E88E5" stroke-width="3"/>
+<line x1="280" y1="200" x2="240" y2="200" stroke="#2E7D32" stroke-width="3" marker-end="url(#mCP)"/>
+<text x="250" y="42" font-size="26" font-weight="800" fill="#1E88E5">AD</text>
+<text x="80" y="195" font-size="26" font-weight="800" fill="#2E7D32">AS₁</text>
+<text x="365" y="205" font-size="26" font-weight="800" fill="#7b8b9b">AS₀</text>
+</svg></div><div class="tgrid c1"><div class="tbox red"><h3>Wages</h3><div>Wages above productivity raise labour costs.</div></div><div class="tbox red"><h3>Raw materials</h3><div>Oil and imported materials raise costs sharply.</div></div><div class="tbox amber"><h3>Other costs</h3><div>Indirect taxes, capital goods, profit margins.</div></div></div></div><div class="note g">Higher costs shift <b>AS left</b> → P ↑, Y ↓. A wage–price spiral may follow.</div></div></div></div>
+<div class="slide" data-i="8"><div class="content"><div class="headwrap"><h1>Case: US oil crisis inflation</h1></div><div class="body"><div class="bigquote">A classic <b>cost-push / supply shock</b>.</div><div class="vsplit"><div class="shotbox"><img class="zoomable" src="photos/oil_crisis_us.png" alt="US inflation during the 1970s oil shocks" style="caseimg"></div><div><div class="tgrid c1"><div class="tbox red"><h3>Shock</h3><div>The 1973 oil embargo sharply raised oil and energy costs.</div></div><div class="tbox amber"><h3>Chain</h3><div>Raw material costs ↑ → AS left → price level ↑ and output ↓.</div></div><div class="tbox green"><h3>Lesson</h3><div>Imported raw materials can import inflation from other countries.</div></div></div></div></div></div></div></div>
+<div class="slide" data-i="9"><div class="content"><div class="headwrap"><h1>Case: US pandemic inflation</h1></div><div class="body"><div class="bigquote">A mainly <b>demand-pull shock</b>, with supply-side complications.</div><div class="vsplit"><div class="shotbox"><img class="zoomable" src="photos/pandemic_inflation_us.png" alt="US inflation after the pandemic" style="caseimg"></div><div><div class="tgrid c1"><div class="tbox blue"><h3>Demand support</h3><div>Reopening and fiscal support raised C and G → AD right.</div></div><div class="tbox amber"><h3>Supply chain</h3><div>Restrictions also disrupted supply, adding cost-push pressure.</div></div><div class="tbox green"><h3>Lesson</h3><div>Real events can mix shocks; classification depends on the main driver.</div></div></div></div></div></div></div></div>
+<div class="slide" data-i="10"><div class="content"><div class="headwrap"><h1>Cause sorting</h1></div><div class="body"><div id="causeQuiz" style="width:100%"></div><div class="note">Do not say &#8220;inflation is caused by a rise in prices&#8221;. Give the <b>reason</b> the price level rises.</div></div></div></div>
+<div class="slide" data-i="11"><div class="content"><div class="headwrap"><h1>Hyperinflation</h1></div><div class="body"><div class="bigquote">Hyperinflation is when prices rise at an <b>out-of-control rate</b> — usually above 50% per month.</div><div class="gallery" data-tag="hyper"><div class="gallery-stage"><img class="zoomable gallery-img" src="photos/hyper_weimar_note.jpg" alt="Weimar Germany hyperinflation" data-cap="Weimar Germany, 1923 — children stack bundles of worthless banknotes."><div class="gallery-cap">Weimar Germany, 1923 — children stack bundles of worthless banknotes.</div><div class="gallery-nav"><button class="gprev" type="button">◀ Prev</button><span class="gcount">1 / 6</span><button class="gnext" type="button">Next ▶</button></div><div class="gdots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="tgrid c1"><div class="tbox blue"><h3>Mainly demand-pull</h3><div>Gov spending ↑ and money printing ↑ push AD right. Money grows faster than output.</div></div><div class="tbox red"><h3>AS is damaged too</h3><div>Money fails → barter, shorter production, capital outflow, melting tax base.</div></div><div class="note" style="margin-top:0">Mainly demand-pull; money failure then destroys AS.</div></div><div class="gallery-data" style="display:none">photos/hyper_weimar_note.jpg|Weimar Germany|Weimar Germany, 1923 — children stack bundles of worthless banknotes.||photos/hyperinflation_weimar.png|Money loses value fastest|Countries where money loses value fastest — the purchasing power of $100 by the end of 2025.||photos/hyper_china_1949_a.jpg|China 1948–49|China 1948–49 — a 5,000,000-yuan note: denominations soared as the currency collapsed.||photos/hyper_recent_cases_a.jpg|Zimbabwe|Zimbabwe — a 100 trillion dollar note illustrates hyperinflation.||photos/hyper_venezuela_maduro_arrest.png|Venezuela|Venezuela — Maduro speaking, and after his arrest.||photos/hyper_iran_protest.png|Iran|Iran — rapid currency depreciation can trigger social unrest.</div></div></div></div></div>
+<div class="slide" data-i="12"><div class="content"><div class="headwrap"><h1>Reading multi-year CPI data</h1></div><div class="body">
+<div class="sub">The first year is the base (CPI = 100). A later year can be the base too &#8212; always read the column heading.</div>
+<div class="vsplit" style="grid-template-columns:1.25fr 0.75fr;gap:16px;align-items:center">
+  <table class="cmp calc" style="table-layout:fixed"><thead><tr><th style="width:8%">Year</th><th style="width:18.5%">CPI<br>(2020=100)</th><th style="width:18.5%">CPI<br>(2022=100)</th><th style="width:33%">CPI<br>(year before=100)</th><th style="width:22%">Inflation rate</th></tr></thead><tbody>
+    <tr><td>2020</td><td>100.0</td><td>88.2</td><td>100.0</td><td>&#8212;</td></tr>
+    <tr><td>2021</td><td>105.0</td><td>92.6</td><td>105.0</td><td>+5.0%</td></tr>
+    <tr><td>2022</td><td>113.4</td><td>100.0</td><td>108.0</td><td>+8.0%</td></tr>
+    <tr><td>2023</td><td>116.8</td><td>103.0</td><td>103.0</td><td>+3.0%</td></tr>
+    <tr><td>2024</td><td>119.1</td><td>105.1</td><td>102.0</td><td>+2.0%</td></tr>
+  </tbody></table>
+  <div class="tbox blue"><h3>Read the base first</h3><div>
+    &#183; 2020 = 100 &#8594; 2024 = 119.1: <b>+19.1% since 2020</b>.<br>
+    &#183; 2022 = 100 &#8594; 2024 = 105.1: <b>+5.1% since 2022</b>.<br>
+    &#183; Year before = 100 &#8594; 2024 = 102.0: <b>+2.0% on 2023</b>.<br>
+    &#183; The base changes the index, not the inflation rate.
+  </div></div>
+</div>
+<div class="hl" style="text-align:center">An index number is not an inflation rate &#8212; read the base year in the column heading.</div>
+</div></div></div>
+<div class="slide" data-i="13"><div class="content"><div class="headwrap"><h1>CPI and other inflation indicators <span style="display:inline-block;font-size:22px;font-weight:800;color:#8a4b12;background:#FFF3D6;border-radius:999px;padding:2px 12px;margin-left:10px;vertical-align:middle;letter-spacing:.05em">EXTENSION</span></h1></div><div class="body">
+<div class="sub">Five price indicators &#8212; what each one measures and where it stops.</div>
+<table class="cmp calc"><thead><tr><th style="width:27%">Indicator</th><th>Key features</th></tr></thead><tbody>
+  <tr><td><b>CPI</b> &#8211; Consumer Price Index</td><td>Price index of a typical consumer&#8217;s basket; reflects household living standards; the default inflation measure in IGCSE Economics.</td></tr>
+  <tr><td><b>RPI</b> &#8211; Retail Price Index</td><td>Mainly used in the UK (so it appears in some IGCSE questions); broadly like the CPI, but besides rent it also includes mortgage interest payments.</td></tr>
+  <tr><td><b>PPI</b> &#8211; Producer Price Index</td><td>Reflects the production-cost pressure facing firms.</td></tr>
+  <tr><td><b>CII</b> &#8211; Core Inflation Index</td><td>CPI excluding food and energy (highly volatile); used to analyse long-term inflation trends.</td></tr>
+  <tr><td><b>GDP deflator</b></td><td>Price level of all final goods and services produced domestically; some prices are loosely linked to household living costs; cannot capture (and may even move opposite to) changes in import prices.</td></tr>
+</tbody></table>
+<div class="note">The <b>CPI</b> is the default 0455 measure. RPI is a UK variant; PPI shows cost pressure; core (CII) strips volatile items; the GDP deflator is the broadest but excludes imports.</div>
+</div></div></div>
+<div class="slide" data-i="14"><div class="content"><div class="headwrap"><h1>Eight things to keep</h1></div><div class="body"><div class="sub">Say it before you see it.</div><div class="sumgrid"><div class="sumitem"><span class="sn">1</span><div class="stext"><b>Inflation</b> is a sustained rise in the <span class="bl" data-a="general price level"></span> &#8212; one price rising is not inflation.</div></div><div class="sumitem"><span class="sn">2</span><div class="stext"><b>Disinflation</b> = inflation rate <span class="bl" data-a="falls"></span>; prices still rise. <b>Deflation</b> = a fall in the general price level.</div></div><div class="sumitem"><span class="sn">3</span><div class="stext"><b>CPI</b> measures inflation using a <span class="bl" data-a="weighted basket"></span> of goods and services.</div></div><div class="sumitem"><span class="sn">4</span><div class="stext"><b>Basket value</b> CPI = new basket cost &#247; base basket cost &#215; 100; <b>weight method</b> = weights &#215; <span class="bl" data-a="price relatives"></span>.</div></div><div class="sumitem"><span class="sn">5</span><div class="stext"><b>Inflation rate</b> = (new CPI &#8722; old CPI) &#247; <span class="bl" data-a="old CPI"></span> &#215; 100.</div></div><div class="sumitem"><span class="sn">6</span><div class="stext"><b>Demand-pull</b> = excess <span class="bl" data-a="demand"></span> pulls the price level up; <b>cost-push</b> = higher <span class="bl" data-a="production costs"></span> push it up.</div></div><div class="sumitem"><span class="sn">7</span><div class="stext"><b>Cost-push</b>: wages rise faster than <span class="bl" data-a="productivity"></span>, or oil / raw-material costs rise; <b>demand-pull</b>: C, G or money supply rises.</div></div><div class="sumitem"><span class="sn">8</span><div class="stext"><b>Hyperinflation</b>: prices rise out of control and <span class="bl" data-a="money"></span> loses its functions (e.g. Weimar 1923).</div></div></div><div style="display:flex;gap:14px;margin-top:6px"><button class="big-btn" id="nb" style="min-width:170px">Next &#9654;</button><button class="big-btn" id="rb" style="min-width:120px">Reset</button></div><div class="note">End of lesson.</div></div></div></div><div class="slide cover" data-i="15"><div class="content" style="justify-content:center;align-items:center"><div class="tag" style="font-size:22px;letter-spacing:.18em;color:#8a99a8">IGCSE ECONOMICS · SECTION 4</div><h1 style="font-size:56px">Thank you.</h1><div class="author" style="margin-top:40px">DR. JIA · © 2026</div></div></div>
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 15</span><button id="nextBtn">▶</button></div></div>
+<div id="zoomOverlay"></div>
+</div>
+<script>
+(function(){
+  var CUR=0, SLIDES=[];
+  function showSlide(i){
+    if(i<0||i>=SLIDES.length)return;
+    SLIDES[CUR].classList.remove('active'); CUR=i; SLIDES[CUR].classList.add('active');
+    var d=document.querySelectorAll('#dots span');
+    for(var k=0;k<d.length;k++)d[k].className=(k===CUR)?'on':'';
+    document.getElementById('pageNum').textContent=(CUR+1)+' / '+SLIDES.length;
+  }
+  function prevSlide(){showSlide(CUR-1);}
+  function nextSlide(){showSlide(CUR+1);}
+  function bootDeck(){
+    SLIDES=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var dots=document.getElementById('dots');
+    SLIDES.forEach(function(s,i){var d=document.createElement('span');d.addEventListener('click',function(){showSlide(i);});dots.appendChild(d);});
+    document.getElementById('prevBtn').addEventListener('click',prevSlide);
+    document.getElementById('nextBtn').addEventListener('click',nextSlide);
+    var m=location.search.match(/[?&]s=(\d+)/);
+    showSlide(m?Math.min(+m[1],SLIDES.length-1):0);
+  }
+  function initDyn(){
+    document.querySelectorAll('.dyn').forEach(function(box){
+      var steps=box.querySelectorAll('.cstep'), btn=box.querySelector('[data-act="next"]'),
+          rst=box.querySelector('[data-act="reset"]'), lab=box.querySelector('.dynlab'), cur=0;
+      var dots=['●'+'○'.repeat(steps.length-1)];
+      for(var i=2;i<=steps.length;i++)dots.push('○'.repeat(i-1)+'●'+'○'.repeat(steps.length-i));
+      function show(n){
+        cur=Math.max(0,Math.min(steps.length-1,n));
+        steps.forEach(function(s,i){s.classList.toggle('on',i<=cur);s.classList.toggle('current',i===cur);});
+        var sl=box.closest('.slide'); if(sl) sl.setAttribute('data-step', cur+1);
+        lab.textContent='Step '+(cur+1)+' / '+steps.length+' · '+dots[cur];
+        btn.textContent=cur===steps.length-1?'✓ Done':'▶ Next step';
+        btn.disabled=cur===steps.length-1;
+      }
+      btn.addEventListener('click',function(){show(cur+1);});
+      rst.addEventListener('click',function(){show(0);});
+      show(0);
+    });
+  }
+  function initBlank(){
+    var all=document.querySelectorAll('span.bl'), k=0, nb=document.getElementById('nb'), rb=document.getElementById('rb');
+    if(nb) nb.addEventListener('click',function(){
+      if(k<all.length){var s=all[k];s.textContent=s.getAttribute('data-a');s.style.color='#15334f';k++;}
+      if(k>=all.length){nb.disabled=true;nb.textContent='All done ✔';}
+    });
+    if(rb) rb.addEventListener('click',function(){all.forEach(function(s){s.textContent='';s.style.color='';});k=0;if(nb){nb.disabled=false;nb.textContent='Next ▶';}});
+  }
+  function initZoom(){
+    var overlay=document.getElementById('zoomOverlay');
+    document.querySelectorAll('img.zoomable').forEach(function(im){
+      im.addEventListener('click',function(e){e.stopPropagation();im.classList.toggle('zoomed');overlay.classList.toggle('on',im.classList.contains('zoomed'));});
+    });
+    overlay.addEventListener('click',function(){
+      document.querySelectorAll('img.zoomable.zoomed').forEach(function(im){im.classList.remove('zoomed');});
+      overlay.classList.remove('on');
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){overlay.classList.remove('on');document.querySelectorAll('img.zoomable.zoomed').forEach(function(im){im.classList.remove('zoomed');});}});
+  }
+  function initGallery(){
+    document.querySelectorAll('.gallery').forEach(function(g){
+      var raw=g.querySelector('.gallery-data'); if(!raw) return;
+      var items=raw.textContent.trim().split('||').filter(function(x){return x.trim();}).map(function(x){
+        var p=x.trim().split('|'); return {src:p[0], alt:p[1], cap:p[2]};
+      });
+      var im=g.querySelector('.gallery-img'), cap=g.querySelector('.gallery-cap'),
+          count=g.querySelector('.gcount'), prev=g.querySelector('.gprev'),
+          next=g.querySelector('.gnext'), dots=g.querySelectorAll('.gdots span'), cur=0;
+      function show(n){
+        cur=(n+items.length)%items.length;
+        im.classList.remove('zoomed');
+        im.src=items[cur].src; im.alt=items[cur].alt; im.dataset.cap=items[cur].cap;
+        cap.textContent=items[cur].cap;
+        count.textContent=(cur+1)+' / '+items.length;
+        dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
+      }
+      prev.addEventListener('click',function(){show(cur-1);});
+      next.addEventListener('click',function(){show(cur+1);});
+      dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+      show(0);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){bootDeck();initDyn();initBlank();initZoom();initGallery();});
+})();
+</script>
+
+<script>
+(function(){
+  function mountQuiz(rootId, QS){
+    var root = document.getElementById(rootId);
+    if(!root) return;
+    var i = 0, score = 0;
+    function render(){
+      var q = QS[i];
+      var h = '<div class="qstem">' + q.s + '</div><div class="qopts">';
+      q.o.forEach(function(t, k){
+        h += '<button class="qopt" data-k="' + k + '">' + String.fromCharCode(65 + k) + '. &nbsp;' + t + '</button>';
+      });
+      h += '</div><div class="qfb" id="' + rootId + 'fb"></div>' +
+           '<div class="qmeta">Question ' + (i + 1) + ' / ' + QS.length + ' &nbsp;·&nbsp; score ' + score + '</div>';
+      root.innerHTML = h;
+      root.querySelectorAll('.qopt').forEach(function(b){
+        b.onclick = function(){
+          var k = +b.dataset.k;
+          root.querySelectorAll('.qopt').forEach(function(x){ x.disabled = true; });
+          if(k === q.a){ b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); root.querySelectorAll('.qopt')[q.a].classList.add('correct'); }
+          document.getElementById(rootId + 'fb').innerHTML = q.e;
+          var nb = document.createElement('button');
+          nb.className = 'big-btn'; nb.style.marginTop = '12px';
+          nb.textContent = (i + 1 < QS.length) ? 'Next \u279c' : 'See result \u2714';
+          nb.onclick = function(){
+            if(i + 1 < QS.length){ i++; render(); } else { finish(); }
+          };
+          root.appendChild(nb);
+        };
+      });
+    }
+    function finish(){
+      root.innerHTML = '<div class="result"><h2>Result</h2><div class="big">' +
+        score + ' / ' + QS.length + '</div>' +
+        '<button class="big-btn ghost" id="' + rootId + 'again">Try again</button></div>';
+      document.getElementById(rootId + 'again').onclick = function(){ i = 0; score = 0; render(); };
+    }
+    render();
+  }
+  var CAUSE_QS = [
+    {s:'Wages rise faster than productivity. Cost-push or demand-pull?', o:['Cost-push','Demand-pull'], a:0,
+     e:'Labour costs rise: the price level is pushed up by higher production costs (AS shifts left).'},
+    {s:'Oil prices rise sharply. Cost-push or demand-pull?', o:['Cost-push','Demand-pull'], a:0,
+     e:'Raw material costs rise &#8212; a cost-push (supply-side) shock.'},
+    {s:'Consumer confidence rises. Cost-push or demand-pull?', o:['Cost-push','Demand-pull'], a:1,
+     e:'Consumption C rises: AD shifts right and pulls the price level up.'},
+    {s:'Government spending rises. Cost-push or demand-pull?', o:['Cost-push','Demand-pull'], a:1,
+     e:'Government spending G rises: AD shifts right &#8212; excess demand pulls the price level up.'},
+    {s:'Money supply grows faster than output. Cost-push or demand-pull?', o:['Cost-push','Demand-pull'], a:1,
+     e:'Excess spending power: money grows faster than output, pulling the price level up.'}
+  ];
+  window.addEventListener('DOMContentLoaded', function(){
+    setTimeout(function(){ mountQuiz('causeQuiz', CAUSE_QS); }, 0);
+  });
+})();
+</script>
+</body>
+</html>

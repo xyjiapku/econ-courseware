@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Economics · Unit 4 · Lesson 26 — Quick glance aims and GDP</title>
+
+<style>
+:root{--blue:#1E88E5;--darkblue:#2E4A6B;--ink:#333;--green:#2E7D32;--red:#C62828;
+      --amber:#F0B429;--teal:#00838F;--gold:#a57d12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:#F2F6FB;
+     color:var(--ink);overflow:hidden;}
+.view{width:100vw;height:100vh;position:relative;overflow:hidden;background:#fff;}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;padding:clamp(22px,2.6vh,40px) clamp(56px,6.5vw,104px) 76px;
+  opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;}
+.slide.active{opacity:1;pointer-events:auto;}
+.content{width:100%;max-width:clamp(620px,88vw,1180px);display:flex;flex-direction:column;flex:1;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;
+     background:linear-gradient(90deg,var(--blue),#64B5F6);display:flex;align-items:center;
+     justify-content:space-between;padding:0 22px;z-index:100;}
+.nav .page{color:#fff;font-size:22px;font-weight:600;}
+.nav .copy{color:rgba(255,255,255,.72);font-size:22px;letter-spacing:.5px;}
+.nav button{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;
+  font-size:clamp(22px,2.2vw,28px);font-weight:700;padding:2px 16px;border-radius:8px;
+  cursor:pointer;transition:.12s;min-width:56px;}
+.nav button:hover{background:rgba(255,255,255,.4);}
+.nav button:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.2s;cursor:pointer;}
+.dots span.on{background:#fff;transform:scale(1.35);}
+
+.cover{justify-content:center;align-items:center;text-align:center;padding-top:0;}
+.cover .course-tag{font-size:clamp(22px,2.4vw,30px);color:#888;margin-bottom:14px;}
+.cover h1{font-size:clamp(42px,6vw,72px);color:#222;font-weight:400;margin-bottom:12px;}
+.cover .sep{width:clamp(60px,8vw,100px);height:2px;background:#ccc;margin:0 auto 22px;}
+.cover .author{font-size:clamp(22px,2.1vw,26px);color:var(--darkblue);letter-spacing:2px;font-weight:700;}
+.cover .botbar{position:absolute;bottom:58px;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--blue),#1A73E8);}
+
+h1{font-size:clamp(27px,3.3vw,42px);color:var(--darkblue);margin-bottom:2px;font-weight:700;width:100%;}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--darkblue);font-weight:700;}
+.sub{font-size:clamp(22px,2.1vw,27px);color:#5b6b7b;margin-bottom:6px;width:100%;line-height:1.4;}
+.tag{font-size:clamp(22px,1.6vw,22px);color:var(--blue);font-weight:700;letter-spacing:.5px;width:100%;}
+hr{height:2px;background:#e0e8f0;border:none;margin:6px 0 10px;width:100%;}
+.txt{font-size:clamp(22px,2.1vw,28px);line-height:1.5;width:100%;}
+.txt p{margin-bottom:clamp(6px,.7vh,12px);}
+.b{font-weight:700;}
+.blue{color:var(--blue);}.db{color:var(--darkblue);}.dr{color:var(--red);}
+.green{color:var(--green);}.teal{color:var(--teal);}.gray{color:#5b6b7b;}
+.gold{color:var(--gold);}
+
+.row{display:flex;gap:clamp(22px,1.4vw,20px);width:100%;align-items:stretch;}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.grow2{flex:2;}.grow1{flex:1;}
+
+.note{border-radius:0 10px 10px 0;padding:8px 14px;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;background:#EAF4FF;border-left:6px solid var(--blue);}
+.note.g{background:#E8F5E9;border-left-color:var(--green);}
+.note.r{background:#FDECEA;border-left-color:var(--red);}
+.note.a{background:#FFF7E0;border-left-color:var(--amber);}
+.note p{margin:0;}
+
+.card{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:10px 15px;}
+.card.g{border-color:var(--green);}.card.r{border-color:var(--red);}
+.card.t{border-color:var(--teal);}.card.a{border-color:var(--amber);}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:4px;}
+.card p{font-size:clamp(22px,1.9vw,25px);line-height:1.38;color:#445;margin-top:3px;}
+
+.panel{background:#F8FBFF;border:2px solid #e6eef7;border-radius:10px;padding:8px 12px;}
+.ends{display:flex;justify-content:space-between;font-size:22px;color:#5b6b7b;margin-top:-2px;}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;cursor:pointer;}
+.slider-lbl{font-size:clamp(22px,1.7vw,22px);font-weight:700;color:var(--darkblue);margin-bottom:2px;}
+.readout{font-size:clamp(22px,1.9vw,25px);font-weight:700;color:#1a3a5c;min-height:30px;}
+
+.big-btn{padding:8px 20px;border:none;background:var(--blue);color:#fff;border-radius:12px;
+  font-size:clamp(22px,2vw,26px);font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,58,92,.3);transition:.15s;}
+.big-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.big-btn.ghost{background:#fff;color:#1a3a5c;border:2.5px solid rgba(42,90,140,.35);box-shadow:none;}
+.big-btn.ghost:hover{background:#eaf2fb;}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+
+/* ── 翻卡 ── */
+.flip{perspective:1200px;height:clamp(140px,22vh,240px);cursor:pointer;
+  flex:1;min-width:0;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip.on .flip-in{transform:rotateY(180deg);}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px;text-align:center;}
+.flip .front{background:#fff;border:3px solid var(--blue);color:var(--darkblue);font-weight:700;
+  font-size:clamp(22px,2vw,26px);}
+.flip .back{background:var(--darkblue);color:#fff;transform:rotateY(180deg);
+  font-size:clamp(22px,1.75vw,23px);line-height:1.35;}
+.flip .back em{color:#9fd0ff;font-style:normal;font-weight:700;}
+
+/* ── 拖拽分类 ── */
+.dc-pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;width:100%;
+  background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;padding:10px;}
+.chip{background:#fff;border:2.5px solid var(--blue);border-radius:10px;
+  padding:6px 14px;font-size:clamp(22px,1.75vw,23px);font-weight:700;color:var(--darkblue);
+  cursor:grab;user-select:none;transition:.15s;}
+.chip:hover{background:#EAF4FF;}
+.chip.ok{border-color:var(--green);background:#E8F5E9;color:var(--green);}
+.chip.no{border-color:var(--red);background:#FDECEA;color:var(--red);}
+.chip.picked{outline:4px solid var(--amber);outline-offset:2px;}
+.zone{flex:1;min-width:0;min-height:clamp(150px,22vh,240px);border:3px dashed #cfdff0;border-radius:14px;
+  padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  background:#FBFDFF;transition:.15s;}
+.zone.hot{border-color:var(--blue);background:#EAF4FF;}
+.zone .chip{max-width:100%;white-space:normal;font-size:clamp(22px,1.35vw,19px);}
+.zone .zt{width:100%;font-size:clamp(22px,1.7vw,22px);font-weight:800;color:#5b6b7b;
+  text-align:center;margin-bottom:2px;}
+
+
+/* ── 四象限分类（可带图片） ── */
+.game{display:flex;gap:14px;width:100%;flex:1 0 auto;}
+.growcol{flex:1 0 auto;display:flex;flex-direction:column;}
+.game .pool{width:33%;min-width:0;background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;}
+.game .pool .ph{font-size:22px;font-weight:800;color:#94a3b3;text-align:center;margin-bottom:2px;}
+.quad-wrap{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;}
+.quad{border:3px dashed #cfdff0;border-radius:12px;padding:6px 8px;background:#FBFDFF;
+  display:flex;flex-direction:column;gap:5px;overflow:auto;transition:.15s;}
+.quad.hot{border-color:var(--blue);background:#EAF4FF;}
+.quad .qt{font-size:22px;font-weight:800;color:#5b6b7b;text-align:center;letter-spacing:.4px;}
+.quad .qd{font-size:22px;color:#94a3b3;text-align:center;margin-top:-3px;}
+.quad .body{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+.chip.imgchip{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 4px;}
+.chip.imgchip img{width:54px;height:40px;object-fit:cover;border-radius:5px;display:block;}
+.chip.imgchip span{font-size:22px;}
+.chip.small{font-size:22px;padding:5px 10px;}
+/* ── 测验 ── */
+.qstem{font-size:clamp(22px,2.2vw,29px);font-weight:700;color:var(--darkblue);
+  line-height:1.35;margin-bottom:12px;width:100%;}
+.qopts{display:flex;flex-direction:column;gap:9px;width:100%;}
+.qopt{text-align:left;padding:9px 16px;border-radius:12px;border:3px solid #d5e3f2;
+  background:#fff;font-size:clamp(22px,2vw,26px);color:var(--darkblue);font-weight:600;
+  cursor:pointer;transition:.12s;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:#EAF4FF;}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qopt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.qfb{font-size:clamp(22px,1.8vw,24px);line-height:1.4;margin-top:10px;color:#445;width:100%;}
+.qmeta{font-size:22px;color:#94a3b3;margin-top:8px;letter-spacing:.5px;}
+.result{text-align:center;padding:16px;}
+.result .big{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--blue);margin:8px 0;}
+
+.grow{flex:1;}
+.center{text-align:center;width:100%;}
+.mt{margin-top:12px;}
+
+/* ── 数据表 ── */
+.data-table{border-collapse:collapse;width:100%;font-size:clamp(22px,1.9vw,25px);}
+.data-table th,.data-table td{border:2px solid #d5e3f2;padding:6px 12px;text-align:center;}
+.data-table th{background:#E3F0FC;color:#1a3a5c;font-weight:800;}
+.data-table td:first-child{font-weight:700;color:var(--darkblue);}
+.data-table tr.hit td{background:#E8F5E9;color:#1b5e20;font-weight:800;}
+.svgbox{background:#fff;border:2px solid #e6eef7;border-radius:12px;padding:6px;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;}
+.row.fill{flex:1 0 auto;align-items:stretch;}
+.row.fill .svgbox svg{max-height:58vh;}
+.row.fill .grow1{display:flex;flex-direction:column;}
+.row.fill .grow1 .panel{flex:0 0 auto;}
+.row.fill .grow1 .note{flex:0 0 auto;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+
+/* ── 统一收尾：填空小结 ── */
+.bl{display:inline-block;min-width:150px;border-bottom:3px solid var(--blue);
+  color:transparent;font-weight:800;text-align:center;padding:0 6px;transition:.2s;}
+.bl.on{color:var(--blue);border-bottom-color:var(--blue);}
+
+.step{display:none}
+.stepbtn{font-size:22px;padding:5px 14px}
+
+
+:root{--gap:14px;--ink:#33424f;--line:#dce8f3}
+.content{display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:grid;gap:var(--gap)}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.fill{flex:1 0 auto}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px;
+font-size:26px;line-height:1.55;color:var(--ink);
+display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+.card h3{margin:0;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:#1E88E5}
+.card.blue{border-color:#1E88E5;background:#F4FAFF}
+.card.green{border-color:#2E7D32;background:#F3FAF5}
+.card.amber{border-color:#8a6b12;background:#FFFAF0}
+.card.red{border-color:#C62828;background:#FFF7F6}
+.note{margin-top:auto;background:#EAF4FF;border-left:7px solid #1E88E5;border-radius:0 10px 10px 0;
+padding:12px 16px;font-size:23px;color:#12507e}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;line-height:1.5}
+.tbl th{font-size:20px;text-align:left;color:#7b8b9b;font-weight:700;
+border-bottom:2px solid var(--line);padding:12px 10px}
+.tbl td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.def{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:0 12px 12px 0;padding:14px 20px;
+font-size:29px;line-height:1.45;color:#12507e}
+.bl{display:inline-block;min-width:110px;border-bottom:2px solid #1E88E5;text-align:center;
+color:#1E88E5;font-weight:700;cursor:pointer}
+.ans{display:inline-block;min-width:140px;padding:5px 12px;border-radius:8px;background:#EAF4FF;
+color:#1E88E5;font-weight:800;text-align:center;cursor:pointer;font-size:21px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:12px;display:block}
+.big-btn{font-size:21px;padding:12px 22px;border-radius:10px;border:2px solid #1E88E5;
+background:#1E88E5;color:#fff;font-weight:800;cursor:pointer}
+.slider{width:100%;height:10px;accent-color:#1E88E5;cursor:pointer}
+.readout{font-size:25px;font-weight:900;color:#15334f}
+
+.hl{background:#FFF7E2;border:2px solid #EAD39B;border-left:8px solid #C99A16;border-radius:12px;
+padding:12px 16px;font-size:24px;font-weight:700;color:#5b4708}
+.mega{font-size:34px;font-weight:900;color:#1E88E5;line-height:1.2}
+.kick{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1E88E5;color:#fff;
+font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-right:9px;flex:none}
+.card b{color:#0d4670}
+.bullets{margin:0;padding-left:26px;font-size:23px}
+.bullets li{margin:8px 0}
+
+.tbl th.g{color:#2E7D32;background:#E8F6EC}
+.tbl th.c{color:#C62828;background:#FDECEA}
+.tbl td.gain{background:#F4FAF5;color:#216B39}
+.tbl td.cost{background:#FFF5F4;color:#9B2C2C}
+
+
+.content h1{font-size:40px;color:#15334f;position:relative;padding-bottom:8px}
+.content h1:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;
+  border-radius:3px;background:#1E88E5}
+.slide.cover .content h1:after{display:none}
+.sub{font-size:24px;color:#5b6b7b;margin-top:2px}
+.bigquote{font-size:28px;line-height:1.22;color:#243b53;padding:6px 10px;
+  border-left:8px solid #1E88E5;border-radius:12px;background:#F1F8FF}
+.tiles{display:grid;gap:12px;flex:1 0 auto}
+.tiles.c2{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.tiles.c3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.tile{--accent:#1E88E5;position:relative;overflow:hidden;border:2px solid var(--line);
+  border-radius:16px;padding:10px 14px;background:#F7FBFF;
+  display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tile:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--accent)}
+.tile.blue{--accent:#1E88E5;background:#F7FBFF}
+.tile.green{--accent:#2E7D32;background:#F7FCF8}
+.tile.amber{--accent:#a57d12;background:#FFFCF5}
+.tile.red{--accent:#C62828;background:#FFF8F7}
+.tile.priority{border:4px solid #1E88E5}
+.tile.top{border:5px solid #C62828;background:#FFF8F7}
+.tile h3{font-size:24px;color:#15334f;margin:0;font-weight:700}
+.tile div,.tile p{font-size:24px;line-height:1.28;color:#3d4d5c;margin:0;font-weight:400}
+.tagpill{display:inline-block;font-size:22px;font-weight:800;color:#fff;
+  background:#1E88E5;border-radius:999px;padding:2px 9px;margin-left:8px}
+.tagpill.top{background:#C62828}
+.tagpill.new{background:#2E7D32}
+.ext{display:inline-block;font-size:22px;font-weight:800;color:#8a4b12;
+  background:#FFF3D6;border-radius:999px;padding:2px 10px;margin-left:8px}
+.cmp{width:100%;border-collapse:collapse;font-size:24px;line-height:1.28}
+.cmp th{text-align:left;font-size:24px;color:#fff;background:#15334f;padding:8px 12px;font-weight:700}
+.cmp td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.cmp td.rowlab{font-weight:800;color:#12507e;background:#EAF2FA;width:20%}
+.cmp tr:last-child td{border-bottom:none}
+.note{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #1E88E5;
+  border-radius:10px;background:#F7FBFF;color:#3d4d5c;font-weight:400}
+.hl{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #2E7D32;
+  border-radius:10px;background:#F3FAF5;color:#1B5E20;font-weight:800}
+.bl{display:inline-block;min-width:110px;text-align:center;font-weight:800;
+  border-bottom:2px solid #cfdbe8;color:#5b6b7b}
+.big-btn{font-size:22px;padding:8px 16px;border-radius:10px;border:none;background:#1E88E5;
+  color:#fff;font-weight:800;cursor:pointer}
+.summary-dense{font-size:24px;line-height:1.28;justify-content:center}
+.twocol{display:grid;grid-template-columns:0.95fr 1.05fr;gap:18px;flex:1 0 auto;align-items:center}
+.copy .bigquote{font-size:24px;line-height:1.3}
+.copy .note{margin-top:12px}
+.copyul{font-size:24px;line-height:1.35;padding-left:24px;color:#3d4d5c}
+.copyul li{margin:8px 0}
+.diag{width:100%;max-height:420px}
+.formula{font-size:28px;font-weight:800;color:#12507e;text-align:center;padding:6px}
+.calc{border:2px solid var(--line);border-left:8px solid #1E88E5;border-radius:12px;
+  padding:10px 14px;background:#F7FBFF;font-size:24px;line-height:1.3;color:#15334f}
+.calc.green{border-left-color:#2E7D32;background:#F7FCF8}
+.calc.amber{border-left-color:#a57d12;background:#FFFCF5}
+.stage{flex:1 0 auto;min-height:44vh;overflow-x:hidden;overflow-y:auto}
+.ma,.eqbox,.mcell,.mas{font-family:'Times New Roman',serif}
+.zoomable{cursor:zoom-in;transition:transform .15s ease}
+.zoomable.zoomed{position:fixed;inset:0;z-index:9999;width:auto;height:auto;max-width:100vw!important;max-height:100vh!important;object-fit:contain;background:#fff;padding:2vh;cursor:zoom-out}
+.sstep{display:none}
+.sstep.on{display:block}
+.reveal-btn{font:inherit;font-size:22px;font-weight:800;padding:8px 18px;border:2px solid #1E88E5;border-radius:10px;background:#EAF4FF;color:#15334f;cursor:pointer}
+.flowband{display:flex;align-items:center;justify-content:center;gap:18px;background:#EAF4FF;border-left:6px solid #1E88E5;border-radius:12px;padding:8px 18px;font-size:26px;font-weight:800;color:#15334f;margin-bottom:8px;flex:none}
+.flowband span{color:#7b8b9b}
+.keyline{background:#F3FAF5;border-left:6px solid #2E7D32;border-radius:12px;padding:10px 18px;font-size:24px;font-weight:700;color:#1B5E20;margin-top:14px;flex:none}
+.shotbox{display:flex;align-items:flex-start;justify-content:center;background:#fff;border:2px solid #dce6f0;border-radius:16px;padding:10px}
+.claimbox{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.qlist{font-size:24px;line-height:1.35;color:#3d4d5c;border-left:5px solid #a57d12;padding-left:16px}
+.factband{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;flex:none;margin-top:8px}
+.fact{background:#fff;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:8px 12px;font-size:22px;line-height:1.25;color:#15334f}
+.answerbox{background:#F3FAF5;border-left:6px solid #2E7D32;border-radius:12px;padding:14px 16px;font-size:24px;line-height:1.45;color:#15334f}
+
+.step-controls{display:flex;gap:14px;align-items:center;justify-content:center;flex:none;margin-top:10px}
+.step-btn{font:inherit;font-size:24px;font-weight:800;padding:9px 24px;border:0;border-radius:999px;color:#fff;background:linear-gradient(135deg,#1E88E5,#2E7D32);box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:pointer}
+.step-btn.secondary{background:#7b8b9b}
+.step-btn:disabled{opacity:.55;cursor:default}
+.tstep{opacity:0;transition:opacity .2s ease}
+.tstep.on{opacity:1}
+.tstep{opacity:0;transition:opacity .2s ease}
+.tstep.on{opacity:1}
+.miss-row{background:#fff;border:2px solid #dce6f0;border-radius:10px;padding:4px 8px;margin-bottom:2px;font-size:24px;line-height:1.15;color:#15334f}
+.miss-row b{display:block;font-size:26px;margin-bottom:3px}
+
+/* ---------- p10 Housing and imputed rent ---------- */
+.hz-head{font-size:22px;font-weight:800;letter-spacing:.08em;text-align:center;padding-bottom:5px;border-bottom:3px solid #dbe6f1;line-height:1.1}
+.hz-card{background:#fff;border:2px solid #dce6f0;border-top:5px solid #dce6f0;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:0}
+.hz-card.zero{background:#F6F8FA}
+.hz-card h3{font-size:23px;margin:0;color:#15334f;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0}
+.hz-card.zero h3{color:#5b6b7b}
+.hz-glyph{font-size:56px;font-weight:900;line-height:1.02;margin-top:6px}
+.hz-tag{font-size:22px;font-weight:800;letter-spacing:.02em}
+.hz-note{font-size:22px;line-height:1.25;color:#3d4d5c;margin-top:6px}
+.hz-card.zero .hz-note{color:#6b7b8c}
+.hz-facts{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:20px;font-size:22px;line-height:1.28;color:#3d4d5c;border-top:2px solid #e2ecf6;padding-top:10px;margin-top:12px}
+.hz-facts b{font-weight:800}
+
+/* ---------- 矮屏（≤820px 高，如 1366×768）压缩：只收紧间距与字号，不改内容 ---------- */
+@media (max-height: 820px){
+  .slide{padding-top:12px; padding-bottom:70px}
+  .content{gap:4px}
+  .tile{padding:6px 12px}
+  .fact{line-height:1.18}
+  .panel{padding:4px}
+  .miss-row{padding:2px 8px}
+  .row{gap:10px}
+  .card{padding:8px 14px; font-size:23px; gap:6px}
+  .note{font-size:22px; padding:6px 12px; margin-top:6px}
+  .def{font-size:24px; padding:8px 14px}
+  .tbl{font-size:22px; line-height:1.35}
+  .tbl td{padding:8px 8px}
+  .tbl th{padding:7px 8px}
+  h1{font-size:clamp(23px,3vw,32px)}
+  .sub{font-size:22px; margin-bottom:2px}
+  .diag{max-height:300px}
+  .twocol svg{max-height:270px}
+  .fact{padding:6px 10px}
+  .flowband{padding:5px 14px}
+  .factband{gap:8px; margin-top:6px}
+  .twopanel{gap:8px}
+  .panel-title{font-size:24px; margin-bottom:4px}
+  .miss-row{line-height:1.12;margin-bottom:0}
+  .slide[data-i="13"] .miss-row{font-size:22px;line-height:1.08}
+  .slide[data-i="13"] .miss-row b{font-size:24px}
+  #p13scroll{height:404px !important}
+  .summary-dense{font-size:22px;line-height:1.1}
+  .step-controls{margin-top:4px}
+  .step-btn{padding:7px 18px;font-size:22px}
+  .summary-dense p{margin:1px 0}
+  .bigquote{font-size:25px; padding:4px 10px}
+  .twocol{gap:12px}
+  [style*="font-size:42px"]{font-size:34px !important}
+}
+
+/* ---------- 自适应：留白较多的页整体等比放大（由脚本按可用高度计算） ---------- */
+.slide.fit .note{margin-top:10px}
+</style></head>
+<body>
+<div class="view stage">
+<div class="slide cover active" data-i="1"><div class="course-tag">IGCSE Economics · Section 4</div><h1>Aims, GDP and economic growth</h1><div class="sep"></div><div class="sub" style="margin-top:10px">Micro is linear; macro is circular</div><div class="author">DR. JIA · © 2026</div><div class="botbar"></div></div><div class="slide" data-i="2"><div class="content"><h1>Micro sees a line; macro sees a circle</h1><div class="twocol"><div class="copy"><div class="bigquote">A firm may cut costs and wages; a consumer wants cheaper goods.<br>In macro, low wages reduce demand &#8212; deflation can be dangerous.</div><ul class="copyul"><li><b>Micro</b>: individual decisions in one market — a line.</li><li><b>Macro</b>: the whole economy — a circular flow.</li><li>Outer loop = <b style="color:#1E88E5">money</b>; inner loop = <b style="color:#c62828">real resources</b>.</li></ul></div><div><img class="zoomable" src="photos/circular_flow_reference.png" alt="Circular flow of income" style="width:100%;max-height:60vh;display:block;margin:0 auto;border-radius:10px"><div class="legend"><div><b style="color:#1E88E5">Money flow:</b> spending reaches firms as revenue;<br>factor payments reach households as income.</div><div><b style="color:#c62828">Real flow:</b> goods and services reach households;<br>factors of production reach firms.</div></div></div></div></div></div><div class="slide fit" data-i="3"><div class="content"><h1>Micro goals vs macro goals</h1><table class="cmp"><thead><tr><th style="width:50%">Micro viewpoint</th><th>Macro viewpoint</th></tr></thead><tbody><tr><td>Firm: lower costs, higher profit, lower wages.</td><td>Low wages may reduce consumer demand and growth.</td></tr><tr><td>Consumer: cheaper goods and services.</td><td>Falling prices may become deflation and delay spending.</td></tr><tr><td>Worker: a higher wage for my job.</td><td>Wages across the economy affect inflation and employment.</td></tr></tbody></table><div class="hl"><b>Macroeconomics</b> studies the whole circular system, not one linear decision.</div></div></div><div class="slide" data-i="4"><div class="content"><h1>Six macroeconomic aims</h1><div class="tiles c3"><div class="tile top"><h3>Economic growth<span class="tagpill top">TOP</span></h3><div>Increase national output — the first priority in this unit.</div></div><div class="tile priority"><h3>Full employment<span class="tagpill">KEY</span></h3><div>Reduce wasted labour resources.</div></div><div class="tile priority"><h3>Stable prices<span class="tagpill">KEY</span></h3><div>Keep inflation low and stable.</div></div><div class="tile blue"><h3>Balance of payments (BOP) stability</h3><div>Keep exports and imports broadly balanced.</div></div><div class="tile blue"><h3>Redistribution</h3><div>Reduce the gap between rich and poor.</div></div><div class="tile blue"><h3>Environmental sustainability<span class="tagpill new">NEW</span></h3><div>Protect resources and reduce environmental damage.</div></div></div><div class="note">The first three aims are the indicators studied in this unit;<br>growth is treated as the leading aim.</div></div></div><div class="slide" data-i="5"><div class="content"><h1>GDP: four key words</h1><div class="bigquote"><b>Gross domestic product (GDP)</b> is the <b>dollar value</b> of all <b>final</b> goods and services produced <b>within a country</b> in <b>one year</b>.</div><div class="tiles c2"><div class="tile blue"><h3>Dollar value</h3><div>Add values in money, not quantities of goods.</div></div><div class="tile green"><h3>Final goods</h3><div>Only new final goods — avoid double counting.</div></div><div class="tile amber"><h3>Within a country</h3><div>Production inside the borders, whoever owns the firm.</div></div><div class="tile red"><h3>One year</h3><div>A flow measured over a period.</div></div></div><div class="hl"><b>Gross national income (GNI)</b> = GDP + <b>net income from abroad</b>: GDP counts output produced <b>inside</b> the country; GNI counts income received by <b>residents</b>, wherever earned.</div><div class="note">2-mark definition: total output / income / expenditure + in a given period.</div></div></div><div class="slide" data-i="6"><div class="content"><h1>Three ways, one GDP number</h1><div class="tiles c3"><div class="tile blue"><h3>Income approach</h3><div>Add all incomes earned from producing output.</div></div><div class="tile green"><h3>Expenditure approach</h3><div>Add all spending on final output: C + I + G + (X − M).</div></div><div class="tile amber"><h3>Output / value-added</h3><div>Add the value added at each stage of production.</div></div></div><div style="height:14px"></div><div class="bigquote">Each method should produce the same GDP number.</div></div></div><div class="slide fit" data-i="7"><div class="content"><h1>Income approach: factor payments</h1><table class="cmp"><thead><tr><th style="width:30%">Factor</th><th>Payment</th><th>Example</th></tr></thead><tbody><tr><td class="rowlab">Land</td><td>Rent</td><td>$50m</td></tr><tr><td class="rowlab">Labour</td><td>Wages</td><td>$300m</td></tr><tr><td class="rowlab">Capital</td><td>Interest</td><td>$40m</td></tr><tr><td class="rowlab">Entrepreneurship</td><td>Profit</td><td>$60m</td></tr><tr><td class="rowlab">GDP by income</td><td colspan="2">300 + 50 + 40 + 60 = <b>$450m</b></td></tr></tbody></table><div class="note"><b>China&#8217;s National Bureau of Statistics (NBS)</b> version <span class="ext">EXTENSION</span><br>value added = labour compensation + net production taxes<br>+ depreciation + operating surplus.</div></div></div><div class="slide" data-i="8"><div class="content"><h1>Expenditure approach: what counts</h1><div class="formula eqbox">GDP (Y) = C + I + G + (X − M)</div><div class="tiles c2"><div class="tile blue"><h3>C — consumption</h3><div>What: household spending on final goods and services.<br>Counts: food, haircuts, cars.<br>Not: second-hand goods; buying shares.</div></div><div class="tile green"><h3>I — investment</h3><div>What: spending on newly produced capital.<br>Counts: new factories, machines, new houses, inventories.<br>Not: stocks, bonds, resale of existing assets.</div></div><div class="tile amber"><h3>G — government</h3><div>What: government purchases of goods and services.<br>Counts: roads, teachers, defence.<br>Not: transfers, subsidies, debt interest.</div></div><div class="tile red"><h3>X − M — net exports</h3><div>What: exports added, imports subtracted.<br>Counts: goods/services sold abroad.<br>Not: imports as domestic output; foreign production.</div></div></div><div class="calc" style="margin-top:10px">Example: C = 240, I = 60, G = 90, X = 50, M = 70<br>GDP = 240 + 60 + 90 + (50 − 70) = <b>$370m</b>.</div></div></div><div class="slide fit" data-i="9"><div class="content"><h1>Output / value-added approach</h1><div class="sub">Add value at each stage — never count intermediate sales again.</div><svg class="diag" viewBox="0 0 700 340" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Value added through stages of production</title>
+<desc>Farmer, miller and baker each add value; final bread value is six dollars.</desc>
+<defs><marker id="mGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/></marker></defs>
+<rect x="25" y="115" width="170" height="95" rx="14" fill="#F7FBFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="110" y="142" text-anchor="middle" font-size="28" font-weight="800" fill="#15334f">Farmer</text>
+<text x="110" y="190" text-anchor="middle" font-size="28" fill="#3d4d5c">wheat $1</text>
+<rect x="265" y="115" width="170" height="95" rx="14" fill="#F7FBFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="350" y="142" text-anchor="middle" font-size="28" font-weight="800" fill="#15334f">Miller</text>
+<text x="350" y="190" text-anchor="middle" font-size="28" fill="#3d4d5c">flour $3</text>
+<rect x="505" y="115" width="170" height="95" rx="14" fill="#F7FBFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="590" y="142" text-anchor="middle" font-size="28" font-weight="800" fill="#15334f">Baker</text>
+<text x="590" y="190" text-anchor="middle" font-size="28" fill="#3d4d5c">bread $6</text>
+<line x1="195" y1="162" x2="265" y2="162" stroke="#2E7D32" stroke-width="3" marker-end="url(#mGreen)"/>
+<text x="230" y="145" text-anchor="middle" font-size="28" fill="#2E7D32">+ $2</text>
+<line x1="435" y1="162" x2="505" y2="162" stroke="#2E7D32" stroke-width="3" marker-end="url(#mGreen)"/>
+<text x="470" y="145" text-anchor="middle" font-size="28" fill="#2E7D32">+ $3</text>
+<text x="110" y="250" text-anchor="middle" font-size="28" font-weight="800" fill="#1E88E5">value added $1</text>
+<text x="350" y="250" text-anchor="middle" font-size="28" font-weight="800" fill="#2E7D32">value added $2</text>
+<text x="590" y="250" text-anchor="middle" font-size="28" font-weight="800" fill="#2E7D32">value added $3</text>
+<text x="350" y="305" text-anchor="middle" font-size="28" font-weight="800" fill="#15334f">1 + 2 + 3 = final value $6</text>
+</svg><div class="note">If you added every sale ($1 + $3 + $6 = $10), you would double count.<br>Sum of value added is <b>$6</b>.</div></div></div><div class="slide fit" data-i="10"><div class="content">
+<h1>Housing and imputed rent</h1>
+<div class="sub"><b>Example</b>: one house, four moments &#8212; only two of them add to GDP.</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:2px">
+  <div class="hz-head" style="color:#1E88E5;border-color:#1E88E5">NEW PRODUCTION</div>
+  <div class="hz-head" style="grid-column:2/4;color:#8a99a8">ASSET TRANSFER</div>
+  <div class="hz-head" style="color:#2E7D32;border-color:#2E7D32">HOUSING SERVICE</div>
+</div>
+<div class="row" style="grid-template-columns:repeat(4,1fr);gap:14px;flex:none;margin-top:10px">
+  <div class="hz-card" style="border-top-color:#1E88E5"><h3>1 &#183; Build a new house</h3><div class="hz-glyph" style="color:#1E88E5">I</div><div class="hz-tag" style="color:#1E88E5">investment</div><div class="hz-note">Wages, profit and value added<br>are new output.</div></div>
+  <div class="hz-card zero" style="border-top-color:#b8c6d4"><h3>2 &#183; Sell the new house</h3><div class="hz-glyph" style="color:#8a99a8">0</div><div class="hz-tag" style="color:#8a99a8">no second entry</div><div class="hz-note">Already counted in I.<br>Only the agent or legal fee is new.</div></div>
+  <div class="hz-card zero" style="border-top-color:#b8c6d4"><h3>3 &#183; Resell an old house</h3><div class="hz-glyph" style="color:#8a99a8">0</div><div class="hz-tag" style="color:#8a99a8">asset transfer</div><div class="hz-note">The price is not output.<br>The agent fee is a service.</div></div>
+  <div class="hz-card" style="border-top-color:#2E7D32"><h3>4 &#183; Live in the house</h3><div class="hz-glyph" style="color:#2E7D32">C</div><div class="hz-tag" style="color:#2E7D32">consumption</div><div class="hz-note">Rent counts as spending;<br>owners get imputed rent.</div></div>
+</div>
+<div class="hz-facts">
+  <div><b style="color:#1E88E5">Scale</b><br>5&#8211;10% of GDP in advanced economies<br>(US &#8776;9%, EU &#8776;8%).</div>
+  <div><b style="color:#8a99a8">China reform</b><br>2023 GDP revision (Dec 2024)<br>owner-occupied housing:<br>cost method &#8594; rent method</div>
+  <div><b style="color:#2E7D32">Impact</b><br>imputed-rent value added +&#165;1.34tn (2023)<br>GDP level +&#8776;1%</div>
+</div>
+</div></div>
+<div class="slide" data-i="11"><div class="content"><h1>GDP methods: an online myth</h1><div class="twocol" style="grid-template-columns:1fr 1fr"><div class="shotbox"><img class="zoomable" src="photos/gdp_myth_cn_us.png" alt="Screenshot of the online claim" style="max-height:54vh;width:auto;border-radius:10px"></div><div class="claimbox"><div class="bigquote">Claim: China uses production, the US uses expenditure —<br>so US GDP is inflated by “virtual” items.</div><div class="qlist">1 · Same GDP?<br>2 · Method = inflation?<br>3 · Imputed rent fake?</div><button class="reveal-btn" id="mythReveal" type="button">Reveal answer</button><div class="sstep" id="mythAnswer"><div class="answerbox">&#183; Same GDP, three views &#8212; not three different GDPs.<br>&#183; China mainly uses production; the US mainly uses expenditure;<br>both compile the other measures.<br>&#183; Imputed rent is legitimate non-market housing output<br>(SNA 2008, System of National Accounts) &#8212; not fake output.</div></div></div></div></div></div><div class="slide fit" data-i="12"><div class="content">
+<h1>Nominal vs real GDP + deflator + CPI</h1>
+<table class="cmp"><thead><tr><th>Product</th><th>2024 output</th><th>2024 price</th><th>2025 output</th><th>2025 price</th></tr></thead><tbody><tr><td>Apples</td><td>100</td><td>$1</td><td>120</td><td>$2</td></tr><tr><td>Books</td><td>50</td><td>$4</td><td>60</td><td>$5</td></tr><tr><td class="rowlab">2024 = base year</td><td colspan="4">Nominal 2024 = real 2024 = 100×1 + 50×4 = <b>$300</b></td></tr></tbody></table>
+<div class="tiles c2" style="flex:none;margin-top:10px;min-height:auto;height:112px">
+<div class="calc tstep" data-step="1">Nominal 2025<br>120&#215;$2 + 60&#215;$5 = <b>$540</b></div>
+<div class="calc green tstep" data-step="2">Real 2025 &#8212; adjusted for inflation<br>120&#215;$1 + 60&#215;$4 = <b>$360</b></div>
+</div>
+<div class="tiles c2" style="flex:none;margin-top:10px;min-height:auto;height:132px">
+<div class="calc amber tstep" data-step="3">GDP deflator (EXTENSION)<br>nominal &#247; real &#215; 100 = 540 &#247; 360 &#215; 100 = <b>150</b></div>
+<div class="calc tstep" data-step="4"><b>Consumer price index (CPI)</b><br>A measure of inflation using a weighted basket of goods and services.</div>
+</div>
+<div class="step-controls"><button class="step-btn" id="nrNext" type="button">&#9654; Next step</button><button class="step-btn secondary" id="nrReset" type="button">&#8634; Reset</button><span id="nrLab" style="font-size:22px;font-weight:800;color:#3d4d5c">Step 1 / 4 &#183; &#9679;&#9675;&#9675;&#9675;</span></div>
+</div></div>
+<div class="slide fit" data-i="13"><div class="content">
+<h1>What GDP misses</h1>
+<div class="sub">Not everything that matters passes through a market.</div>
+<div class="row" style="grid-template-columns:0.9fr 1.1fr;gap:16px;flex:1;min-height:0">
+  <div style="display:flex;flex-direction:column;gap:10px;min-height:0;justify-content:center">
+    <div class="miss-row" style="border-left:6px solid #a57d12"><b>Unrecorded economic activity</b>GDP understates true output:<br>&#183; unrecorded activity &#8212; legal and illegal<br>&#183; informal work</div>
+    <div class="miss-row" style="border-left:6px solid #1E88E5"><b>Non-marketed goods and services</b>&#183; family food production, incl. subsistence farming<br>&#183; cleaning own houses<br>&#183; repairing own cars</div>
+    <div class="miss-row" style="border-left:6px solid #2E7D32"><b>Quality of life</b>Real GDP per head alone cannot determine living standards:<br>&#183; income distribution<br>&#183; size of the informal economy<br>&#183; working hours and conditions<br>&#183; composition and quality of output<br>&#183; environmental conditions</div>
+  </div>
+  <div class="card" style="padding:6px 10px;gap:4px;justify-content:center">
+    <div style="display:flex;gap:2px;align-items:stretch">
+      <div style="flex:none;display:flex;align-items:center;justify-content:center;padding:0 2px"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:22px;color:#33424f">hours worked per year</span></div>
+      <div style="position:relative;flex:1;min-width:0">
+      <div id="p13scroll" style="height:420px;overflow-y:auto;overflow-x:hidden;border-radius:8px">
+<svg viewBox="0 0 620 700" style="width:100%;height:auto;display:block" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif">
+<line x1="76.0" y1="14" x2="76.0" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="151.4" y1="14" x2="151.4" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="226.9" y1="14" x2="226.9" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="302.3" y1="14" x2="302.3" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="377.7" y1="14" x2="377.7" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="453.1" y1="14" x2="453.1" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="528.6" y1="14" x2="528.6" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="604.0" y1="14" x2="604.0" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="644.0" x2="604" y2="644.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="599.0" x2="604" y2="599.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="554.0" x2="604" y2="554.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="509.0" x2="604" y2="509.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="464.0" x2="604" y2="464.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="419.0" x2="604" y2="419.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="374.0" x2="604" y2="374.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="329.0" x2="604" y2="329.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="284.0" x2="604" y2="284.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="239.0" x2="604" y2="239.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="194.0" x2="604" y2="194.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="149.0" x2="604" y2="149.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="104.0" x2="604" y2="104.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="59.0" x2="604" y2="59.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="76" y1="14.0" x2="604" y2="14.0" stroke="#e9f0f7" stroke-width="1.5"/>
+<line x1="342.8" y1="14" x2="342.8" y2="644.0" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="6 7"/>
+<line x1="76" y1="448.2" x2="604" y2="448.2" stroke="#9aa5b1" stroke-width="2" stroke-dasharray="6 7"/>
+<line x1="76" y1="644.0" x2="604" y2="644.0" stroke="#33424f" stroke-width="2"/>
+<line x1="76" y1="14" x2="76" y2="644.0" stroke="#33424f" stroke-width="2"/>
+<text x="76.0" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">30</text>
+<text x="151.4" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">40</text>
+<text x="226.9" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">50</text>
+<text x="302.3" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">60</text>
+<text x="377.7" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">70</text>
+<text x="453.1" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">80</text>
+<text x="528.6" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">90</text>
+<text x="604.0" y="670" font-size="22" fill="#5b6b7b" text-anchor="middle">100</text>
+<text x="340" y="686" font-size="22" fill="#33424f" text-anchor="middle">average annual wage (US$ thousand, PPP)</text>
+<text x="66" y="650.0" font-size="22" fill="#5b6b7b" text-anchor="end">1200</text>
+<text x="66" y="560.0" font-size="22" fill="#5b6b7b" text-anchor="end">1400</text>
+<text x="66" y="470.0" font-size="22" fill="#5b6b7b" text-anchor="end">1600</text>
+<text x="66" y="380.0" font-size="22" fill="#5b6b7b" text-anchor="end">1800</text>
+<text x="66" y="290.0" font-size="22" fill="#5b6b7b" text-anchor="end">2000</text>
+<text x="66" y="200.0" font-size="22" fill="#5b6b7b" text-anchor="end">2200</text>
+<text x="66" y="110.0" font-size="22" fill="#5b6b7b" text-anchor="end">2400</text>
+<text x="66" y="20.0" font-size="22" fill="#5b6b7b" text-anchor="end">2600</text>
+<circle cx="94.2" cy="329.0" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="219.9" cy="380.3" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="188.7" cy="386.6" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="282.9" cy="339.4" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="311.8" cy="344.8" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="285.5" cy="444.2" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="256.0" cy="412.2" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="228.2" cy="456.4" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="349.8" cy="491.9" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="305.9" cy="504.9" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="425.1" cy="583.7" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="454.2" cy="530.6" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="438.7" cy="566.6" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="505.8" cy="375.8" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="545.8" cy="500.4" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="592.9" cy="523.9" r="7" fill="#1E88E5" fill-opacity="0.88"/>
+<circle cx="81.3" cy="50.0" r="9" fill="#C62828"/>
+<text x="97.3" y="52.0" font-size="22" font-weight="700" fill="#C62828">China (estimate)</text>
+<text x="97.3" y="78.0" font-size="22" fill="#C62828">&#8776;$30.7k &#183; &#8776;2,520 h</text>
+<text x="104.2" y="323.0" font-size="22" fill="#15334f" text-anchor="start">Greece</text>
+<text x="229.9" y="396.3" font-size="22" fill="#15334f" text-anchor="start">Poland</text>
+<text x="292.9" y="333.4" font-size="22" fill="#15334f" text-anchor="start">Israel</text>
+<text x="321.8" y="360.8" font-size="22" fill="#15334f" text-anchor="start">Korea</text>
+<text x="295.5" y="438.2" font-size="22" fill="#15334f" text-anchor="start">Spain</text>
+<text x="244.0" y="430.2" font-size="22" fill="#15334f" text-anchor="end">Italy</text>
+<text x="218.2" y="462.4" font-size="22" fill="#15334f" text-anchor="end">Japan</text>
+<text x="359.8" y="485.9" font-size="22" fill="#15334f" text-anchor="start">UK</text>
+<text x="295.9" y="510.9" font-size="22" fill="#15334f" text-anchor="end">France</text>
+<text x="415.1" y="589.7" font-size="22" fill="#15334f" text-anchor="end">Germany</text>
+<text x="444.2" y="536.6" font-size="22" fill="#15334f" text-anchor="end">Netherlands</text>
+<text x="448.7" y="582.6" font-size="22" fill="#15334f" text-anchor="start">Denmark</text>
+<text x="505.8" y="361.8" font-size="22" fill="#15334f" text-anchor="middle">United States</text>
+</svg>
+      </div>
+      <div style="position:absolute;top:4px;right:8px;font-size:22px;color:#5b6b7b;background:rgba(255,255,255,.9);padding:1px 6px;border-radius:8px;pointer-events:none">&#9650; scroll for China</div>
+      </div>
+    </div>
+    <div style="font-size:22px;color:#5b6b7b;line-height:1.25;text-align:center">OECD, 16 countries: wage (US$ PPP, 2025) vs hours (2024).<br>China (NBS estimate): &#8776;$30.7k, &#8776;2,520 h &#8212; not OECD-comparable.</div>
+  </div>
+
+  </div>
+</div>
+</div></div>
+<div class="slide" data-i="14"><div class="content"><h1>Eight things to keep</h1><div class="sub">Say it before you see it.</div><div class="card fill summary-dense"><p><span class="kick" style="font-size:22px;width:36px;height:36px">1</span> Micro is linear; macro is a <span class="bl" data-a="circular flow"></span>.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">2</span> GDP counts final goods produced <span class="bl" data-a="within a country"></span> in a period.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">3</span> Income approach adds wages, rent, interest and <span class="bl" data-a="profit"></span>.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">4</span> Expenditure approach: C + I + G + <span class="bl" data-a="(X-M)"></span>.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">5</span> Output approach adds <span class="bl" data-a="value added"></span> at each stage.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">6</span> Real GDP uses <span class="bl" data-a="base-year prices"></span>.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">7</span> GDP deflator = nominal / real &#215; <span class="bl" data-a="100"></span>.</p><p><span class="kick" style="font-size:22px;width:36px;height:36px">8</span> Q: GDP is added up in money &#8212; which function of money is that? <span class="bl" data-a="unit of account"></span>.</p></div><div style="display:flex;gap:14px;margin-top:6px"><button class="big-btn" id="nb" style="min-width:170px">Next &#9654;</button><button class="big-btn" id="rb" style="min-width:120px">Reset</button></div><div class="note">End of lesson.</div></div></div>
+<div class="slide cover" data-i="15"><div class="content" style="justify-content:center;align-items:center"><div class="tag" style="font-size:22px;letter-spacing:.18em;color:#8a99a8">IGCSE ECONOMICS · SECTION 4</div><h1 style="font-size:56px">Thank you.</h1><div class="author" style="margin-top:40px">DR. JIA · © 2026</div></div></div></div>
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 15</span><button id="nextBtn">▶</button></div></div>
+</div>
+
+
+
+<script>(function(){document.querySelectorAll(".zoomable").forEach(function(im){im.addEventListener("click",function(){im.classList.toggle("zoomed");});});var btn=document.getElementById("mythReveal"),ans=document.getElementById("mythAnswer");if(btn&&ans){btn.addEventListener("click",function(){ans.classList.toggle("on");btn.textContent=ans.classList.contains("on")?"Hide answer":"Reveal answer";});}})();
+(function(){var all=document.querySelectorAll('span.bl'),k=0;
+document.getElementById('nb').addEventListener('click',function(){if(k<all.length){var s=all[k];
+s.textContent=s.getAttribute('data-a');s.style.color='#15334f';k++;}});
+document.getElementById('rb').addEventListener('click',function(){all.forEach(function(s){s.textContent='';});k=0;});})();
+
+/* ══════ 分页导航 ══════ */
+var CUR = 0, SLIDES = [];
+function showSlide(i){
+  if(i < 0 || i >= SLIDES.length) return;
+  SLIDES[CUR].classList.remove('active');
+  CUR = i;
+  SLIDES[CUR].classList.add('active');
+  var dots = document.querySelectorAll('#dots span');
+  for(var k = 0; k < dots.length; k++) dots[k].className = (k === CUR) ? 'on' : '';
+  document.getElementById('pageNum').textContent = (CUR + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = (CUR === 0);
+  document.getElementById('nextBtn').disabled = (CUR === SLIDES.length - 1);
+  if(typeof onSlide === 'function') { try { onSlide(CUR); } catch(e){ console.error(e); } }
+}
+function nextSlide(){ showSlide(CUR + 1); }
+function prevSlide(){ showSlide(CUR - 1); }
+
+function bootDeck(){
+  SLIDES = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  SLIDES.forEach(function(s, i){
+    var d = document.createElement('span');
+    d.addEventListener('click', function(){ showSlide(i); });
+    dots.appendChild(d);
+  });
+  document.getElementById('prevBtn').addEventListener('click', prevSlide);
+  document.getElementById('nextBtn').addEventListener('click', nextSlide);
+  document.querySelectorAll('.flip').forEach(function(f){
+    f.addEventListener('click', function(){ f.classList.toggle('on'); });
+  });
+  var m = location.search.match(/[?&]s=(\d+)/);
+  showSlide(m ? Math.min(+m[1], SLIDES.length - 1) : 0);
+}
+
+/* ══════ 拖拽分类 ══════ */
+function mountDC(rootId, chips, zones){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var h = '<div class="dc-pool" id="' + rootId + 'pool"></div>' +
+          '<div class="row" style="margin-top:12px">';
+  zones.forEach(function(z){
+    h += '<div class="zone" data-zone="' + z.id + '"><div class="zt">' + z.label + '</div></div>';
+  });
+  h += '</div><div class="row" style="margin-top:12px;align-items:center;gap:14px">' +
+       '<button class="big-btn" id="' + rootId + 'chk">Check</button>' +
+       '<div class="readout" id="' + rootId + 'res"></div></div>';
+  root.innerHTML = h;
+
+  var pool = document.getElementById(rootId + 'pool');
+  chips.forEach(function(c, i){
+    var el = document.createElement('div');
+    el.className = 'chip';
+    el.draggable = true;
+    el.textContent = c.t;
+    el.dataset.ans = c.a;
+    el.dataset.i = i;
+    el.addEventListener('dragstart', function(e){
+      e.dataTransfer.setData('text/plain', i);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    /* 点击选中 → 点击区域放下（触屏/白板更稳） */
+    el.addEventListener('click', function(){
+      if(el.classList.contains('ok')) return;
+      var cur = root.querySelector('.chip.picked');
+      if(cur === el){ el.classList.remove('picked'); return; }
+      if(cur) cur.classList.remove('picked');
+      el.classList.add('picked');
+    });
+    pool.appendChild(el);
+  });
+
+  root.querySelectorAll('.zone').forEach(function(z){
+    z.addEventListener('dragover', function(e){ e.preventDefault(); z.classList.add('hot'); });
+    z.addEventListener('dragleave', function(){ z.classList.remove('hot'); });
+    z.addEventListener('drop', function(e){
+      e.preventDefault(); z.classList.remove('hot');
+      var i = +e.dataTransfer.getData('text/plain');
+      var chip = root.querySelector('.chip[data-i="' + i + '"]');
+      if(chip){ z.appendChild(chip); chip.classList.remove('ok','no'); }
+    });
+    z.addEventListener('click', function(){
+      var pick = root.querySelector('.chip.picked');
+      if(pick){ z.appendChild(pick); pick.classList.remove('picked','ok','no'); }
+    });
+  });
+  pool.addEventListener('click', function(){ /* 点空白不做事 */ });
+
+  document.getElementById(rootId + 'chk').onclick = function(){
+    var right = 0, total = root.querySelectorAll('.chip').length;
+    root.querySelectorAll('.chip').forEach(function(c){
+      var zone = c.closest('.zone');
+      c.classList.remove('ok', 'no');
+      if(!zone){ return; }
+      if(zone.dataset.zone === c.dataset.ans){ c.classList.add('ok'); right++; }
+      else { c.classList.add('no'); }
+    });
+    document.getElementById(rootId + 'res').innerHTML =
+      '<span class="' + (right === total ? 'green' : 'dr') + '">' + right + ' / ' + total +
+      '</span> <span class="gray">correct</span>';
+  };
+}
+
+/* ══════ 测验（逐题） ══════ */
+function mountQuiz(rootId, QS){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var i = 0, score = 0;
+  function render(){
+    var q = QS[i];
+    var h = '<div class="qstem">' + q.s + '</div><div class="qopts">';
+    q.o.forEach(function(t, k){
+      h += '<button class="qopt" data-k="' + k + '">' + String.fromCharCode(65 + k) + '. &nbsp;' + t + '</button>';
+    });
+    h += '</div><div class="qfb" id="' + rootId + 'fb"></div>' +
+         '<div class="qmeta">Question ' + (i + 1) + ' / ' + QS.length + ' &nbsp;·&nbsp; score ' + score + '</div>';
+    root.innerHTML = h;
+    root.querySelectorAll('.qopt').forEach(function(b){
+      b.onclick = function(){
+        var k = +b.dataset.k;
+        root.querySelectorAll('.qopt').forEach(function(x){ x.disabled = true; });
+        if(k === q.a){ b.classList.add('correct'); score++; }
+        else {
+          b.classList.add('wrong');
+          root.querySelectorAll('.qopt')[q.a].classList.add('correct');
+        }
+        document.getElementById(rootId + 'fb').innerHTML = q.e;
+        var nb = document.createElement('button');
+        nb.className = 'big-btn'; nb.style.marginTop = '12px';
+        nb.textContent = (i + 1 < QS.length) ? 'Next \u279c' : 'See result \u2714';
+        nb.onclick = function(){
+          if(i + 1 < QS.length){ i++; render(); } else { finish(); }
+        };
+        root.appendChild(nb);
+      };
+    });
+  }
+  function finish(){
+    root.innerHTML = '<div class="result"><h2>Result</h2><div class="big">' +
+      score + ' / ' + QS.length + '</div>' +
+      '<button class="big-btn ghost" id="' + rootId + 'again">Try again</button></div>';
+    document.getElementById(rootId + 'again').onclick = function(){ i = 0; score = 0; render(); };
+  }
+  render();
+}
+
+/* ══════ SVG 小工具 ══════ */
+function mk(tag, attrs, parent){
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for(var k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function clearSvg(id){
+  var s = document.getElementById(id);
+  if(!s) return null;
+  while(s.firstChild) s.removeChild(s.firstChild);
+  return s;
+}
+/* 坐标轴：x 向右，y 向上（用像素高度换算） */
+function drawAxes(svg, box, xLabel, yLabel){
+  var x0 = box.x, y0 = box.y + box.h;
+  mk('line', {x1: x0, y1: y0, x2: x0 + box.w, y2: y0, stroke: '#333', 'stroke-width': 2}, svg);
+  mk('line', {x1: x0, y1: y0, x2: x0, y2: box.y, stroke: '#333', 'stroke-width': 2}, svg);
+  var t1 = mk('text', {x: x0 - 6, y: box.y - 8, 'text-anchor': 'end',
+    'font-size': 24, fill: '#5b6b7b'}, svg);
+  t1.textContent = yLabel;
+  var t2 = mk('text', {x: x0 + box.w, y: y0 + 26, 'text-anchor': 'end',
+    'font-size': 24, fill: '#5b6b7b'}, svg);
+  t2.textContent = xLabel;
+}
+
+
+/* ══════ 市场图（供求 + 平移 + 管制线） ══════ */
+/* 二分法求交点：D 与 S 都可能是平移过的，线性函数也能解，但统一用数值法更省事 */
+function solveP(cfg, k, m){
+  var lo = 0, hi = cfg.pmax;
+  for(var it = 0; it < 60; it++){
+    var mid = (lo + hi) / 2;
+    var gap = (cfg.d(mid) + k) - (cfg.s(mid) + m);
+    if(gap > 0) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function drawMarket(svgId, cfg, line, label, kind, k, m){
+  k = k || 0; m = m || 0;
+  var svg = clearSvg(svgId); if(!svg) return;
+  var W = 720, H = 520, pl = 76, pr = 30, pt = 24, pb = 56;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  var x0 = pl, y0 = H - pb, w = W - pl - pr, h = H - pt - pb;
+  function X(q){ return x0 + q / cfg.qmax * w; }
+  function Y(p){ return y0 - p / cfg.pmax * h; }
+
+  mk('line', {x1:x0, y1:y0, x2:x0+w, y2:y0, stroke:'#333', 'stroke-width':2}, svg);
+  mk('line', {x1:x0, y1:y0, x2:x0, y2:pt, stroke:'#333', 'stroke-width':2}, svg);
+  var ty = mk('text', {x:x0-8, y:pt-6, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  ty.textContent = cfg.pl;
+  var tx = mk('text', {x:x0+w/2, y:y0+32, 'text-anchor':'middle', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  tx.textContent = cfg.ql;
+  var t0 = mk('text', {x:x0-10, y:y0+18, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  t0.textContent = '0';
+
+  function curve(fn, shift, color, tag, dash, tagdy, tagAtStart){
+    var pts = [];
+    for(var i = 0; i <= 240; i++){
+      var p = cfg.pmax * i / 240, q = fn(p) + shift;
+      if(q >= -0.001 && q <= cfg.qmax) pts.push([X(q), Y(p)]);
+    }
+    if(pts.length < 2) return;
+    var d = pts.map(function(pt, i){ return (i ? 'L' : 'M') + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ');
+    mk('path', {d:d, fill:'none', stroke:color, 'stroke-width':dash ? 2 : 3,
+      'stroke-linecap':'round', 'stroke-dasharray': dash || 'none'}, svg);
+    if(tag){
+      var last = tagAtStart ? pts[0] : pts[pts.length-1];
+      var lb = mk('text', {x:last[0]+8, y:last[1]+(tagdy||0), 'font-size': 26, 'font-weight':700,
+        fill:color, stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+      lb.textContent = tag;
+    }
+  }
+
+  var shifted = (k !== 0 || m !== 0);
+  if(shifted){
+    if(k !== 0) curve(cfg.d, 0, '#c8d2dd', 'D', '6 5', -12, true);
+    if(m !== 0) curve(cfg.s, 0, '#c8d2dd', 'S', '6 5', -8, false);
+  }
+  curve(cfg.d, k, '#2E4A6B', k !== 0 ? 'D1' : 'D', null, -12, true);
+  curve(cfg.s, m, '#1E88E5', m !== 0 ? 'S1' : 'S', null, m !== 0 ? -8 : 22, false);
+
+  /* 原均衡 */
+  if(shifted){
+    mk('circle', {cx:X(cfg.eqQ), cy:Y(cfg.eqP), r:4.5, fill:'#c8d2dd'}, svg);
+    mk('line', {x1:X(cfg.eqQ), y1:Y(cfg.eqP), x2:X(cfg.eqQ), y2:y0,
+      stroke:'#e3ebf4', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+    mk('line', {x1:x0, y1:Y(cfg.eqP), x2:X(cfg.eqQ), y2:Y(cfg.eqP),
+      stroke:'#e3ebf4', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+  }
+
+  var eqP = solveP(cfg, k, m), eqQ = cfg.d(eqP) + k;
+  var ecol = shifted ? '#1A73E8' : '#2E4A6B';
+  mk('circle', {cx:X(eqQ), cy:Y(eqP), r:5.5, fill:ecol}, svg);
+  mk('line', {x1:X(eqQ), y1:Y(eqP), x2:X(eqQ), y2:y0,
+    stroke:'#cfdff0', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+  mk('line', {x1:x0, y1:Y(eqP), x2:X(eqQ), y2:Y(eqP),
+    stroke:'#cfdff0', 'stroke-width':1.5, 'stroke-dasharray':'5 5'}, svg);
+
+  var eqT = mk('text', {x:x0-10, y:Y(eqP)+6, 'text-anchor':'end', 'font-size': 24,
+    fill: shifted ? '#1A73E8' : '#5b6b7b', 'font-weight': shifted ? 700 : 400,
+    stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  eqT.textContent = cfg.unit + (Math.round(eqP*10)/10);
+  if(shifted){
+    var eqT0 = mk('text', {x:x0-10, y:Y(cfg.eqP)+6, 'text-anchor':'end', 'font-size': 24,
+      fill:'#aab4c0', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+    eqT0.textContent = cfg.unit + cfg.eqP;
+  }
+
+  if(line === null || line === undefined) return {eqP:eqP, eqQ:eqQ};
+
+  var qd = cfg.d(line), qs = cfg.s(line);
+  var col = (kind === 'ceiling') ? '#C62828' : '#00838F';
+  mk('line', {x1:x0, y1:Y(line), x2:X(Math.min(cfg.qmax, Math.max(qd, qs))), y2:Y(line),
+    stroke:col, 'stroke-width':3.5}, svg);
+  var lt = mk('text', {x:x0+8, y:Y(line)-10, 'font-size': 26, 'font-weight':700, fill:col,
+    stroke:'#fff', 'stroke-width':5, 'paint-order':'stroke'}, svg);
+  lt.textContent = label;
+
+  var binding = (kind === 'ceiling') ? (line < eqP) : (line > eqP);
+  if(!binding) return {binding:false, qd:qd, qs:qs, gap:0};
+
+  mk('line', {x1:X(qd), y1:Y(line), x2:X(qd), y2:y0, stroke:col, 'stroke-width':1.5,
+    'stroke-dasharray':'4 4'}, svg);
+  mk('line', {x1:X(qs), y1:Y(line), x2:X(qs), y2:y0, stroke:col, 'stroke-width':1.5,
+    'stroke-dasharray':'4 4'}, svg);
+  mk('line', {x1:X(qd), y1:y0+16, x2:X(qs), y2:y0+16, stroke:col, 'stroke-width':3}, svg);
+  var gt = mk('text', {x:(X(qd)+X(qs))/2, y:y0+40, 'text-anchor':'middle', 'font-size': 26,
+    'font-weight':700, fill:col}, svg);
+  gt.textContent = Math.abs(qs - qd).toFixed(1).replace('.0','') + ' ' + cfg.qu;
+  return {binding:true, qd:qd, qs:qs, gap:Math.abs(qs - qd), eqP:eqP, eqQ:eqQ};
+}
+
+/* ══════ 四象限分类（带图片） ══════ */
+function mountQuad(rootId, items){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var QUADS = [
+    {id:'private', t:'PRIVATE GOOD',      d:'rival + excludable'},
+    {id:'common',  t:'COMMON RESOURCE',   d:'rival + non-excludable'},
+    {id:'club',    t:'CLUB GOOD',         d:'non-rival + excludable'},
+    {id:'public',  t:'PUBLIC GOOD',       d:'non-rival + non-excludable'}
+  ];
+  var h = '<div class="game"><div class="pool" id="' + rootId + 'pool">' +
+          '<div class="ph">DRAG INTO A QUADRANT</div></div><div class="quad-wrap">';
+  QUADS.forEach(function(q){
+    h += '<div class="quad" data-zone="' + q.id + '"><div class="qt">' + q.t +
+         '</div><div class="qd">' + q.d + '</div><div class="body"></div></div>';
+  });
+  h += '</div></div><div class="row" style="margin-top:10px;align-items:center;gap:14px">' +
+       '<button class="big-btn" id="' + rootId + 'chk">Check</button>' +
+       '<div class="readout" id="' + rootId + 'res"></div></div>';
+  root.innerHTML = h;
+
+  var pool = document.getElementById(rootId + 'pool');
+  items.forEach(function(it, i){
+    var el = document.createElement('div');
+    el.className = 'chip ' + (it.img ? 'imgchip' : 'small');
+    el.draggable = true;
+    el.dataset.ans = it.a;
+    el.dataset.i = i;
+    el.innerHTML = it.img ? '<img src="' + it.img + '" alt=""><span>' + it.t + '</span>' : it.t;
+    el.addEventListener('dragstart', function(e){
+      e.dataTransfer.setData('text/plain', i); e.dataTransfer.effectAllowed = 'move';
+    });
+    el.addEventListener('click', function(){
+      if(el.classList.contains('ok')) return;
+      var cur = root.querySelector('.chip.picked');
+      if(cur === el){ el.classList.remove('picked'); return; }
+      if(cur) cur.classList.remove('picked');
+      el.classList.add('picked');
+    });
+    pool.appendChild(el);
+  });
+
+  root.querySelectorAll('.quad').forEach(function(z){
+    z.addEventListener('dragover', function(e){ e.preventDefault(); z.classList.add('hot'); });
+    z.addEventListener('dragleave', function(){ z.classList.remove('hot'); });
+    z.addEventListener('drop', function(e){
+      e.preventDefault(); z.classList.remove('hot');
+      var i = +e.dataTransfer.getData('text/plain');
+      var chip = root.querySelector('.chip[data-i="' + i + '"]');
+      if(chip){ z.querySelector('.body').appendChild(chip); chip.classList.remove('ok','no'); }
+    });
+    z.addEventListener('click', function(){
+      var pick = root.querySelector('.chip.picked');
+      if(pick){ z.querySelector('.body').appendChild(pick); pick.classList.remove('picked','ok','no'); }
+    });
+  });
+
+  document.getElementById(rootId + 'chk').onclick = function(){
+    var right = 0, total = root.querySelectorAll('.chip').length;
+    root.querySelectorAll('.chip').forEach(function(c){
+      var z = c.closest('.quad');
+      c.classList.remove('ok','no');
+      if(!z) return;
+      if(z.dataset.zone === c.dataset.ans){ c.classList.add('ok'); right++; }
+      else { c.classList.add('no'); }
+    });
+    document.getElementById(rootId + 'res').innerHTML =
+      '<span class="' + (right === total ? 'green' : 'dr') + '" style="font-size:30px">' +
+      right + ' / ' + total + '</span> <span class="gray">correct</span>';
+  };
+}
+var QUESTS = [
+ {s:'As disposable income rises, what usually happens to the proportion of income spent?',
+  o:['it rises','it falls','it stays the same','it falls to zero'],
+  a:1, e:'The amount spent rises, but a smaller share of income goes on spending \u2014 the rest is saved. Basic needs have a ceiling.'},
+ {s:'A household spends \u00a5480 of a \u00a5500 income. What is its saving?',
+  o:['\u00a520','\u00a5480','\u00a5980','\u00a3500'],
+  a:0, e:'Saving = income \u2212 spending = 500 \u2212 480 = \u00a520. Saving is the gap, not a separate income.'},
+ {s:'What is meant by dissaving?',
+  o:['saving in a bank','spending more than income, by drawing on savings or borrowing',
+     'a fall in the interest rate','saving less than last year'],
+  a:1, e:'At very low incomes the household must spend more than it earns. The gap is covered by past savings or by borrowing.'},
+ {s:'Which is most likely to cause a rise in household spending?',
+  o:['a fall in consumer confidence','a rise in the rate of interest',
+     'a rise in disposable income','a rise in income tax'],
+  a:2, e:'Higher disposable income means more can be spent. The other three all reduce spending.'},
+ {s:'A central bank raises interest rates. What is the most likely effect on saving and on spending?',
+  o:['saving rises, spending rises','saving rises, spending falls',
+     'saving falls, spending falls','saving falls, spending rises'],
+  a:1, e:'Saving earns more, so households save more; borrowing costs more, so they borrow and spend less. Savers\u2019 extra spending is outweighed because savers are richer and spend a smaller share.'},
+ {s:'Two households have the same income but one spends far more. Which explanation fits best?',
+  o:['the one that spends more has a lower interest rate',
+     'the households differ in age, confidence or culture',
+     'spending is fixed by income alone','the one that spends more has no savings'],
+  a:1, e:'Income is the main influence, but age, confidence and culture explain why equally rich households behave differently.'}
+];
+/* 与 AP Macro 3.2 第二页同一套消费函数，保证跨课程口径一致 */
+function CON(y){ return 15 + 0.85*y - 0.0035*y*y; }
+function SAV(y){ return y - CON(y); }
+
+var X0 = 92, X1 = 664, Y0 = 470, Y1 = 34;   /* 绘图区 */
+
+function pxYd(v){ return X0 + v/100*(X1-X0); }
+function pxVal(v){ return Y0 - v/100*(Y0-Y1); }
+
+function drawCS(){
+  var y = +document.getElementById('yd').value;
+  var svg = clearSvg('csSvg'); if(!svg) return;
+  svg.setAttribute('viewBox', '0 0 720 520');
+
+  /* 轴 */
+  mk('line', {x1:X0, y1:Y0, x2:X1+8, y2:Y0, stroke:'#333', 'stroke-width':2}, svg);
+  mk('line', {x1:X0, y1:Y0, x2:X0, y2:Y1, stroke:'#333', 'stroke-width':2}, svg);
+  var ty = mk('text', {x:X0-8, y:Y1-6, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  ty.textContent = 'Spending (\u00a5 a day)';
+  var tx = mk('text', {x:X1, y:Y0+30, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  tx.textContent = 'Disposable income (\u00a5 a day)';
+  var t0 = mk('text', {x:X0-10, y:Y0+18, 'text-anchor':'end', 'font-size': 24, fill:'#5b6b7b'}, svg);
+  t0.textContent = '0';
+
+  /* 45 度线：C = Yd */
+  var g45 = mk('line', {x1:pxYd(0), y1:pxVal(0), x2:pxYd(100), y2:pxVal(100),
+    stroke:'#9aa5b1', 'stroke-width':2.5, 'stroke-dasharray':'9 7'}, svg);
+  var l45 = mk('text', {x:pxYd(100)-4, y:pxVal(100)-12, 'text-anchor':'end', 'font-size': 24,
+    'font-weight':700, fill:'#6b7c8f', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  l45.textContent = 'C = Yd';
+
+  /* 消费曲线 */
+  var pts = [];
+  for(var i = 0; i <= 100; i++) pts.push([pxYd(i), pxVal(CON(i))]);
+  mk('path', {d: pts.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' '),
+    fill:'none', stroke:'#1CADE4', 'stroke-width':4, 'stroke-linejoin':'round'}, svg);
+  var lc = mk('text', {x:pxYd(100)+10, y:pxVal(CON(100))+6, 'font-size': 24, 'font-weight':700,
+    fill:'#0e7fae', stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  lc.textContent = 'spending';
+
+  /* 当前收入处的竖线 + 缺口 */
+  var cx = pxYd(y), cVal = CON(y), sVal = SAV(y);
+  mk('line', {x1:cx, y1:Y0, x2:cx, y2:pxVal(y), stroke:'#c9d3dd', 'stroke-width':1.5,
+    'stroke-dasharray':'3 3'}, svg);
+  mk('circle', {cx:cx, cy:pxVal(y), r:4, fill:'#9aa5b1'}, svg);
+
+  var col = (sVal >= 0) ? '#2E7D32' : '#C62828';
+  mk('line', {x1:cx, y1:pxVal(cVal), x2:cx, y2:pxVal(y), stroke:col, 'stroke-width':7,
+    'stroke-linecap':'round'}, svg);
+  mk('circle', {cx:cx, cy:pxVal(cVal), r:6, fill:'#1CADE4', stroke:'#fff', 'stroke-width':2}, svg);
+
+  var lab = mk('text', {x:cx+12, y:(pxVal(cVal)+pxVal(y))/2 + (sVal >= 0 ? 0 : 20), 'font-size': 24, 'font-weight':700,
+    fill:col, stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'}, svg);
+  lab.textContent = (sVal >= 0 ? 'saving' : 'dissaving') + ' \u00a5' + Math.abs(sVal).toFixed(0);
+
+  /* 读数 */
+  var pct = y > 0 ? (cVal / y * 100) : 0;
+  document.getElementById('ydv').textContent = '\u00a5' + y;
+  document.getElementById('rdYd').textContent = '\u00a5' + y;
+  document.getElementById('rdC').textContent = '\u00a5' + cVal.toFixed(0);
+  document.getElementById('rdS').textContent = (sVal >= 0 ? '\u00a5' : '\u2212\u00a5') + Math.abs(sVal).toFixed(0);
+  document.getElementById('rdPct').textContent = pct.toFixed(0) + '%';
+  var note = document.getElementById('csNote');
+  if(sVal < 0){
+    note.innerHTML = '<b class="dr">Spending more than income.</b> The household covers the gap by ' +
+      'drawing on past savings or borrowing.';
+  } else if(pct > 92){
+    note.innerHTML = 'Almost everything is spent. Saving is possible, but small.';
+  } else {
+    note.innerHTML = 'Spending is <b>' + pct.toFixed(0) + '%</b> of income \u2014 and that share keeps ' +
+      '<b>falling</b> as income rises, even though the amount spent keeps rising.';
+  }
+}
+
+/* 利率：只讲方向，不编数值 */
+function drawRate(){
+  var r = +document.getElementById('rate').value;
+  document.getElementById('ratev').textContent = r + '%';
+  function row(id, arrow, txt){
+    var el = document.getElementById(id);
+    var c = arrow === '\u2191' ? 'dr' : (arrow === '\u2193' ? 'blue' : 'gray');
+    el.innerHTML = '<b class="' + c + '" style="font-size:30px">' + arrow + '</b> &nbsp;' + txt;
+  }
+  if(r <= 3){
+    row('rowS', '\u2193', 'saving earns little \u2014 why lock money away');
+    row('rowB', '\u2191', 'borrowing is cheap');
+    row('rowC', '\u2191', 'so households spend more');
+  } else if(r >= 7){
+    row('rowS', '\u2191', 'saving earns a real reward');
+    row('rowB', '\u2193', 'borrowing is expensive \u2014 new loans fall');
+    row('rowC', '\u2193', 'and spending falls, including for existing borrowers');
+  } else {
+    row('rowS', '\u2014', 'saving is neither strongly rewarded nor punished');
+    row('rowB', '\u2014', 'borrowing is neither cheap nor dear');
+    row('rowC', '\u2014', 'spending changes little');
+  }
+}
+
+function onSlide(i){
+  if(i === 3) drawCS();
+  if(i === 6) drawRate();
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  bootDeck();
+  ['yd','rate'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('input', function(){
+      if(id === 'yd') drawCS(); else drawRate();
+    });
+  });
+  mountDC('dc1', [
+    {t:'Her pay rises 20% and she saves a larger share', a:'income'},
+    {t:'Mortgage payments jump after rates rise', a:'rate'},
+    {t:'Worried about next year, the family stops eating out', a:'conf'},
+    {t:'A couple in their thirties with two children spend almost everything', a:'age'},
+    {t:'A family keeps its festival spending after moving abroad', a:'cult'}
+  ], [{id:'income', label:'Income'}, {id:'rate', label:'Interest rate'},
+      {id:'conf', label:'Confidence'}, {id:'age', label:'Age'}, {id:'cult', label:'Culture'}]);
+  mountQuiz('qz1', QUESTS);
+});
+
+/* ── 统一收尾：填空揭示 ── */
+var _BL_I = 0;
+function revealNext(){
+  var bs = document.querySelectorAll('.bl');
+  if(!bs.length) return;
+  if(_BL_I < bs.length){
+    bs[_BL_I].textContent = bs[_BL_I].dataset.a;
+    bs[_BL_I].classList.add('on');
+    _BL_I++;
+  }
+  var b = document.getElementById('blBtn');
+  if(b && _BL_I >= bs.length){ b.disabled = true; b.textContent = 'All done \u2714'; }
+}
+function resetBlanks(){
+  _BL_I = 0;
+  document.querySelectorAll('.bl').forEach(function(x){ x.textContent = ''; x.classList.remove('on'); });
+  var b = document.getElementById('blBtn');
+  if(b){ b.disabled = false; b.textContent = 'Next \u25b6'; }
+}
+
+
+(function(){function r(){try{if(typeof drawCS==="function")drawCS()}catch(e){}}var v=document.querySelector(".view");if(v&&window.MutationObserver){new MutationObserver(r).observe(v,{subtree:true,attributes:true,attributeFilter:["class"]})}window.addEventListener("load",function(){setTimeout(r,250)});window.addEventListener("resize",r);})();
+document.addEventListener("click",function(e){if(!e.target.classList.contains("stepbtn"))return;var c=e.target.closest(".content");var s=c.querySelector(".step");if(s){s.style.display="block";e.target.style.display="none";}});
+(function(){function typesetMath(){document.querySelectorAll('.ma,.eqbox,.mcell,.mas').forEach(function(el){if(el.dataset.mtypeset||el.querySelector('math'))return;var t=el.textContent;t=t.replace(/(^|[^A-Za-z])([A-Za-z])(?=$|[^A-Za-z])/g,'$1<i>$2</i>');el.innerHTML=t;el.dataset.mtypeset='1';});}document.addEventListener('DOMContentLoaded',typesetMath);if(window.MutationObserver){new MutationObserver(typesetMath).observe(document.body,{childList:true,subtree:true,characterData:true});}})();</script>
+<script>
+/* 稀疏页自适应：把内容等比放大到填满可用高度（上限 1.65，溢出则回退） */
+(function(){
+  function used(c){
+    var top=c.getBoundingClientRect().top, bot=0;
+    for(var i=0;i<c.children.length;i++){
+      var r=c.children[i].getBoundingClientRect();
+      if(r.height>0 && r.bottom>bot) bot=r.bottom;
+    }
+    return bot-top;
+  }
+  function fit(){
+    var L=document.querySelectorAll('.slide.fit');
+    for(var i=0;i<L.length;i++){
+      var c=L[i].querySelector('.content'); if(!c) continue;
+      c.style.zoom='';
+      var a=c.getBoundingClientRect().height, u=used(c);
+      if(!a||!u||u/a>0.86) continue;
+      var z=Math.min(1.65,(a*0.94)/u);
+      for(var k=0;k<8;k++){
+        c.style.zoom=z.toFixed(3);
+        var u2=used(c), a2=c.getBoundingClientRect().height;
+        if(u2<=a2*0.97) break;
+        z=Math.max(1, z*(a2*0.95/u2));
+      }
+    }
+  }
+  window.addEventListener('load',function(){setTimeout(fit,150);});
+  window.addEventListener('resize',fit);
+})();
+</script>
+
+<script>
+(function(){try{
+  var step=1,total=4,
+      nx=document.getElementById('nrNext'),rs=document.getElementById('nrReset'),lb=document.getElementById('nrLab'),
+      cs=document.querySelectorAll('.tstep'),
+      dots=["●○○○","●●○○","●●●○","●●●●"];
+  if(!nx||!cs.length) return;
+  function show(n){
+    step=Math.max(1,Math.min(total,n));
+    cs.forEach(function(c){ c.classList.toggle('on', +c.dataset.step<=step); });
+    lb.textContent='Step '+step+' / 4 · '+dots[step-1];
+    nx.textContent = step===total ? '✓ Done' : '▶ Next step';
+    nx.disabled = step===total;
+  }
+  nx.addEventListener('click',function(){show(step+1);});
+  rs.addEventListener('click',function(){show(1);});
+  show(1);
+}catch(e){console.error(e);}})();
+</script>
+
+<script>
+(function(){
+  function toBottom(){ var el = document.getElementById('p13scroll'); if (el) el.scrollTop = el.scrollHeight; }
+  window.addEventListener('load', function(){ setTimeout(toBottom, 450); });
+  window.addEventListener('resize', function(){ setTimeout(toBottom, 250); });
+})();
+</script>
+</body>
+</html>
