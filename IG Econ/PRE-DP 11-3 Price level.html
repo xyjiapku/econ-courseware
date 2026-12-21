@@ -421,10 +421,10 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
   .slide[data-i="4"] .cmp th,.slide[data-i="4"] .cmp td,.slide[data-i="5"] .cmp th,.slide[data-i="5"] .cmp td{padding:3px 6px}
   .slide[data-i="4"] .bigquote,.slide[data-i="5"] .bigquote{padding:4px 10px}
   .slide[data-i="4"] .note,.slide[data-i="5"] .note{padding:3px 8px}
-  .slide[data-i="14"] .sumgrid{gap:3px}
-  .slide[data-i="14"] .sumitem{padding:3px 7px;font-size:19px;line-height:1.1}
-  .slide[data-i="14"] .bl{min-width:56px}
-  .slide[data-i="14"] h1{font-size:26px}
+  .slide[data-i="13"] .sumgrid{gap:3px}
+  .slide[data-i="13"] .sumitem{padding:3px 7px;font-size:19px;line-height:1.1}
+  .slide[data-i="13"] .bl{min-width:56px}
+  .slide[data-i="13"] h1{font-size:26px}
 }
 .slide .content .bigquote{font-size:28px !important}
 .slide .content .tbox h3,.slide .content .panel-title,.slide .content .rp-title{font-size:26px !important}
@@ -451,7 +451,7 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
   .panel{padding:6px}.panel-title{margin-bottom:3px;padding:4px 8px}
   .miss-row{padding:5px 8px;margin-bottom:3px}
   .sumgrid{gap:4px}.sumitem{padding:4px 8px}.bl{min-width:60px}
-  .slide[data-i="6"] .figure svg,.slide[data-i="7"] .figure svg{max-height:160px}
+  .slide[data-i="6"] .figure svg,.slide[data-i="7"] .figure svg{max-height:300px}
   .slide[data-i="8"] .caseimg,.slide[data-i="9"] .caseimg{max-height:150px}
    .slide[data-i="2"] .keydis{font-size:24px;padding:5px 10px}
   .slide[data-i="2"] .keydis b{font-size:26px}
@@ -509,22 +509,39 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
 .slide[data-i="3"][data-step="3"] .cmp .c-p2{display:none}
 
 /* p12: 表头 22px，五列留出间隙 */
-.slide[data-i="12"] .cmp th{font-size:22px !important;padding-left:6px;padding-right:6px}
+.slide[data-i="11"] .cmp th{font-size:22px !important;padding-left:6px;padding-right:6px}
 
 /* ── p14 summary: single-column checklist, roomier ── */
-.slide[data-i="14"] .body{gap:10px}
-.slide[data-i="14"] .sumgrid{display:flex;flex-direction:column;gap:6px}
-.slide[data-i="14"] .sumitem{display:flex;align-items:flex-start;gap:10px;background:#F8FBFF;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:7px 14px;font-size:24px;line-height:1.24}
-.slide[data-i="14"] .sumitem .sn{flex:none;display:inline-flex;width:32px;height:32px;border-radius:50%;background:#1E88E5;color:#fff;font-size:22px;font-weight:900;align-items:center;justify-content:center;margin-top:1px}
-.slide[data-i="14"] .sumitem b{color:#1E88E5}
-.slide[data-i="14"] .sumitem .stext{flex:1;min-width:0}
-.slide[data-i="14"] .bl{min-width:96px}
+.slide[data-i="13"] .body{gap:10px}
+.slide[data-i="13"] .sumgrid{display:flex;flex-direction:column;gap:6px}
+.slide[data-i="13"] .sumitem{display:flex;align-items:flex-start;gap:10px;background:#F8FBFF;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:7px 14px;font-size:24px;line-height:1.24}
+.slide[data-i="13"] .sumitem .sn{flex:none;display:inline-flex;width:32px;height:32px;border-radius:50%;background:#1E88E5;color:#fff;font-size:22px;font-weight:900;align-items:center;justify-content:center;margin-top:1px}
+.slide[data-i="13"] .sumitem b{color:#1E88E5}
+.slide[data-i="13"] .sumitem .stext{flex:1;min-width:0}
+.slide[data-i="13"] .bl{min-width:96px}
 @media (max-height:820px){
-  .slide[data-i="14"] .body{gap:3px}
-  .slide[data-i="14"] .sumgrid{gap:5px}
-  .slide[data-i="14"] .sumitem{padding:6px 12px;line-height:1.18}
-  .slide[data-i="14"] .sumitem .sn{width:30px;height:30px}
-  .slide[data-i="14"] .bl{min-width:56px}
+  .slide[data-i="13"] .body{gap:3px}
+  .slide[data-i="13"] .sumgrid{gap:5px}
+  .slide[data-i="13"] .sumitem{padding:6px 12px;line-height:1.18}
+  .slide[data-i="13"] .sumitem .sn{width:30px;height:30px}
+  .slide[data-i="13"] .bl{min-width:56px}
+}
+
+/* 1600×900 (821–940px): tighten spacing on p4/p12/p13 at terminal state — font sizes untouched */
+@media (min-height:821px) and (max-height:940px){
+  .slide[data-i="4"] .body{gap:8px}
+  .slide[data-i="4"] .formula.eqbox{padding:4px 10px;line-height:1.15}
+  .slide[data-i="4"] .cmp th,.slide[data-i="4"] .cmp td{padding:5px 10px}
+  .slide[data-i="4"] .note{padding:5px 10px}
+  .slide[data-i="4"] .result-panel{padding:8px}
+  .slide[data-i="4"] .rp-answer{padding:4px;margin-top:4px}
+  .slide[data-i="12"] .body{gap:8px}
+  .slide[data-i="12"] .cmp th,.slide[data-i="12"] .cmp td{padding:5px 10px;line-height:1.2}
+  .slide[data-i="12"] .note{padding:5px 10px}
+  .slide[data-i="13"] .body{gap:6px}
+  .slide[data-i="13"] .sumgrid{gap:4px}
+  .slide[data-i="13"] .sumitem{padding:3px 10px;line-height:1.12}
+  .slide[data-i="13"] .note{padding:4px 10px}
 }
 </style></head>
 <body>
@@ -567,8 +584,7 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
 <div class="slide" data-i="8"><div class="content"><div class="headwrap"><h1>Case: US oil crisis inflation</h1></div><div class="body"><div class="bigquote">A classic <b>cost-push / supply shock</b>.</div><div class="vsplit"><div class="shotbox"><img class="zoomable" src="photos/oil_crisis_us.png" alt="US inflation during the 1970s oil shocks" style="caseimg"></div><div><div class="tgrid c1"><div class="tbox red"><h3>Shock</h3><div>The 1973 oil embargo sharply raised oil and energy costs.</div></div><div class="tbox amber"><h3>Chain</h3><div>Raw material costs ↑ → AS left → price level ↑ and output ↓.</div></div><div class="tbox green"><h3>Lesson</h3><div>Imported raw materials can import inflation from other countries.</div></div></div></div></div></div></div></div>
 <div class="slide" data-i="9"><div class="content"><div class="headwrap"><h1>Case: US pandemic inflation</h1></div><div class="body"><div class="bigquote">A mainly <b>demand-pull shock</b>, with supply-side complications.</div><div class="vsplit"><div class="shotbox"><img class="zoomable" src="photos/pandemic_inflation_us.png" alt="US inflation after the pandemic" style="caseimg"></div><div><div class="tgrid c1"><div class="tbox blue"><h3>Demand support</h3><div>Reopening and fiscal support raised C and G → AD right.</div></div><div class="tbox amber"><h3>Supply chain</h3><div>Restrictions also disrupted supply, adding cost-push pressure.</div></div><div class="tbox green"><h3>Lesson</h3><div>Real events can mix shocks; classification depends on the main driver.</div></div></div></div></div></div></div></div>
 <div class="slide" data-i="10"><div class="content"><div class="headwrap"><h1>Cause sorting</h1></div><div class="body"><div id="causeQuiz" style="width:100%"></div><div class="note">Do not say &#8220;inflation is caused by a rise in prices&#8221;. Give the <b>reason</b> the price level rises.</div></div></div></div>
-<div class="slide" data-i="11"><div class="content"><div class="headwrap"><h1>Hyperinflation</h1></div><div class="body"><div class="bigquote">Hyperinflation is when prices rise at an <b>out-of-control rate</b> — usually above 50% per month.</div><div class="gallery" data-tag="hyper"><div class="gallery-stage"><img class="zoomable gallery-img" src="photos/hyper_weimar_note.jpg" alt="Weimar Germany hyperinflation" data-cap="Weimar Germany, 1923 — children stack bundles of worthless banknotes."><div class="gallery-cap">Weimar Germany, 1923 — children stack bundles of worthless banknotes.</div><div class="gallery-nav"><button class="gprev" type="button">◀ Prev</button><span class="gcount">1 / 6</span><button class="gnext" type="button">Next ▶</button></div><div class="gdots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="tgrid c1"><div class="tbox blue"><h3>Mainly demand-pull</h3><div>Gov spending ↑ and money printing ↑ push AD right. Money grows faster than output.</div></div><div class="tbox red"><h3>AS is damaged too</h3><div>Money fails → barter, shorter production, capital outflow, melting tax base.</div></div><div class="note" style="margin-top:0">Mainly demand-pull; money failure then destroys AS.</div></div><div class="gallery-data" style="display:none">photos/hyper_weimar_note.jpg|Weimar Germany|Weimar Germany, 1923 — children stack bundles of worthless banknotes.||photos/hyperinflation_weimar.png|Money loses value fastest|Countries where money loses value fastest — the purchasing power of $100 by the end of 2025.||photos/hyper_china_1949_a.jpg|China 1948–49|China 1948–49 — a 5,000,000-yuan note: denominations soared as the currency collapsed.||photos/hyper_recent_cases_a.jpg|Zimbabwe|Zimbabwe — a 100 trillion dollar note illustrates hyperinflation.||photos/hyper_venezuela_maduro_arrest.png|Venezuela|Venezuela — Maduro speaking, and after his arrest.||photos/hyper_iran_protest.png|Iran|Iran — rapid currency depreciation can trigger social unrest.</div></div></div></div></div>
-<div class="slide" data-i="12"><div class="content"><div class="headwrap"><h1>Reading multi-year CPI data</h1></div><div class="body">
+<div class="slide" data-i="11"><div class="content"><div class="headwrap"><h1>Reading multi-year CPI data</h1></div><div class="body">
 <div class="sub">The first year is the base (CPI = 100). A later year can be the base too &#8212; always read the column heading.</div>
 <div class="vsplit" style="grid-template-columns:1.25fr 0.75fr;gap:16px;align-items:center">
   <table class="cmp calc" style="table-layout:fixed"><thead><tr><th style="width:8%">Year</th><th style="width:18.5%">CPI<br>(2020=100)</th><th style="width:18.5%">CPI<br>(2022=100)</th><th style="width:33%">CPI<br>(year before=100)</th><th style="width:22%">Inflation rate</th></tr></thead><tbody>
@@ -587,7 +603,7 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
 </div>
 <div class="hl" style="text-align:center">An index number is not an inflation rate &#8212; read the base year in the column heading.</div>
 </div></div></div>
-<div class="slide" data-i="13"><div class="content"><div class="headwrap"><h1>CPI and other inflation indicators <span style="display:inline-block;font-size:22px;font-weight:800;color:#8a4b12;background:#FFF3D6;border-radius:999px;padding:2px 12px;margin-left:10px;vertical-align:middle;letter-spacing:.05em">EXTENSION</span></h1></div><div class="body">
+<div class="slide" data-i="12"><div class="content"><div class="headwrap"><h1>CPI and other inflation indicators <span style="display:inline-block;font-size:22px;font-weight:800;color:#8a4b12;background:#FFF3D6;border-radius:999px;padding:2px 12px;margin-left:10px;vertical-align:middle;letter-spacing:.05em">EXTENSION</span></h1></div><div class="body">
 <div class="sub">Five price indicators &#8212; what each one measures and where it stops.</div>
 <table class="cmp calc"><thead><tr><th style="width:27%">Indicator</th><th>Key features</th></tr></thead><tbody>
   <tr><td><b>CPI</b> &#8211; Consumer Price Index</td><td>Price index of a typical consumer&#8217;s basket; reflects household living standards; the default inflation measure in IGCSE Economics.</td></tr>
@@ -598,8 +614,8 @@ font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-
 </tbody></table>
 <div class="note">The <b>CPI</b> is the default 0455 measure. RPI is a UK variant; PPI shows cost pressure; core (CII) strips volatile items; the GDP deflator is the broadest but excludes imports.</div>
 </div></div></div>
-<div class="slide" data-i="14"><div class="content"><div class="headwrap"><h1>Eight things to keep</h1></div><div class="body"><div class="sub">Say it before you see it.</div><div class="sumgrid"><div class="sumitem"><span class="sn">1</span><div class="stext"><b>Inflation</b> is a sustained rise in the <span class="bl" data-a="general price level"></span> &#8212; one price rising is not inflation.</div></div><div class="sumitem"><span class="sn">2</span><div class="stext"><b>Disinflation</b> = inflation rate <span class="bl" data-a="falls"></span>; prices still rise. <b>Deflation</b> = a fall in the general price level.</div></div><div class="sumitem"><span class="sn">3</span><div class="stext"><b>CPI</b> measures inflation using a <span class="bl" data-a="weighted basket"></span> of goods and services.</div></div><div class="sumitem"><span class="sn">4</span><div class="stext"><b>Basket value</b> CPI = new basket cost &#247; base basket cost &#215; 100; <b>weight method</b> = weights &#215; <span class="bl" data-a="price relatives"></span>.</div></div><div class="sumitem"><span class="sn">5</span><div class="stext"><b>Inflation rate</b> = (new CPI &#8722; old CPI) &#247; <span class="bl" data-a="old CPI"></span> &#215; 100.</div></div><div class="sumitem"><span class="sn">6</span><div class="stext"><b>Demand-pull</b> = excess <span class="bl" data-a="demand"></span> pulls the price level up; <b>cost-push</b> = higher <span class="bl" data-a="production costs"></span> push it up.</div></div><div class="sumitem"><span class="sn">7</span><div class="stext"><b>Cost-push</b>: wages rise faster than <span class="bl" data-a="productivity"></span>, or oil / raw-material costs rise; <b>demand-pull</b>: C, G or money supply rises.</div></div><div class="sumitem"><span class="sn">8</span><div class="stext"><b>Hyperinflation</b>: prices rise out of control and <span class="bl" data-a="money"></span> loses its functions (e.g. Weimar 1923).</div></div></div><div style="display:flex;gap:14px;margin-top:6px"><button class="big-btn" id="nb" style="min-width:170px">Next &#9654;</button><button class="big-btn" id="rb" style="min-width:120px">Reset</button></div><div class="note">End of lesson.</div></div></div></div><div class="slide cover" data-i="15"><div class="content" style="justify-content:center;align-items:center"><div class="tag" style="font-size:22px;letter-spacing:.18em;color:#8a99a8">IGCSE ECONOMICS · SECTION 4</div><h1 style="font-size:56px">Thank you.</h1><div class="author" style="margin-top:40px">DR. JIA · © 2026</div></div></div>
-<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 15</span><button id="nextBtn">▶</button></div></div>
+<div class="slide" data-i="13"><div class="content"><div class="headwrap"><h1>Eight things to keep</h1></div><div class="body"><div class="sub">Say it before you see it.</div><div class="sumgrid"><div class="sumitem"><span class="sn">1</span><div class="stext"><b>Inflation</b> is a sustained rise in the <span class="bl" data-a="general price level"></span> &#8212; one price rising is not inflation.</div></div><div class="sumitem"><span class="sn">2</span><div class="stext"><b>Disinflation</b> = inflation rate <span class="bl" data-a="falls"></span>; prices still rise. <b>Deflation</b> = a fall in the general price level.</div></div><div class="sumitem"><span class="sn">3</span><div class="stext"><b>CPI</b> measures inflation using a <span class="bl" data-a="weighted basket"></span> of goods and services.</div></div><div class="sumitem"><span class="sn">4</span><div class="stext"><b>Basket value</b> CPI = new basket cost &#247; base basket cost &#215; 100; <b>weight method</b> = weights &#215; <span class="bl" data-a="price relatives"></span>.</div></div><div class="sumitem"><span class="sn">5</span><div class="stext"><b>Inflation rate</b> = (new CPI &#8722; old CPI) &#247; <span class="bl" data-a="old CPI"></span> &#215; 100.</div></div><div class="sumitem"><span class="sn">6</span><div class="stext"><b>Demand-pull</b> = excess <span class="bl" data-a="demand"></span> pulls the price level up; <b>cost-push</b> = higher <span class="bl" data-a="production costs"></span> push it up.</div></div><div class="sumitem"><span class="sn">7</span><div class="stext"><b>Cost-push</b>: wages rise faster than <span class="bl" data-a="productivity"></span>, or oil / raw-material costs rise; <b>demand-pull</b>: C, G or money supply rises.</div></div><div class="sumitem"><span class="sn">8</span><div class="stext"><b>Read index data</b>: check the <span class="bl" data-a="base year"></span> first; the inflation rate uses the <span class="bl" data-a="year before"></span> as 100.</div></div></div><div style="display:flex;gap:14px;margin-top:6px"><button class="big-btn" id="nb" style="min-width:170px">Next &#9654;</button><button class="big-btn" id="rb" style="min-width:120px">Reset</button></div><div class="note">End of lesson.</div></div></div></div><div class="slide cover" data-i="14"><div class="content" style="justify-content:center;align-items:center"><div class="tag" style="font-size:22px;letter-spacing:.18em;color:#8a99a8">IGCSE ECONOMICS · SECTION 4</div><h1 style="font-size:56px">Thank you.</h1><div class="author" style="margin-top:40px">DR. JIA · © 2026</div></div></div>
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 14</span><button id="nextBtn">▶</button></div></div>
 <div id="zoomOverlay"></div>
 </div>
 <script>

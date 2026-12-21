@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGCSE Economics · Unit 4 · Lesson 29 — Consequences of inflation</title>
+
+<style>
+:root{--blue:#1E88E5;--darkblue:#2E4A6B;--ink:#333;--green:#2E7D32;--red:#C62828;
+      --amber:#F0B429;--teal:#00838F;--gold:#a57d12;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;background:#F2F6FB;
+     color:var(--ink);overflow:hidden;}
+.view{width:100vw;height:100vh;position:relative;overflow:hidden;background:#fff;}
+
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;padding:clamp(22px,2.6vh,40px) clamp(56px,6.5vw,104px) 76px;
+  opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;}
+.slide.active{opacity:1;pointer-events:auto;}
+.content{width:100%;max-width:clamp(620px,92vw,1360px);display:flex;flex-direction:column;flex:1;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;
+     background:linear-gradient(90deg,var(--blue),#64B5F6);display:flex;align-items:center;
+     justify-content:space-between;padding:0 22px;z-index:100;}
+.nav .page{color:#fff;font-size:22px;font-weight:600;}
+.nav .copy{color:rgba(255,255,255,.72);font-size:22px;letter-spacing:.5px;}
+.nav button{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);color:#fff;
+  font-size:clamp(22px,2.2vw,28px);font-weight:700;padding:2px 16px;border-radius:8px;
+  cursor:pointer;transition:.12s;min-width:56px;}
+.nav button:hover{background:rgba(255,255,255,.4);}
+.nav button:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:42%;}
+.dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);
+  transition:.2s;cursor:pointer;}
+.dots span.on{background:#fff;transform:scale(1.35);}
+
+.cover{justify-content:center;align-items:center;text-align:center;padding-top:0;}
+.cover .course-tag{font-size:clamp(22px,2.4vw,30px);color:#888;margin-bottom:14px;}
+.cover h1{font-size:clamp(42px,6vw,72px);color:#222;font-weight:400;margin-bottom:12px;}
+.cover .sep{width:clamp(60px,8vw,100px);height:2px;background:#ccc;margin:0 auto 22px;}
+.cover .author{font-size:clamp(22px,2.1vw,26px);color:var(--darkblue);letter-spacing:2px;font-weight:700;}
+.cover .botbar{position:absolute;bottom:58px;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--blue),#1A73E8);}
+
+h1{font-size:clamp(27px,3.3vw,42px);color:var(--darkblue);margin-bottom:2px;font-weight:700;width:100%;}
+h2{font-size:clamp(24px,2.6vw,32px);color:var(--darkblue);font-weight:700;}
+.sub{font-size:clamp(22px,2.1vw,27px);color:#5b6b7b;margin-bottom:6px;width:100%;line-height:1.4;}
+.tag{font-size:clamp(22px,1.6vw,22px);color:var(--blue);font-weight:700;letter-spacing:.5px;width:100%;}
+hr{height:2px;background:#e0e8f0;border:none;margin:6px 0 10px;width:100%;}
+.txt{font-size:clamp(22px,2.1vw,28px);line-height:1.5;width:100%;}
+.txt p{margin-bottom:clamp(6px,.7vh,12px);}
+.b{font-weight:700;}
+.blue{color:var(--blue);}.db{color:var(--darkblue);}.dr{color:var(--red);}
+.green{color:var(--green);}.teal{color:var(--teal);}.gray{color:#5b6b7b;}
+.gold{color:var(--gold);}
+
+.row{display:flex;gap:clamp(22px,1.4vw,20px);width:100%;align-items:stretch;}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.grow2{flex:2;}.grow1{flex:1;}
+
+.note{border-radius:0 10px 10px 0;padding:8px 14px;
+  font-size:clamp(22px,1.9vw,25px);line-height:1.45;background:#EAF4FF;border-left:6px solid var(--blue);}
+.note.g{background:#E8F5E9;border-left-color:var(--green);}
+.note.r{background:#FDECEA;border-left-color:var(--red);}
+.note.a{background:#FFF7E0;border-left-color:var(--amber);}
+.note p{margin:0;}
+
+.card{background:#fff;border:3px solid var(--blue);border-radius:14px;padding:10px 15px;}
+.card.g{border-color:var(--green);}.card.r{border-color:var(--red);}
+.card.t{border-color:var(--teal);}.card.a{border-color:var(--amber);}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:4px;}
+.card p{font-size:clamp(22px,1.9vw,25px);line-height:1.38;color:#445;margin-top:3px;}
+
+.panel{background:#F8FBFF;border:2px solid #e6eef7;border-radius:10px;padding:8px 12px;}
+.ends{display:flex;justify-content:space-between;font-size:22px;color:#5b6b7b;margin-top:-2px;}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;cursor:pointer;}
+.slider-lbl{font-size:clamp(22px,1.7vw,22px);font-weight:700;color:var(--darkblue);margin-bottom:2px;}
+.readout{font-size:clamp(22px,1.9vw,25px);font-weight:700;color:#1a3a5c;min-height:30px;}
+
+.big-btn{padding:8px 20px;border:none;background:var(--blue);color:#fff;border-radius:12px;
+  font-size:clamp(22px,2vw,26px);font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(26,58,92,.3);transition:.15s;}
+.big-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.big-btn.ghost{background:#fff;color:#1a3a5c;border:2.5px solid rgba(42,90,140,.35);box-shadow:none;}
+.big-btn.ghost:hover{background:#eaf2fb;}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+
+/* ── 拖拽分类 ── */
+.dc-pool{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;width:100%;
+  background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;padding:10px;}
+
+
+/* ── 四象限分类（可带图片） ── */
+.game{display:flex;gap:14px;width:100%;flex:1 0 auto;}
+.growcol{flex:1 0 auto;display:flex;flex-direction:column;}
+.game .pool{width:33%;min-width:0;background:#F8FBFF;border:2px dashed #cfdff0;border-radius:12px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto;}
+.game .pool .ph{font-size:22px;font-weight:800;color:#94a3b3;text-align:center;margin-bottom:2px;}
+.quad-wrap{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9px;}
+.quad{border:3px dashed #cfdff0;border-radius:12px;padding:6px 8px;background:#FBFDFF;
+  display:flex;flex-direction:column;gap:5px;overflow:auto;transition:.15s;}
+.quad.hot{border-color:var(--blue);background:#EAF4FF;}
+.quad .qt{font-size:22px;font-weight:800;color:#5b6b7b;text-align:center;letter-spacing:.4px;}
+.quad .qd{font-size:22px;color:#94a3b3;text-align:center;margin-top:-3px;}
+.quad .body{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;}
+/* ── 测验 ── */
+.qstem{font-size:clamp(22px,2.2vw,29px);font-weight:700;color:var(--darkblue);
+  line-height:1.35;margin-bottom:12px;width:100%;}
+.qopts{display:flex;flex-direction:column;gap:9px;width:100%;}
+.qopt{text-align:left;padding:9px 16px;border-radius:12px;border:3px solid #d5e3f2;
+  background:#fff;font-size:clamp(22px,2vw,26px);color:var(--darkblue);font-weight:600;
+  cursor:pointer;transition:.12s;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--blue);background:#EAF4FF;}
+.qopt:disabled{cursor:default;}
+.qopt.correct{background:var(--green);border-color:var(--green);color:#fff;}
+.qopt.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.qfb{font-size:clamp(22px,1.8vw,24px);line-height:1.4;margin-top:10px;color:#445;width:100%;}
+.qmeta{font-size:22px;color:#94a3b3;margin-top:8px;letter-spacing:.5px;}
+.result{text-align:center;padding:16px;}
+.result .big{font-size:clamp(44px,6vw,64px);font-weight:800;color:var(--blue);margin:8px 0;}
+
+.grow{flex:1;}
+.center{text-align:center;width:100%;}
+.mt{margin-top:12px;}
+
+/* ── 数据表 ── */
+.data-table{border-collapse:collapse;width:100%;font-size:clamp(22px,1.9vw,25px);}
+.data-table th,.data-table td{border:2px solid #d5e3f2;padding:6px 12px;text-align:center;}
+.data-table th{background:#E3F0FC;color:#1a3a5c;font-weight:800;}
+.data-table td:first-child{font-weight:700;color:var(--darkblue);}
+.data-table tr.hit td{background:#E8F5E9;color:#1b5e20;font-weight:800;}
+.svgbox{background:#fff;border:2px solid #e6eef7;border-radius:12px;padding:6px;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;}
+.row.fill{flex:1 0 auto;align-items:stretch;}
+.row.fill .svgbox svg{max-height:58vh;}
+.row.fill .grow1{display:flex;flex-direction:column;}
+.row.fill .grow1 .panel{flex:0 0 auto;}
+.row.fill .grow1 .note{flex:0 0 auto;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+
+/* ── 统一收尾：填空小结 ── */
+.bl{display:inline-block;min-width:150px;border-bottom:3px solid var(--blue);
+  color:transparent;font-weight:800;text-align:center;padding:0 6px;transition:.2s;}
+.bl.on{color:var(--blue);border-bottom-color:var(--blue);}
+
+.step{display:none}
+
+
+:root{--gap:14px;--ink:#33424f;--line:#dce8f3}
+.content{display:flex;flex-direction:column;gap:var(--gap)}
+.row{display:grid;gap:var(--gap)}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.fill{flex:1 0 auto}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px;
+font-size:26px;line-height:1.55;color:var(--ink);
+display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}
+.card h3{margin:0;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:#1E88E5}
+.card.blue{border-color:#1E88E5;background:#F4FAFF}
+.card.green{border-color:#2E7D32;background:#F3FAF5}
+.card.amber{border-color:#8a6b12;background:#FFFAF0}
+.card.red{border-color:#C62828;background:#FFF7F6}
+.note{margin-top:auto;background:#EAF4FF;border-left:7px solid #1E88E5;border-radius:0 10px 10px 0;
+padding:12px 16px;font-size:23px;color:#12507e}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;line-height:1.5}
+.tbl th{font-size:20px;text-align:left;color:#7b8b9b;font-weight:700;
+border-bottom:2px solid var(--line);padding:12px 10px}
+.tbl td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.def{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:0 12px 12px 0;padding:14px 20px;
+font-size:29px;line-height:1.45;color:#12507e}
+.bl{display:inline-block;min-width:110px;border-bottom:2px solid #1E88E5;text-align:center;
+color:#1E88E5;font-weight:700;cursor:pointer}
+.ans{display:inline-block;min-width:140px;padding:5px 12px;border-radius:8px;background:#EAF4FF;
+color:#1E88E5;font-weight:800;text-align:center;cursor:pointer;font-size:21px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:12px;display:block}
+.big-btn{font-size:21px;padding:12px 22px;border-radius:10px;border:2px solid #1E88E5;
+background:#1E88E5;color:#fff;font-weight:800;cursor:pointer}
+.slider{width:100%;height:10px;accent-color:#1E88E5;cursor:pointer}
+.readout{font-size:25px;font-weight:900;color:#15334f}
+
+.hl{background:#FFF7E2;border:2px solid #EAD39B;border-left:8px solid #C99A16;border-radius:12px;
+padding:12px 16px;font-size:24px;font-weight:700;color:#5b4708}
+.mega{font-size:34px;font-weight:900;color:#1E88E5;line-height:1.2}
+.kick{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#1E88E5;color:#fff;
+font-size:17px;font-weight:900;align-items:center;justify-content:center;margin-right:9px;flex:none}
+.card b{color:#0d4670}
+.bullets{margin:0;padding-left:26px;font-size:23px}
+.bullets li{margin:8px 0}
+
+.tbl th.g{color:#2E7D32;background:#E8F6EC}
+.tbl th.c{color:#C62828;background:#FDECEA}
+.tbl td.gain{background:#F4FAF5;color:#216B39}
+.tbl td.cost{background:#FFF5F4;color:#9B2C2C}
+
+
+.content h1{font-size:40px;color:#15334f;position:relative;padding-bottom:8px}
+.content h1:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;
+  border-radius:3px;background:#1E88E5}
+.slide.cover .content h1:after{display:none}
+.sub{font-size:24px;color:#5b6b7b;margin-top:2px}
+.bigquote{font-size:28px;line-height:1.22;color:#243b53;padding:6px 10px;
+  border-left:8px solid #1E88E5;border-radius:12px;background:#F1F8FF}
+.tiles{display:grid;gap:12px;flex:1 0 auto}
+.tiles.c2{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+.tiles.c3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.tile{--accent:#1E88E5;position:relative;overflow:hidden;border:2px solid var(--line);
+  border-radius:16px;padding:10px 14px;background:#F7FBFF;
+  display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tile:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--accent)}
+.tile.blue{--accent:#1E88E5;background:#F7FBFF}
+.tile.green{--accent:#2E7D32;background:#F7FCF8}
+.tile.amber{--accent:#a57d12;background:#FFFCF5}
+.tile.red{--accent:#C62828;background:#FFF8F7}
+.tile h3{font-size:24px;color:#15334f;margin:0;font-weight:700}
+.tile div,.tile p{font-size:24px;line-height:1.28;color:#3d4d5c;margin:0;font-weight:400}
+.cmp{width:100%;border-collapse:collapse;font-size:24px;line-height:1.28}
+.cmp th{text-align:left;font-size:24px;color:#fff;background:#15334f;padding:8px 12px;font-weight:700}
+.cmp td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
+.cmp td.rowlab{font-weight:800;color:#12507e;background:#EAF2FA;width:22%}
+.cmp tr:last-child td{border-bottom:none}
+.note{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #1E88E5;
+  border-radius:10px;background:#F7FBFF;color:#3d4d5c;font-weight:400}
+.hl{font-size:24px;line-height:1.28;padding:6px 12px;border-left:6px solid #2E7D32;
+  border-radius:10px;background:#F3FAF5;color:#1B5E20;font-weight:800}
+.bl{display:inline-block;min-width:110px;text-align:center;font-weight:800;
+  border-bottom:2px solid #cfdbe8;color:#5b6b7b}
+.big-btn{font-size:22px;padding:8px 16px;border-radius:10px;border:none;background:#1E88E5;
+  color:#fff;font-weight:800;cursor:pointer}
+.diag{width:100%;max-height:430px}
+.formula{font-size:28px;font-weight:800;color:#12507e;text-align:center;padding:6px}
+.twocol{display:grid;grid-template-columns:0.95fr 1.05fr;gap:18px;flex:1 0 auto;align-items:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1 0 auto;align-items:center}
+.trio svg{max-height:330px}
+.copy .bigquote{font-size:24px;line-height:1.3}
+.copyul{font-size:24px;line-height:1.35;padding-left:24px;color:#3d4d5c}
+.copyul li{margin:8px 0}
+.stage{flex:1 0 auto;min-height:44vh;overflow-x:hidden;overflow-y:auto}
+.ma,.eqbox,.mcell,.mas{font-family:'Times New Roman',serif}
+.costbox{background:#FFF8E1;border-left:8px solid #C62828;border-radius:12px;padding:14px 18px;font-size:26px;font-weight:800;line-height:1.3;color:#15334f;margin-top:8px;flex:none}
+.twopanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none;align-items:start}
+.panel{background:#F7FBFF;border:2px solid #dce6f0;border-radius:14px;padding:6px}
+.panel-title{font-size:26px;font-weight:900;padding:5px 10px;border-radius:8px;margin-bottom:6px}
+.panel-title.blue{background:#EAF4FF;color:#15334f;border-left:6px solid #1E88E5}
+.panel-title.amber{background:#FFF8E1;color:#15334f;border-left:6px solid #a57d12}
+.miss-row{background:#fff;border:2px solid #dce6f0;border-radius:10px;padding:4px 8px;margin-bottom:2px;font-size:24px;line-height:1.15;color:#15334f}
+.miss-row b{display:block;font-size:26px;margin-bottom:3px}
+
+/* ---------- 矮屏（≤820px 高，如 1366×768）压缩：只收紧间距与字号，不改内容 ---------- */
+@media (max-height: 820px){
+  .slide{padding-top:12px; padding-bottom:70px}
+  .content{gap:4px}
+  .tile{padding:6px 12px}
+  .fact{line-height:1.18}
+  .panel{padding:4px}
+  .miss-row{padding:2px 8px}
+  .row{gap:10px}
+  .card{padding:8px 14px; font-size:23px; gap:6px}
+  .note{font-size:22px; padding:6px 12px; margin-top:6px}
+  .def{font-size:24px; padding:8px 14px}
+  .tbl{font-size:22px; line-height:1.35}
+  .tbl td{padding:8px 8px}
+  .tbl th{padding:7px 8px}
+  h1{font-size:clamp(23px,3vw,32px)}
+  .sub{font-size:22px; margin-bottom:2px}
+  .diag{max-height:300px}
+  .twocol svg{max-height:270px}
+  .fact{padding:6px 10px}
+  .flowband{padding:5px 14px}
+  .factband{gap:8px; margin-top:6px}
+  .twopanel{gap:8px}
+  .panel-title{font-size:24px; margin-bottom:4px}
+  .miss-row{line-height:1.12;margin-bottom:0}
+  .bigquote{font-size:25px; padding:4px 10px}
+  .twocol{gap:12px}
+  [style*="font-size:42px"]{font-size:34px !important}
+}
+
+/* ---------- 自适应：留白较多的页整体等比放大（由脚本按可用高度计算） ---------- */
+/* ── unified visual system ── */
+.headwrap{flex:none}
+.body{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.body > .twocol,.body > .vsplit,.body > .tgrid,.body > .cmp{width:100%}
+
+
+.bigquote{font-size:28px;line-height:1.25;padding:16px 20px;border-left:10px solid #1E88E5;background:linear-gradient(90deg,#EAF4FF,#F8FCFF);border-radius:14px;box-shadow:0 4px 16px rgba(31,72,110,.06)}
+.note,.hl{font-size:24px;line-height:1.3;padding:12px 16px;border-radius:12px;margin-top:0}
+.formula{font-size:30px;padding:12px 18px;border-radius:12px;background:#F4FAFF;border:2px solid #dce6f0}
+
+/* tables */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:24px;line-height:1.3;border:2px solid #dce6f0;border-radius:14px;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.cmp th{font-size:24px;color:#fff;background:#15334f;padding:12px 16px;font-weight:800}
+.cmp td{padding:12px 16px;border-bottom:1px solid #e6eef7;vertical-align:middle}
+.cmp tbody tr:nth-child(even) td{background:#F8FBFF}
+.cmp tbody tr:last-child td{border-bottom:none}
+.cmp th:first-child{border-radius:12px 0 0 0}
+.cmp th:last-child{border-radius:0 12px 0 0}
+.cmp td:first-child{font-weight:800;color:#12507e;background:#EAF2FA}
+.cmp tbody tr:nth-child(even) td:first-child{background:#E7F0F9}
+
+/* cards */
+.tgrid{display:grid;gap:16px;flex:0 0 auto;align-content:center;min-height:0}
+.tgrid.c1{grid-template-columns:1fr}
+.tgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbox{--accent:#1E88E5;position:relative;overflow:visible;border:2px solid #dce6f0;border-radius:16px;padding:18px 18px 16px;background:#F7FBFF;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;min-height:0;box-shadow:0 5px 18px rgba(31,72,110,.07)}
+.tbox:before{content:"";position:absolute;left:0;top:0;right:0;height:7px;background:var(--accent);border-radius:12px 12px 0 0}
+.tbox.blue{--accent:#1E88E5;background:#F7FBFF}
+.tbox.green{--accent:#2E7D32;background:#F7FCF8}
+.tbox.amber{--accent:#a57d12;background:#FFFCF5}
+.tbox.red{--accent:#C62828;background:#FFF8F7}
+.tbox h3{font-size:26px;line-height:1.2;margin:0;font-weight:800;color:#15334f}
+.tbox div,.tbox p{font-size:24px;line-height:1.3;margin:0;font-weight:400;color:#3d4d5c}
+
+/* split and figure */
+.vsplit{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1 0 auto;align-items:center;min-height:0}
+.figure{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:10px;box-shadow:0 6px 22px rgba(31,72,110,.08);display:flex;align-items:center;justify-content:center;min-height:0}
+.figure svg{max-height:430px}
+.shotbox{text-align:center;background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:12px;min-height:0;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.caseimg{width:100%;max-height:350px;object-fit:contain;border-radius:10px;display:block}
+.zoomable{cursor:zoom-in;transition:transform .15s ease,filter .15s ease;max-width:100%}
+.zoomable:hover{filter:brightness(1.04)}
+.zoomable.zoomed{position:fixed;left:3vw;top:3vh;transform:none;width:94vw;height:94vh;max-width:94vw;max-height:94vh;object-fit:contain;z-index:9999;box-shadow:0 12px 48px rgba(0,0,0,.45);cursor:zoom-out}
+#zoomOverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:9998}
+#zoomOverlay.on{display:block}
+
+/* definition hero */
+.keydis{background:linear-gradient(135deg,#EAF4FF,#F8FCFF);border:3px solid #1E88E5;border-left:10px solid #C62828;border-radius:18px;padding:20px 22px;font-size:31px;line-height:1.25;color:#12507e;font-weight:700;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.keydis b{font-size:36px;color:#15334f}
+
+/* dynamic steps */
+.dyn{display:flex;flex-direction:column;gap:10px;flex:1 0 auto;min-height:0;background:#F7FBFF;border:2px solid #dce6f0;border-radius:18px;padding:16px}
+.cstep{display:none;align-items:flex-start;gap:12px;border-left:6px solid #1E88E5;background:#fff;border:1px solid #dce6f0;border-radius:12px;padding:14px 16px;font-size:25px;line-height:1.28;box-shadow:0 3px 10px rgba(31,72,110,.05)}
+.cstep.on{display:flex}
+.cstep.current{box-shadow:0 0 0 3px rgba(30,136,229,.24);background:#EAF4FF}
+.cstep .k{display:inline-flex;width:44px;height:44px;border-radius:50%;background:#1E88E5;color:#fff;font-size:24px;font-weight:900;align-items:center;justify-content:center;flex:none}
+.dynbar{display:flex;gap:12px;align-items:center;justify-content:center;flex:none;margin-top:4px;flex-wrap:nowrap}
+.dynbtn{font:inherit;font-size:22px;font-weight:800;padding:9px 22px;border:0;border-radius:999px;color:#fff;background:linear-gradient(135deg,#1E88E5,#2E7D32);box-shadow:0 3px 8px rgba(0,0,0,.16);cursor:pointer;white-space:nowrap}
+.dynbtn.secondary{background:#7b8b9b}
+.dynbtn:disabled{opacity:.55;cursor:default}
+.dynlab{font-size:22px;font-weight:800;color:#5b6b7b;white-space:nowrap}
+
+/* stat cards */
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:18px;text-align:center;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.stat .num{font-size:48px;line-height:1;font-weight:900;color:#1E88E5}
+.stat.green .num{color:#2E7D32}.stat.amber .num{color:#a57d12}.stat.red .num{color:#C62828}
+.stat .lbl{font-size:24px;line-height:1.3;color:#3d4d5c;margin-top:10px}
+
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sumitem{background:#F8FBFF;border:2px solid #dce6f0;border-left:6px solid #1E88E5;border-radius:12px;padding:12px 14px;font-size:24px;line-height:1.28}
+.sumitem b{display:inline-block;min-width:34px;color:#1E88E5}
+.bl{display:inline-block;min-width:110px;text-align:center;font-weight:800;border-bottom:2px solid #cfdbe8;color:#5b6b7b}
+.result-panel{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:18px;box-shadow:0 6px 22px rgba(31,72,110,.08)}
+.rp-title{font-size:26px;font-weight:900;color:#15334f;margin-bottom:10px;text-align:center}
+.rp-answer{font-size:30px;font-weight:900;color:#1E88E5;text-align:center;margin-top:12px;padding:10px;border-radius:12px;background:#EAF4FF}
+.panel{background:#F8FBFF;border:2px solid #dce6f0;border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(31,72,110,.07)}
+.panel-title{font-size:27px;padding:8px 12px;margin-bottom:10px}
+.miss-row{font-size:24px;line-height:1.28;padding:12px 14px;margin-bottom:8px}
+.defstrip{background:#EAF4FF;border-left:8px solid #1E88E5;border-radius:12px;padding:12px 16px;font-size:24px;line-height:1.3;color:#15334f;font-weight:700}
+.defstrip b{font-size:26px;color:#12507e}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;flex:1 0 auto;min-height:0}
+.gallery-stage{background:#fff;border:2px solid #dce6f0;border-radius:18px;padding:10px;box-shadow:0 6px 22px rgba(31,72,110,.08);text-align:center}
+.gallery-img{max-height:296px;width:100%;object-fit:contain;border-radius:10px;display:block}
+.gallery-cap{font-size:24px;line-height:1.3;color:#15334f;font-weight:800;margin-top:8px}
+.gallery-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.gallery-nav button{font:inherit;font-size:24px;font-weight:800;padding:8px 18px;border:0;border-radius:999px;background:#1E88E5;color:#fff;cursor:pointer}
+.gallery-nav button:disabled{opacity:.45;cursor:default}
+.gallery-count{font-size:24px;font-weight:800;color:#5b6b7b}
+.gallery-dots,.gdots{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gallery-dots span,.gdots span{width:14px;height:14px;border-radius:50%;background:#cfdbe8;cursor:pointer}
+.gallery-dots span.on,.gdots span.on{background:#1E88E5;transform:scale(1.2)}
+.calc td:not(:first-child),.calc th:not(:first-child){text-align:center}
+.calc td.num{font-variant-numeric:tabular-nums}
+
+@media (max-height: 820px){
+  h1{font-size:34px}
+  .bigquote{font-size:25px;padding:12px 16px}
+  .cmp,.cmp th,.tbox h3,.tbox div,.tbox p,.cstep,.sumitem{font-size:21px}
+  .cmp th,.cmp td{padding:8px 10px}
+  .tbox{padding:12px 14px;gap:4px}
+  .figure svg{max-height:300px}
+  .caseimg{max-height:240px}
+  .stat .num{font-size:38px}
+  .dyn{padding:10px}.cstep{padding:10px 12px}.cstep .k{width:38px;height:38px;font-size:22px}
+}
+@media (max-width:1500px) and (max-height:940px){
+  .result-panel{padding:12px}
+  .rp-title{font-size:24px;margin-bottom:6px}
+  .rp-answer{font-size:26px;margin-top:8px;padding:8px}
+  .cmp th,.cmp td{padding:8px 10px}
+}
+@media (max-height:820px){
+  h1{font-size:28px}
+  .body{gap:6px}
+  .bigquote{font-size:22px;padding:8px 12px}
+  .note,.hl{font-size:20px;padding:6px 10px}
+  .cmp,.cmp th,.tbox h3,.tbox div,.tbox p,.cstep,.sumitem,.miss-row{font-size:20px}
+  .cmp th,.cmp td{padding:6px 8px}
+  .tbox{padding:8px 10px;gap:2px}
+  .figure svg{max-height:240px}
+  .caseimg{max-height:200px}
+  .stat{padding:8px}
+  .stat .num{font-size:30px}
+  .stat .lbl{font-size:20px;margin-top:6px}
+  .dyn{padding:8px}.cstep{padding:8px 10px}.cstep .k{width:32px;height:32px;font-size:22px}
+  .dynbtn{font-size:20px;padding:6px 14px}.dynlab{font-size:22px}
+  .result-panel{padding:10px}.rp-title{font-size:22px}.rp-answer{font-size:22px;margin-top:6px;padding:6px}
+  .keydis{font-size:24px;padding:10px}.keydis b{font-size:28px}
+  .panel{padding:8px}.panel-title{font-size:22px;padding:5px 8px;margin-bottom:6px}
+  .miss-row{padding:6px 8px;margin-bottom:4px}
+  .sumgrid{gap:6px}.sumitem{padding:7px 9px}.bl{min-width:70px}
+}
+@media (max-height:820px){
+  .slide[data-i="9"] .sumgrid{gap:3px}
+  .slide[data-i="9"] .sumitem{padding:3px 7px;font-size:19px;line-height:1.1}
+  .slide[data-i="9"] .bl{min-width:56px}
+  .slide[data-i="9"] h1{font-size:26px}
+}
+.slide .content .bigquote{font-size:28px !important}
+.slide .content .tbox h3,.slide .content .panel-title,.slide .content .rp-title{font-size:26px !important}
+.slide .content .formula{font-size:26px !important}
+.slide .content .stat .num{font-size:44px !important}
+.slide .content .stat .lbl{font-size:24px !important}
+.slide .content .big-btn,.slide .content .rp-answer{font-size:24px !important}
+.slide .content .cstep .k{font-size:22px !important}
+.slide .content{zoom:1 !important}
+@media (max-height:820px){
+  .body{gap:4px}
+  .bigquote,.note,.hl,.defstrip{padding:5px 10px;line-height:1.12}
+  .cmp th,.cmp td{padding:4px 8px;line-height:1.1}
+  .tgrid{gap:6px}
+  .tbox{padding:7px 10px;gap:2px}
+  .figure svg{max-height:210px}
+  .caseimg{max-height:175px}
+  .gallery-img{max-height:170px}
+  .gallery-cap{margin-top:3px}
+  .gallery-nav,.gallery-dots,.gdots{margin-top:3px;gap:6px}
+  .gallery-dots span,.gdots span{width:10px;height:10px}
+  .stat{padding:5px}.stat .num{font-size:34px}
+  .dyn{padding:6px;gap:4px}.cstep{padding:5px 8px}.cstep .k{width:28px;height:28px}
+  .result-panel{padding:6px}.rp-title{margin-bottom:3px}.rp-answer{margin-top:3px;padding:3px}
+  .panel{padding:6px}.panel-title{margin-bottom:3px;padding:4px 8px}
+  .miss-row{padding:5px 8px;margin-bottom:3px}
+  .sumgrid{gap:4px}.sumitem{padding:4px 8px}.bl{min-width:60px}
+}
+
+/* p4–p6 step pages: 821–940px height (e.g. 1600×900) 时收紧，避免展开到末步后溢出版面 */
+@media (min-height:821px) and (max-height:940px){
+  .cstep{padding:8px 12px;line-height:1.15}
+  .cstep .k{width:32px;height:32px}
+  .dyn{padding:8px;gap:6px}
+  .dynbtn{padding:6px 14px}
+  .dynbar{margin-top:0}
+}
+@media (max-height:820px){
+}
+
+/* ── font iron law floor: body text >=24px; badges may be 22px ── */
+.slide .content .sub,.slide .content .tag,.slide .content .note,.slide .content .hl,
+.slide .content .cmp,.slide .content .cmp th,.slide .content .cmp td,
+.slide .content .tbox div,.slide .content .tbox p,.slide .content .miss-row,
+.slide .content .cstep,.slide .content .dynbtn,.slide .content .dynlab,
+.slide .content .gallery-cap,.slide .content .gallery-nav button,.slide .content .gallery-count,.slide .content .gcount,
+.slide .content .sumitem,.slide .content .bl,.slide .content .defstrip,
+.slide.cover .author,.slide.cover .course-tag,.slide.cover .sub,.slide .content .author{font-size:24px !important}
+.slide .content .bigquote{font-size:28px !important}
+.slide .content .tbox h3,.slide .content .panel-title,.slide .content .rp-title{font-size:26px !important}
+.slide .content .formula{font-size:26px !important}
+.slide .content .stat .num{font-size:44px !important}
+.slide .content .stat .lbl{font-size:24px !important}
+.slide .content .big-btn,.slide .content .rp-answer{font-size:24px !important}
+.slide .content .cstep .k{font-size:22px !important}
+.slide .content{zoom:1 !important}
+
+.slide[data-i="6"] #gainQuiz{display:block;flex:0 0 auto;padding:12px 20px}
+/* hyperinflation (merged, one gallery page) */
+.slide[data-i="7"] .gallery-img{max-height:50vh}
+.slide[data-i="7"] .gallery-cap{margin-top:4px;font-size:22px}
+.slide[data-i="7"] .gallery-nav,.slide[data-i="7"] .gdots{margin-top:4px;gap:6px}
+@media (min-height:821px) and (max-height:940px){
+  .slide[data-i="9"] .sumgrid{gap:6px}
+  .slide[data-i="9"] .sumitem{padding:6px 10px;line-height:1.15}
+}
+
+/* ── presentation spacing: group content in the vertical centre ── */
+.slide .content{flex:1;min-height:0}
+.slide .content .body{flex:1;min-height:0;justify-content:center;gap:16px}
+.slide .content .body>.tgrid,.slide .content .body>.vsplit{flex:0 1 auto;min-height:0}
+.slide .content .tgrid{align-content:center}
+.slide .content .tbox{justify-content:flex-start;flex:0 0 auto;min-height:0}
+.slide .content .body .note{margin-top:0}
+
+/* final per-slide polish */
+.slide[data-i="6"] .body{justify-content:center}
+.slide[data-i="3"] .tgrid.c2,.slide[data-i="5"] .tgrid.c2{gap:14px}
+
+/* new: single-column summary; p3 diagram full-width; card gaps */
+.slide[data-i="9"] .sumgrid{grid-template-columns:1fr}
+.slide[data-i="2"] .figure svg{max-height:none}
+.slide[data-i="3"] .tgrid{gap:14px}
+.slide[data-i="3"] .tgrid{gap:14px}
+.slide[data-i="5"] .tgrid{gap:12px}
+
+/* p9 summary: six short items, number badge + one line (airy, not crowded) */
+.slide[data-i="9"] .sumgrid{display:flex;flex-direction:column;gap:10px}
+.slide[data-i="9"] .sumitem{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;font-size:24px;line-height:1.24;border-radius:12px}
+.slide[data-i="9"] .sumitem .sn{flex:none;display:inline-flex;width:32px;height:32px;border-radius:50%;background:#1E88E5;color:#fff;font-size:22px;font-weight:900;align-items:center;justify-content:center;margin-top:1px}
+.slide[data-i="9"] .sumitem .stext{flex:1;min-width:0}
+.slide[data-i="9"] .sumitem b{color:#1E88E5}
+.slide[data-i="9"] .bl{min-width:96px}
+@media (max-height:820px){
+  .slide[data-i="9"] .sumgrid{gap:6px}
+  .slide[data-i="9"] .sumitem{padding:6px 12px;line-height:1.18}
+  .slide[data-i="9"] .sumitem .sn{width:30px;height:30px}
+  .slide[data-i="9"] .bl{min-width:60px}
+}
+
+/* p3-p4: picture beside content; click image to zoom */
+.picsplit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;width:100%;flex:1 0 auto;min-height:0;align-items:center}
+.piccol{display:flex;flex-direction:column;gap:10px;min-width:0;justify-content:center}
+.picside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0}
+.picside img{display:block;max-height:60vh;max-width:100%;width:auto;height:auto;border-radius:12px;border:2px solid #dce6f0;box-shadow:0 6px 22px rgba(31,72,110,.10)}
+.picside .piccap{font-size:24px;color:#5b6b7b;text-align:center;line-height:1.2}
+@media (max-height:820px){
+  .picsplit{gap:12px}
+  .picside img{max-height:56vh}
+  .piccol{gap:6px}
+}
+</style></head>
+<body>
+<div class="slide cover active" data-i="1"><div class="course-tag">IGCSE Economics · Section 4</div><h1>Consequences of inflation</h1><div class="sep"></div><div class="sub" style="margin-top:10px">Who gains, who loses · hyperinflation, deflation and the 2% target</div><div class="author">DR. JIA · © 2026</div><div class="botbar"></div></div>
+<div class="slide" data-i="2"><div class="content"><div class="headwrap"><h1>Consequences: borrowers, savers and lenders</h1></div><div class="body">
+<div class="figure" style="padding:10px 12px">
+<svg viewBox="0 0 1000 300" style="width:100%;height:auto;display:block" font-family="Segoe UI,Arial,sans-serif">
+<defs><marker id="p3ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15334f"/></marker></defs>
+<rect x="6" y="4" width="424" height="292" rx="16" fill="#FFF7F6" stroke="#C62828" stroke-width="2.5"/>
+<rect x="570" y="4" width="424" height="292" rx="16" fill="#F3FAF5" stroke="#2E7D32" stroke-width="2.5"/>
+<text x="218" y="48" text-anchor="middle" font-size="28" font-weight="800" fill="#C62828">LOSERS</text>
+<text x="26" y="104" font-size="25" font-weight="800" fill="#7a1d1d">Savers &amp; lenders</text>
+<text x="26" y="132" font-size="22" fill="#7a1d1d">repaid less in real terms</text>
+<text x="26" y="206" font-size="25" font-weight="800" fill="#7a1d1d">Fixed-income groups</text>
+<text x="26" y="234" font-size="22" fill="#7a1d1d">nominal income lags prices</text>
+<text x="782" y="48" text-anchor="middle" font-size="28" font-weight="800" fill="#1B5E20">GAINERS</text>
+<text x="590" y="104" font-size="25" font-weight="800" fill="#1B5E20">Borrowers</text>
+<text x="590" y="132" font-size="22" fill="#1B5E20">interest &lt; inflation</text>
+<text x="590" y="160" font-size="22" fill="#1B5E20">repay in money worth less</text>
+<text x="590" y="206" font-size="25" font-weight="800" fill="#1B5E20">Consumers with debts</text>
+<text x="590" y="234" font-size="22" fill="#1B5E20">real debt burden falls</text>
+<text x="590" y="262" font-size="22" fill="#1B5E20">may avoid bankruptcy</text>
+<line x1="436" y1="170" x2="562" y2="170" stroke="#15334f" stroke-width="4" marker-end="url(#p3ar)"/>
+<text x="500" y="146" text-anchor="middle" font-size="22" font-weight="700" fill="#15334f">real value</text>
+</svg>
+</div>
+<div class="note g">Example: borrow $100; inflation 12%; interest 8% &#8594; repay $108, worth less than the $100 borrowed.</div>
+<div class="defstrip"><b>Protection &#8212; index-linking:</b> payments are adjusted automatically with a price index, so their real value is protected (e.g. state benefits, government securities); it protects vulnerable groups by raising payments when prices rise.</div>
+</div></div></div>
+<div class="slide" data-i="3"><div class="content"><div class="headwrap"><h1>Consequences: workers</h1></div><div class="body">
+<div class="picsplit">
+  <div class="piccol">
+    <div class="sub">If wages rise more slowly than prices, real income falls &#8212; and bargaining power decides who can keep up.</div>
+    <div class="defstrip"><b>Purchasing power</b> = what a unit of money can buy; it falls when prices rise.<br><b>Real income</b> = income adjusted for inflation; it falls if money income rises more slowly than prices.</div>
+    <div class="tgrid c2">
+      <div class="tbox blue"><h3>Depends on bargaining power</h3><div><b>Strong:</b> income may rise faster than inflation &#8594; gain.<br><b>Weak:</b> wages may lag behind inflation &#8594; lose.</div></div>
+      <div class="tbox amber"><h3>Real wage flexibility</h3><div>Smaller pay rises can reduce layoffs in declining industries.</div></div>
+    </div>
+  </div>
+  <div class="picside">
+    <img class="zoomable" src="photos/wages_vs_inflation.jpg" alt="US wages vs inflation, 1996-2026">
+    <div class="piccap">Wages vs inflation by term &#183; click to enlarge</div>
+  </div>
+</div>
+</div></div></div>
+<div class="slide" data-i="4"><div class="content"><div class="headwrap"><h1>Consequences: firms</h1></div><div class="body">
+<div class="picsplit">
+  <div class="piccol">
+    <div class="sub">Inflation adds costs to firms &#8212; but low, stable demand-pull inflation may also help.</div>
+    <div class="tgrid c1">
+      <div class="tbox red"><h3>Menu costs</h3><div>Costs of changing catalogues, price lists and online prices.</div></div>
+      <div class="tbox red"><h3>Shoe-leather costs</h3><div>Time and effort spent moving cash into interest-bearing accounts.</div></div>
+      <div class="tbox amber"><h3>Estimating future costs</h3><div>Staff time spent estimating future costs of raw materials.</div></div>
+      <div class="tbox green"><h3>Possible benefit</h3><div>Low, stable demand-pull inflation may support optimism and sales.</div></div>
+    </div>
+  </div>
+  <div class="picside">
+    <img class="zoomable" src="photos/profitable_companies_2026.jpg" alt="Most profitable companies by industry, 2026">
+    <div class="piccap">Most profitable firms by industry &#183; click to enlarge</div>
+  </div>
+</div>
+</div></div></div>
+<div class="slide" data-i="5"><div class="content"><div class="headwrap"><h1>Consequences: the whole economy</h1></div><div class="body">
+<div class="tgrid c2">
+<div class="tbox red"><h3>Uncertainty</h3><div>Households and firms find it harder to plan; high or volatile inflation can discourage investment.</div></div>
+<div class="tbox amber"><h3>Competitiveness</h3><div>If inflation is above rival countries, exports fall and imports rise; the current account may worsen.</div></div>
+<div class="tbox red"><h3>Unemployment</h3><div>Lower demand for the country&#8217;s products may lead to higher unemployment.</div></div>
+<div class="tbox amber"><h3>Fiscal drag</h3><div>Tax brackets not adjusted for inflation push people into higher tax bands, reducing real disposable income.</div></div>
+<div class="tbox green" style="grid-column:1 / -1"><h3>Government debt</h3><div>Governments are borrowers; inflation can reduce the real burden of national debt.</div></div>
+</div>
+<div class="note">Most consequences are harmful, but low, stable demand-pull inflation below rival countries may be beneficial.</div>
+</div></div></div>
+<div class="slide" data-i="6"><div class="content"><div class="headwrap"><h1>Who gains, who loses? Real-life cases</h1></div><div class="body"><div class="sub">Unanticipated inflation redistributes wealth. Choose who benefits in each case.</div><div id="gainQuiz" class="result-panel" style="flex:0 0 auto;min-height:0;overflow-y:auto"></div><div class="note g">Recap: borrowers gain; savers, lenders and fixed-income earners lose.</div></div></div></div>
+<div class="slide" data-i="7"><div class="content"><div class="headwrap"><h1>Hyperinflation: when money fails</h1></div><div class="body">
+<div class="bigquote">Hyperinflation is when prices rise at an <b>out-of-control rate</b> &#8212; usually above <b>50% per month</b>.</div>
+<div class="gallery" data-tag="hyper" style="grid-template-columns:1fr">
+    <div class="gallery-stage">
+      <img class="zoomable gallery-img" src="photos/hyper_weimar_note.jpg" alt="Weimar Germany hyperinflation" data-cap="Weimar Germany, 1923 — children stack bundles of worthless banknotes.">
+      <div class="gallery-cap">Weimar Germany, 1923 — children stack bundles of worthless banknotes.</div>
+      <div class="gallery-nav"><button class="gprev" type="button">◀ Prev</button><span class="gcount">1 / 7</span><button class="gnext" type="button">Next ▶</button></div>
+      <div class="gdots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="gallery-data" style="display:none">photos/hyper_weimar_note.jpg|Weimar Germany|Weimar Germany, 1923 — children stack bundles of worthless banknotes.||photos/hyperinflation_weimar.png|Money loses value|Countries where money loses value fastest — the purchasing power of $100 by the end of 2025.||photos/hyper_china_1949_a.jpg|China 1948–49|China 1948–49 — a 5,000,000-yuan note: denominations soared as the currency collapsed.||photos/hyper_recent_cases_a.jpg|Zimbabwe|Zimbabwe — a 100 trillion dollar note illustrates hyperinflation.||photos/hyper_venezuela_maduro_arrest.png|Venezuela|Venezuela — Maduro speaking, and after his arrest.||photos/hyper_iran_protest.png|Iran|Iran — rapid currency depreciation can trigger social unrest.||photos/hyper_iran_toman_reform.png|Iran, 2025 reform|Iran, Oct 2025 — the rial drops four zeros: 10,000 rials = 1 toman. A reform after years of severe inflation.</div>
+  </div>
+</div></div></div>
+<div class="slide" data-i="8"><div class="content"><div class="headwrap"><h1>Why 2%? Deflation is worse than mild inflation</h1></div><div class="body">
+<div class="sub">Most central banks aim for mild inflation of about 2% a year &#8212; not deflation, and nowhere near hyperinflation.</div>
+<div class="vsplit" style="grid-template-columns:0.68fr 1.32fr;gap:16px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="statgrid" style="grid-template-columns:1fr"><div class="stat"><div class="num">&#8776;2%</div><div class="lbl">Typical inflation target: mild and predictable</div></div></div>
+    <div class="tbox amber"><h3>Mild inflation (&#8776;2%)</h3><div>Prices rise slowly and predictably; wages and interest rates can adjust.</div></div>
+    <div class="tbox red"><h3>Deflation: much worse</h3><div>Falling prices make buyers wait and debt feel heavier &#8212; a self-reinforcing spiral.</div></div>
+  </div>
+  <div class="figure" style="padding:8px 10px;flex-direction:column;justify-content:center;gap:2px">
+    <img class="zoomable" src="photos/deflation_spiral.png" alt="Deflation&#8217;s downward spiral" style="width:100%;height:auto;display:block;border-radius:8px">
+  </div>
+</div>
+<div class="note a"><b>Real-world link:</b> China&#8217;s 2026 central bank conference made &#8220;a reasonable rise in prices&#8221; a policy aim &#8212; a direct response to <b>step 1 of the spiral above</b> (lower prices for goods and services).</div>
+</div></div></div>
+
+<div class="slide" data-i="9"><div class="content"><div class="headwrap"><h1>Six things to keep</h1></div><div class="body"><div class="sub">Say it before you see it.</div><div class="sumgrid">
+<div class="sumitem"><span class="sn">1</span><div class="stext">Inflation means a fall in the <span class="bl" data-a="value of money"></span>: purchasing power falls, and real income falls if income lags prices.</div></div>
+<div class="sumitem"><span class="sn">2</span><div class="stext"><b>Borrowers</b> <span class="bl" data-a="gain"></span>; savers, lenders and fixed-income earners lose &#8212; index-linking protects real incomes.</div></div>
+<div class="sumitem"><span class="sn">3</span><div class="stext">Workers with strong <span class="bl" data-a="bargaining power"></span> gain; firms face <span class="bl" data-a="menu costs"></span> and shoe-leather costs.</div></div>
+<div class="sumitem"><span class="sn">4</span><div class="stext">The economy: uncertainty, loss of <span class="bl" data-a="competitiveness"></span>, unemployment and fiscal drag.</div></div>
+<div class="sumitem"><span class="sn">5</span><div class="stext"><b>Hyperinflation</b>: prices rise out of control; money loses its <span class="bl" data-a="functions"></span>.</div></div>
+<div class="sumitem"><span class="sn">6</span><div class="stext">Central banks target about <span class="bl" data-a="2%"></span>; <b>deflation</b> is worse &#8212; falling prices can start a <span class="bl" data-a="deflationary spiral"></span>.</div></div>
+</div></div><div style="display:flex;gap:14px;margin-top:6px"><button class="big-btn" id="nb" style="min-width:170px">Next &#9654;</button><button class="big-btn" id="rb" style="min-width:120px">Reset</button></div><div class="note">End of lesson.</div></div></div></div>
+<div class="slide cover" data-i="10"><div class="content" style="justify-content:center;align-items:center"><div class="tag" style="font-size:22px;letter-spacing:.18em;color:#8a99a8">IGCSE ECONOMICS · SECTION 4</div><h1 style="font-size:56px">Thank you.</h1><div class="author" style="margin-top:40px">DR. JIA · © 2026</div></div></div>
+</div></div>
+<div class="nav"><button id="prevBtn">◀</button><div class="dots" id="dots"></div><div style="display:flex;align-items:center;gap:12px"><span class="copy">© 2026 Dr. Jia</span><span class="page" id="pageNum">1 / 10</span><button id="nextBtn">▶</button></div></div>
+<div id="zoomOverlay"></div>
+</div>
+<script>
+(function(){
+  var CUR=0, SLIDES=[];
+  function showSlide(i){
+    if(i<0||i>=SLIDES.length)return;
+    SLIDES[CUR].classList.remove('active'); CUR=i; SLIDES[CUR].classList.add('active');
+    var d=document.querySelectorAll('#dots span');
+    for(var k=0;k<d.length;k++)d[k].className=(k===CUR)?'on':'';
+    document.getElementById('pageNum').textContent=(CUR+1)+' / '+SLIDES.length;
+  }
+  function prevSlide(){showSlide(CUR-1);}
+  function nextSlide(){showSlide(CUR+1);}
+  function bootDeck(){
+    SLIDES=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var dots=document.getElementById('dots');
+    SLIDES.forEach(function(s,i){var d=document.createElement('span');d.addEventListener('click',function(){showSlide(i);});dots.appendChild(d);});
+    document.getElementById('prevBtn').addEventListener('click',prevSlide);
+    document.getElementById('nextBtn').addEventListener('click',nextSlide);
+    var m=location.search.match(/[?&]s=(\d+)/);
+    showSlide(m?Math.min(+m[1],SLIDES.length-1):0);
+  }
+  function initDyn(){
+    document.querySelectorAll('.dyn').forEach(function(box){
+      var steps=box.querySelectorAll('.cstep'), btn=box.querySelector('[data-act="next"]'),
+          rst=box.querySelector('[data-act="reset"]'), lab=box.querySelector('.dynlab'), cur=0;
+      var dots=['●'+'○'.repeat(steps.length-1)];
+      for(var i=2;i<=steps.length;i++)dots.push('○'.repeat(i-1)+'●'+'○'.repeat(steps.length-i));
+      function show(n){
+        cur=Math.max(0,Math.min(steps.length-1,n));
+        steps.forEach(function(s,i){s.classList.toggle('on',i<=cur);s.classList.toggle('current',i===cur);});
+        var sl=box.closest('.slide'); if(sl) sl.setAttribute('data-step', cur+1);
+        lab.textContent='Step '+(cur+1)+' / '+steps.length+' · '+dots[cur];
+        btn.textContent=cur===steps.length-1?'✓ Done':'▶ Next step';
+        btn.disabled=cur===steps.length-1;
+      }
+      btn.addEventListener('click',function(){show(cur+1);});
+      rst.addEventListener('click',function(){show(0);});
+      show(0);
+    });
+  }
+  function initBlank(){
+    var all=document.querySelectorAll('span.bl'), k=0, nb=document.getElementById('nb'), rb=document.getElementById('rb');
+    if(nb) nb.addEventListener('click',function(){
+      if(k<all.length){var s=all[k];s.textContent=s.getAttribute('data-a');s.style.color='#15334f';k++;}
+      if(k>=all.length){nb.disabled=true;nb.textContent='All done ✔';}
+    });
+    if(rb) rb.addEventListener('click',function(){all.forEach(function(s){s.textContent='';s.style.color='';});k=0;if(nb){nb.disabled=false;nb.textContent='Next ▶';}});
+  }
+  function initZoom(){
+    var overlay=document.getElementById('zoomOverlay');
+    document.querySelectorAll('img.zoomable').forEach(function(im){
+      im.addEventListener('click',function(e){e.stopPropagation();im.classList.toggle('zoomed');overlay.classList.toggle('on',im.classList.contains('zoomed'));});
+    });
+    overlay.addEventListener('click',function(){
+      document.querySelectorAll('img.zoomable.zoomed').forEach(function(im){im.classList.remove('zoomed');});
+      overlay.classList.remove('on');
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){overlay.classList.remove('on');document.querySelectorAll('img.zoomable.zoomed').forEach(function(im){im.classList.remove('zoomed');});}});
+  }
+  function initGallery(){
+    document.querySelectorAll('.gallery').forEach(function(g){
+      var raw=g.querySelector('.gallery-data'); if(!raw) return;
+      var items=raw.textContent.trim().split('||').filter(function(x){return x.trim();}).map(function(x){
+        var p=x.trim().split('|'); return {src:p[0], alt:p[1], cap:p[2]};
+      });
+      var im=g.querySelector('.gallery-img'), cap=g.querySelector('.gallery-cap'),
+          count=g.querySelector('.gcount'), prev=g.querySelector('.gprev'),
+          next=g.querySelector('.gnext'), dots=g.querySelectorAll('.gdots span'), cur=0;
+      function show(n){
+        cur=(n+items.length)%items.length;
+        im.classList.remove('zoomed');
+        im.src=items[cur].src; im.alt=items[cur].alt; im.dataset.cap=items[cur].cap;
+        cap.textContent=items[cur].cap;
+        count.textContent=(cur+1)+' / '+items.length;
+        dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
+      }
+      prev.addEventListener('click',function(){show(cur-1);});
+      next.addEventListener('click',function(){show(cur+1);});
+      dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+      show(0);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){bootDeck();initDyn();initBlank();initZoom();initGallery();});
+})();
+</script>
+
+<script>
+(function(){
+  function mountQuiz(rootId, QS){
+    var root = document.getElementById(rootId);
+    if(!root) return;
+    var i = 0, score = 0;
+    function render(){
+      var q = QS[i];
+      var h = '<div class="qstem">' + q.s + '</div><div class="qopts">';
+      q.o.forEach(function(t, k){
+        h += '<button class="qopt" data-k="' + k + '">' + String.fromCharCode(65 + k) + '. &nbsp;' + t + '</button>';
+      });
+      h += '</div><div class="qfb" id="' + rootId + 'fb"></div>' +
+           '<div class="qmeta">Question ' + (i + 1) + ' / ' + QS.length + ' &nbsp;·&nbsp; score ' + score + '</div>';
+      root.innerHTML = h;
+      root.querySelectorAll('.qopt').forEach(function(b){
+        b.onclick = function(){
+          var k = +b.dataset.k;
+          root.querySelectorAll('.qopt').forEach(function(x){ x.disabled = true; });
+          if(k === q.a){ b.classList.add('correct'); score++; }
+          else { b.classList.add('wrong'); root.querySelectorAll('.qopt')[q.a].classList.add('correct'); }
+          document.getElementById(rootId + 'fb').innerHTML = q.e;
+          var nb = document.createElement('button');
+          nb.className = 'big-btn'; nb.style.marginTop = '12px';
+          nb.textContent = (i + 1 < QS.length) ? 'Next \u279c' : 'See result \u2714';
+          nb.onclick = function(){
+            if(i + 1 < QS.length){ i++; render(); } else { finish(); }
+          };
+          root.appendChild(nb);
+        };
+      });
+    }
+    function finish(){
+      root.innerHTML = '<div class="result"><h2>Result</h2><div class="big">' +
+        score + ' / ' + QS.length + '</div>' +
+        '<button class="big-btn ghost" id="' + rootId + 'again">Try again</button></div>';
+      document.getElementById(rootId + 'again').onclick = function(){ i = 0; score = 0; render(); };
+    }
+    render();
+  }
+  var GAIN_QS = [
+    {s:'A worker borrowed $1,000 in 1995 and repaid it in 2014, after years of rising prices. Who gained?', o:['The borrower','The lender'], a:0,
+     e:'The borrower repaid money that was worth less in real terms &#8212; unanticipated inflation transfers wealth to borrowers.'},
+    {s:'A retiree lives on a fixed pension of $2,000 a month and prices rise 8% this year. Who is hurt most?', o:['The government','The retiree'], a:1,
+     e:'A fixed nominal income buys fewer goods when prices rise. Index-linking would protect the retiree.'},
+    {s:'A saver put $500 under the mattress in 1950 and spent it 60 years later. Who is hurt?', o:['The saver','No one'], a:0,
+     e:'Cash held outside interest-bearing accounts loses purchasing power &#8212; this is why inflation creates "shoe-leather costs".'},
+    {s:'A bank lent at a fixed 5% interest rate; inflation turns out to be 9%. Who is hurt?', o:['The borrower','The bank (lender)'], a:1,
+     e:'The real interest rate is about 5% &#8722; 9% = &#8722;4%: the lender is repaid less in real terms.'},
+    {s:'A firm raises its product price faster than its resource costs rise. Who benefits?', o:['The firm','Its customers'], a:0,
+     e:'The firm&#8217;s real profit margin rises &#8212; unanticipated inflation can help some producers.'}
+  ];
+  window.addEventListener('DOMContentLoaded', function(){
+    setTimeout(function(){ mountQuiz('gainQuiz', GAIN_QS); }, 0);
+  });
+})();
+</script>
+</body>
+</html>
