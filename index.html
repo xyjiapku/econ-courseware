@@ -1603,6 +1603,29 @@ a { color: var(--gold-deep); }
   outline-offset: 2px;
 }
 
+/* 重点卡：0 号定义库与 10.3 范文合辑是常翻入口，做金色高亮 */
+.entry--spotlight {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--gold) 16%, var(--bg-vellum)),
+    var(--bg-vellum) 72%);
+  border-color: var(--line-gold);
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.entry--spotlight .name { font-weight: 700; }
+.entry--spotlight .no { color: var(--seal); font-weight: 800; }
+.entry--spotlight::after {
+  content: "\2605";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--gold-bright);
+  opacity: .9;
+}
+
 /* 标题：独占一行、拿满卡片宽度。课次名普遍 40-60 字，
    和编号挤一行会折成三行，反而把整张卡片撑高。 */
 .entry .name {
@@ -2122,7 +2145,7 @@ a { color: var(--gold-deep); }
 
       <ul class="entries">
         <li>
-          <a class="entry" href="https://www.workbuddy.link/p/NsX2PeMqjo2bMHFmf4DykJ">
+          <a class="entry entry--spotlight" href="https://www.workbuddy.link/p/NsX2PeMqjo2bMHFmf4DykJ">
             <span class="name">Definitions &amp; Key Terms &middot; 2027–29</span>
             <span class="meta"><span class="no">0</span><span class="date">Updated 2026-11-04</span></span>
           </a>
@@ -2282,7 +2305,7 @@ a { color: var(--gold-deep); }
           </a>
         </li>
         <li>
-          <a class="entry" href="IG%20Econ/8mark-car-ban-annotated.html">
+          <a class="entry entry--spotlight" href="IG%20Econ/8mark-car-ban-annotated.html">
             <span class="name">8mark sample answers annotated</span>
             <span class="meta"><span class="no">10.3</span><span class="date">Updated 2026-12-21</span></span>
           </a>
