@@ -175,43 +175,43 @@
   .picbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
 
   /* ===== p7: FOREX shift laboratory ===== */
-  #s7 .stage{background:linear-gradient(135deg,#f7fbff 0%,#eef6fb 100%);border-color:#d4e6f2;padding:1.4vh 1.5vw;}
-  #s7 .lab{display:flex;gap:1.5vw;flex:1 1 auto;min-height:0;align-items:stretch;}
-  #s7 .board{flex:0 0 60%;background:#fff;border:2px solid #dbe9f3;border-radius:16px;
+  #s9 .stage{background:linear-gradient(135deg,#f7fbff 0%,#eef6fb 100%);border-color:#d4e6f2;padding:1.4vh 1.5vw;}
+  #s9 .lab{display:flex;gap:1.5vw;flex:1 1 auto;min-height:0;align-items:stretch;}
+  #s9 .board{flex:0 0 60%;background:#fff;border:2px solid #dbe9f3;border-radius:16px;
     box-shadow:0 8px 28px rgba(28,173,228,.10);display:flex;flex-direction:column;padding:1.1vh 1.2vw;gap:.6vh;}
-  #s7 .board-hd{display:flex;align-items:center;justify-content:space-between;
+  #s9 .board-hd{display:flex;align-items:center;justify-content:space-between;
     border-bottom:2px solid #eaf2f8;padding-bottom:.7vh;}
-  #s7 .board-hd .t{font-size:clamp(24px,2.5vh,29px);font-weight:800;color:#0e7fae;}
-  #s7 .board-hd .st{font-size:clamp(22px,2.4vh,26px);font-weight:700;color:#5b7288;
+  #s9 .board-hd .t{font-size:clamp(24px,2.5vh,29px);font-weight:800;color:#0e7fae;}
+  #s9 .board-hd .st{font-size:clamp(22px,2.4vh,26px);font-weight:700;color:#5b7288;
     background:#eef7fb;border:1px solid #d4e6f2;border-radius:999px;padding:.35vh .9vw;}
-  #s7 .board svg{flex:1 1 auto;min-height:0;width:100%;}
-  #s7 .board-ft{font-size:clamp(23px,2.5vh,27px);color:#5b7288;display:flex;align-items:center;gap:.6vw;}
-  #s7 .board-ft .dot{width:10px;height:10px;border-radius:50%;background:#1f2d3d;flex:0 0 auto;}
-  #s7 .panel{flex:1 1 0;background:#fff;border:2px solid #dbe9f3;border-radius:16px;
+  #s9 .board svg{flex:1 1 auto;min-height:0;width:100%;}
+  #s9 .board-ft{font-size:clamp(23px,2.5vh,27px);color:#5b7288;display:flex;align-items:center;gap:.6vw;}
+  #s9 .board-ft .legend-dot{width:10px;height:10px;border-radius:50%;background:#1f2d3d;flex:0 0 auto;}
+  #s9 .panel{flex:1 1 0;background:#fff;border:2px solid #dbe9f3;border-radius:16px;
     box-shadow:0 8px 28px rgba(28,173,228,.10);padding:1.1vh 1.2vw;
     display:flex;flex-direction:column;gap:.85vh;justify-content:center;}
-  #s7 .legend{display:flex;gap:1vw;align-items:center;font-size:clamp(22px,2.4vh,26px);color:#5b7288;
+  #s9 .legend{display:flex;gap:1vw;align-items:center;font-size:clamp(22px,2.4vh,26px);color:#5b7288;
     flex-wrap:wrap;padding-bottom:.6vh;border-bottom:2px solid #eaf2f8;}
-  #s7 .legend i{display:inline-block;width:22px;height:0;border-top:5px solid;border-radius:3px;margin-right:.3vw;vertical-align:middle;}
-  #s7 .legend .d{border-color:#1CADE4;} #s7 .legend .s{border-color:#e6a23c;}
-  #s7 .legend .o{border-top:4px dashed #b6c9d6;border-color:#b6c9d6;}
-  #s7 .grp{display:flex;flex-direction:column;gap:.5vh;}
-  #s7 .grp-hd{display:flex;align-items:center;gap:.5vw;font-size:clamp(23px,2.5vh,27px);font-weight:800;}
-  #s7 .grp-hd .no{width:26px;height:26px;border-radius:8px;color:#fff;font-size:22px;
+  #s9 .legend i{display:inline-block;width:22px;height:0;border-top:5px solid;border-radius:3px;margin-right:.3vw;vertical-align:middle;}
+  #s9 .legend .d{border-color:#1CADE4;} #s9 .legend .s{border-color:#e6a23c;}
+  #s9 .legend .o{border-top:4px dashed #b6c9d6;border-color:#b6c9d6;}
+  #s9 .grp{display:flex;flex-direction:column;gap:.5vh;}
+  #s9 .grp-hd{display:flex;align-items:center;gap:.5vw;font-size:clamp(23px,2.5vh,27px);font-weight:800;}
+  #s9 .grp-hd .no{width:26px;height:26px;border-radius:8px;color:#fff;font-size:22px;
     display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
-  #s7 .grp.d .no{background:#1CADE4;} #s7 .grp.s .no{background:#e6a23c;}
-  #s7 .grp.d .grp-hd{color:#0e7fae;} #s7 .grp.s .grp-hd{color:#9a6a12;}
-  #s7 .grp .btnrow{margin-top:0;gap:.4vw;}
-  #s7 .panel .btn{font-size:clamp(22px,2.4vh,26px);padding:.75vh .9vw;border-radius:9px;}
-  #s7 .panel .btn.act.on{background:var(--accent);color:#fff;border-color:var(--accent);}
-  #s7 .panel .grp.s .btn.act.on{background:#e6a23c;color:#fff;border-color:#e6a23c;}
-  #s7 .reset{align-self:flex-start;background:#f4f8fc!important;color:#5b7288!important;border-color:#c9dce8!important;
+  #s9 .grp.d .no{background:#1CADE4;} #s9 .grp.s .no{background:#e6a23c;}
+  #s9 .grp.d .grp-hd{color:#0e7fae;} #s9 .grp.s .grp-hd{color:#9a6a12;}
+  #s9 .grp .btnrow{margin-top:0;gap:.4vw;}
+  #s9 .panel .btn{font-size:clamp(22px,2.4vh,26px);padding:.75vh .9vw;border-radius:9px;}
+  #s9 .panel .btn.act.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  #s9 .panel .grp.s .btn.act.on{background:#e6a23c;color:#fff;border-color:#e6a23c;}
+  #s9 .reset{align-self:flex-start;background:#f4f8fc!important;color:#5b7288!important;border-color:#c9dce8!important;
     font-size:clamp(22px,2.4vh,26px)!important;padding:.55vh .9vw!important;}
-  #s7 .reset:hover{background:#e8f2f8!important;color:#0e7fae!important;}
-  #s7 .verdict{margin-top:auto;background:#eef7fb;border-left:7px solid #1CADE4;border-radius:0 12px 12px 0;
+  #s9 .reset:hover{background:#e8f2f8!important;color:#0e7fae!important;}
+  #s9 .verdict{margin-top:auto;background:#eef7fb;border-left:7px solid #1CADE4;border-radius:0 12px 12px 0;
     padding:.9vh 1vw;font-size:clamp(23px,2.5vh,27px);font-weight:700;line-height:1.4;color:#1f2d3d;min-height:5.5vh;}
-  #s7 .verdict.g{background:#e8f6ef;border-color:#2e9e6b;}
-  #s7 .verdict.r{background:#fdf3e3;border-color:#e6a23c;}
+  #s9 .verdict.g{background:#e8f6ef;border-color:#2e9e6b;}
+  #s9 .verdict.r{background:#fdf3e3;border-color:#e6a23c;}
 
 </style>
 <style>
@@ -571,7 +571,43 @@ table.dt-t tr:last-child td{border-bottom:0;}
   </div>
 </section>
 <section class="slide" id="s7">
-  <div class="tag">Unit 6 &middot; Lesson 3 &middot; Shifts</div>
+  <div class="tag">Unit 6 &middot; Lesson 3 &middot; Shifters of demand</div>
+  <h2>What shifts demand for the yuan?</h2>
+  <div class="stage" style="gap:1.2vh;">
+    <div class="split2" style="gap:1.4vw;flex:1 1 auto;min-height:0;align-items:center;">
+      <div style="flex:0 0 40%;display:flex;justify-content:center;"><svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;height:auto;">
+  <line x1="50" y1="255" x2="430" y2="255" stroke="#334155" stroke-width="2.4"/>
+  <line x1="50" y1="255" x2="50" y2="30" stroke="#334155" stroke-width="2.4"/>
+  <polyline points="80,50 390,235" fill="none" stroke="#1CADE4" stroke-width="5"/>
+  <polyline points="130,50 440,235" fill="none" stroke="#8ee0f5" stroke-width="3.5" stroke-dasharray="7 6"/>
+  <text x="225" y="120" font-size="25" fill="#1CADE4" font-weight="800">D</text>
+  <text x="270" y="285" font-size="23" fill="#5b7288" text-anchor="middle">Quantity of yuan</text>
+  <text x="44" y="26" font-size="23" fill="#5b7288" text-anchor="start">Price ($/&#165;)</text>
+</svg></div>
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:.8vh;"><div class="reason"><div class="rn">1</div><div class="rt"><b>Foreign income &amp; demand for our exports</b> &nbsp;&mdash;&nbsp; income&uarr; &rarr; D right &rarr; <b>appreciation</b>; income&darr; &rarr; the reverse.</div></div><div class="reason"><div class="rn">2</div><div class="rt"><b>Real interest rate &amp; capital inflows</b> &nbsp;&mdash;&nbsp; our r&uarr; &rarr; capital in &rarr; D right &rarr; <b>appreciation</b>; r&darr; &rarr; the reverse.</div></div><div class="reason"><div class="rn">3</div><div class="rt"><b>Expectations of the exchange rate</b> &nbsp;&mdash;&nbsp; expected appreciation &rarr; buy now &rarr; D right &rarr; <b>appreciation</b>; expected fall &rarr; the reverse.</div></div></div>
+    </div>
+    <div class="s-foot"><div class="mini">Demand is derived: foreigners need yuan to buy our goods, services or assets. Dashed curve shows a rightward shift.</div></div>
+  </div>
+</section><section class="slide" id="s8">
+  <div class="tag">Unit 6 &middot; Lesson 3 &middot; Shifters of supply</div>
+  <h2>What shifts supply of the yuan?</h2>
+  <div class="stage" style="gap:1.2vh;">
+    <div class="split2" style="gap:1.4vw;flex:1 1 auto;min-height:0;align-items:center;">
+      <div style="flex:0 0 40%;display:flex;justify-content:center;"><svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;height:auto;">
+  <line x1="50" y1="255" x2="430" y2="255" stroke="#334155" stroke-width="2.4"/>
+  <line x1="50" y1="255" x2="50" y2="30" stroke="#334155" stroke-width="2.4"/>
+  <polyline points="130,235 440,50" fill="none" stroke="#e0c79b" stroke-width="3.5" stroke-dasharray="7 6"/>
+  <polyline points="80,235 390,50" fill="none" stroke="#e6a23c" stroke-width="5"/>
+  <text x="225" y="120" font-size="25" fill="#9a6a12" font-weight="800">S</text>
+  <text x="270" y="285" font-size="23" fill="#5b7288" text-anchor="middle">Quantity of yuan</text>
+  <text x="44" y="26" font-size="23" fill="#5b7288" text-anchor="start">Price ($/&#165;)</text>
+</svg></div>
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:.7vh;"><div class="reason"><div class="rn">1</div><div class="rt"><b>Domestic income &amp; demand for imports</b> &nbsp;&mdash;&nbsp; income&uarr; &rarr; more imports &rarr; S right &rarr; <b>depreciation</b>; income&darr; &rarr; the reverse.</div></div><div class="reason"><div class="rn">2</div><div class="rt"><b>Real interest rate &amp; capital outflows</b> &nbsp;&mdash;&nbsp; our r&darr; &rarr; capital out &rarr; S right &rarr; <b>depreciation</b>; r&uarr; &rarr; the reverse.</div></div><div class="reason"><div class="rn">3</div><div class="rt"><b>Tariffs, quotas &amp; trade policy</b> &nbsp;&mdash;&nbsp; tariff/quota on imports &rarr; less foreign currency demanded &rarr; S left &rarr; <b>appreciation</b>; removing them &rarr; the reverse.</div></div><div class="reason"><div class="rn">4</div><div class="rt"><b>Expectations of the exchange rate</b> &nbsp;&mdash;&nbsp; expected depreciation &rarr; sell now &rarr; S right &rarr; <b>depreciation</b>; expected rise &rarr; the reverse.</div></div></div>
+    </div>
+    <div class="s-foot"><div class="mini">Supply comes from residents and banks selling yuan for foreign currency. Dashed curve shows a rightward shift. Krugman Table 6.4-1.</div></div>
+  </div>
+</section><section class="slide" id="s9">
+  <div class="tag">Unit 6 &middot; Lesson 3 &middot; Practice</div>
   <h2>Shifts move the exchange rate</h2>
   <div class="stage" style="gap:0;">
     <div class="lab">
@@ -603,7 +639,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
           <circle id="q1" cx="0" cy="0" r="10" fill="#1f2d3d" stroke="#fff" stroke-width="3" filter="url(#glow)"/>
           <text id="qv" x="0" y="0" font-size="29" font-weight="800" fill="#1f2d3d" paint-order="stroke" stroke="#fff" stroke-width="7"></text>
         </svg>
-        <div class="board-ft"><span class="dot"></span> Solid = current curve &nbsp;&middot;&nbsp; dashed = starting curve</div>
+        <div class="board-ft"><span class="legend-dot"></span> Solid = current curve &nbsp;&middot;&nbsp; dashed = starting curve</div>
       </div>
       <div class="panel">
         <div class="legend"><span><i class="d"></i>demand</span><span><i class="s"></i>supply</span><span><i class="o"></i>original</span></div>
@@ -628,12 +664,13 @@ table.dt-t tr:last-child td{border-bottom:0;}
       </div>
     </div>
   </div>
-</section><section class="slide" id="s8">
+</section>
+<section class="slide" id="s10">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; Test</div>
-  <h2>Five questions</h2>
+  <h2>Four questions</h2>
   <div class="stage">
     <div class="dm" style="flex:1;justify-content:center;gap:1.2vh;max-width:1080px;width:100%;margin:0 auto;">
-      <div class="game-meta"><span>Pick one</span><span id="qzProg">Question 1 of 5</span></div>
+      <div class="game-meta"><span>Pick one</span><span id="qzProg">Question 1 of 4</span></div>
       <div class="game-card" id="qzQ"></div>
       <div class="ds-btns" id="qzBtns" style="justify-content:center;"></div>
       <div class="game-fb" id="qzFb"></div>
@@ -645,7 +682,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     <div class="s-foot"><div class="hl"><span class="lead">Name the curve, name the direction, then read the price.</span></div></div>
   </div>
 </section>
-<section class="slide" id="s9">
+<section class="slide" id="s11">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; Living standards</div>
   <h2>From goods to one number</h2>
   <div class="stage" style="gap:1.1vh;align-items:center;">
@@ -663,7 +700,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     </div>
   </div>
 </section>
-<section class="slide" id="s10">
+<section class="slide" id="s12">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; The measure</div>
   <h2>Real GDP per head &mdash; useful, but incomplete</h2>
   <div class="stage" style="gap:1vh;">
@@ -674,7 +711,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     <div class="s-foot"><div class="hl amber"><span class="lead">Beyond GDP:</span> the <b>HDI</b> adds health and education; the <b>GPI</b> adjusts for environmental cost. Still, GDP per head is the standard for comparing output.</div></div>
   </div>
 </section>
-<section class="slide" id="s11">
+<section class="slide" id="s13">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; PPP</div>
   <h2>PPP: compare what money can buy</h2>
   <div class="stage" style="gap:1.2vh;align-items:stretch;">
@@ -697,7 +734,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     </div>
   </div>
 </section>
-<section class="slide" id="s12">
+<section class="slide" id="s14">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; Two ways of counting</div>
   <h2>One country, two numbers &mdash; both are right</h2>
   <div class="stage" style="gap:.9vh;">
@@ -729,7 +766,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     <div class="s-foot"><div class="mini">US GDP and PPP GDP are equal only because the US is the <b>base</b> (price level = 100) &mdash; no extra meaning.</div></div>
   </div>
 </section>
-<section class="slide" id="s13">
+<section class="slide" id="s15">
   <div class="tag">Unit 6 &middot; Lesson 3 &middot; The limits</div>
   <h2>Market rate vs PPP rate &mdash; country by country</h2>
   <div class="stage" style="gap:1vh;">
@@ -746,7 +783,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
     <div class="hl green" style="flex:0 0 auto;"><span class="lead">Use each for its job.</span> <b>PPP</b> &rarr; living standards and real output; <b>market rate</b> &rarr; imported aircraft, oil and foreign debt.</div>
   </div>
 </section>
-<section class="slide" id="s14">
+<section class="slide" id="s16">
   <div class="tag">Unit 6 &middot; Lesson 2 &middot; Wrap-up</div>
   <h2>Fill in the blanks</h2>
   <div class="stage">
@@ -766,7 +803,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
         <button class="btn ghost" onclick="bkReset()">Reset</button>
         <span class="slidenote" id="bkProg" style="margin-left:.5vw;">0 / 8</span>
       </div>
-      <div class="hl" style="margin-top:.45vh;"><span class="lead">Next: the market that sets the exchange rate.</span></div>
+      <div class="hl" style="margin-top:.45vh;"><span class="lead">End of Unit 6.</span></div>
     </div>
   </div>
 </section>
@@ -775,7 +812,7 @@ table.dt-t tr:last-child td{border-bottom:0;}
 <nav>
   <button class="navbtn" id="prevBtn" onclick="gotoSlide(cur-1)">&larr; Prev</button>
   <div class="dots" id="dots"></div>
-  <div class="pageinfo" id="pageinfo">1 / 14</div>
+  <div class="pageinfo" id="pageinfo">1 / 16</div>
   <button class="navbtn" id="nextBtn" onclick="gotoSlide(cur+1)">Next &rarr;</button>
 </nav>
 <script>
@@ -792,7 +829,7 @@ function gotoSlide(i){
   document.getElementById("prevBtn").disabled = (cur === 0);
   document.getElementById("nextBtn").disabled = (cur === TOTAL-1);
   document.getElementById("pageinfo").textContent = (cur+1) + " / " + TOTAL;
-  document.querySelectorAll(".dot").forEach((d,di)=>d.classList.toggle("active", di===cur));
+  document.querySelectorAll("#dots .dot").forEach((d,di)=>d.classList.toggle("active", di===cur));
   location.hash = cur;
 }
 const dotsBox = document.getElementById("dots");
@@ -931,13 +968,7 @@ function resetFX(){
 }
 
 /* s11 test */
-const QZ = [
- {"q":"Demand for a currency in the foreign exchange market comes from:","o":["Residents selling their own currency", "Foreigners wanting that country's goods, services and assets", "The central bank alone"],"a":1,"why":"Demand is derived — outsiders need the currency to buy something inside the country."},
- {"q":"Why does the demand curve for a currency slope downward?","o":["A cheaper currency makes exports dearer", "A cheaper currency makes the country's goods cheaper abroad", "A cheaper currency raises the interest rate"],"a":1,"why":"Lower currency price → more exports → more foreigners needing the currency."},
- {"q":"At the equilibrium exchange rate:","o":["Quantity demanded equals quantity supplied", "There is a persistent surplus", "The bank must intervene"],"a":0,"why":"Equilibrium is where the two curves cross."},
- {"q":"The exchange rate is above equilibrium. The market shows a:","o":["Shortage, and the price rises", "Surplus, and the price falls", "A permanent equilibrium"],"a":1,"why":"More is offered than wanted, so sellers compete the price down."},
- {"q":"Chinese residents travel abroad more. This shifts:","o":["Demand for yuan right", "Supply of yuan right", "Demand for yuan left"],"a":1,"why":"They must sell yuan to buy foreign currency — that is a supply-side event."}
-];
+const QZ = [{"q":"The rate moves from 7.2 to 7.5 yuan per dollar. What happened?","o":["The yuan appreciated","The yuan depreciated","The dollar depreciated"],"a":1,"why":"More yuan are needed per dollar, so the dollar appreciated and the yuan depreciated."},{"q":"A tariff on imports shifts which curve in the foreign exchange market?","o":["Demand for domestic currency right","Supply of domestic currency left","Supply of domestic currency right"],"a":1,"why":"Fewer imports mean less foreign currency demanded, so less domestic currency is supplied."},{"q":"Expansionary monetary policy lowers the domestic interest rate. Capital flows out, so:","o":["demand for domestic currency shifts right","supply of domestic currency shifts right","supply of domestic currency shifts left"],"a":1,"why":"Residents sell domestic currency to buy foreign assets."},{"q":"A depreciation of the domestic currency causes net exports to:","o":["increase","decrease","stay unchanged"],"a":0,"why":"Exports become cheaper abroad and imports dearer at home."}];
 let qzI = 0, qzScore = 0, qzAnswered = false;
 function qzPaint(){
   const it = QZ[qzI];
@@ -980,7 +1011,7 @@ function qzNext(){
 }
 
 /* s12 blanks */
-const BK = ["derived", "supply", "surplus", "ambiguous", "right", "equilibrium", "supply", "demand"];
+const BK = ["a price", "depreciated", "purchasing power parity", "PPP", "market", "population", "overstates", "imports"];
 let bkN = 0;
 function bkPaint(){
   for(let k=0;k<BK.length;k++){
@@ -1056,3 +1087,6 @@ paintFX(A0, C0); qzPaint(); bkReset();
 
 </body>
 </html>
+
+
+
